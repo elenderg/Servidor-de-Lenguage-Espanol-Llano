@@ -1,5 +1,5 @@
 {
-  "scopeName": "markdown.pop",
+  "scopeName": "markdown.llano",
   "injectionSelector": "L:text.html.markdown - markup.fenced_code.block.markdown - markup.raw.block.markdown",
   "patterns": [
     {
@@ -27,10 +27,10 @@
             }
           },
           "while": "(^|\\G)(?![ ]{0,3}\\1(?:(?<=`)`*|(?<=~)~*)[ \\t]*$)",
-          "contentName": "meta.embedded.block.escopo.pop",
+          "contentName": "meta.embedded.block.escopo.llano",
           "patterns": [
             {
-              "include": "source.escopo.pop"
+              "include": "source.escopo.llano"
             }
           ]
         }

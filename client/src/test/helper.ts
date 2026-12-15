@@ -21,7 +21,7 @@ const editors = new Map<string, vscode.TextEditor>();
 export async function activate(docUri: vscode.Uri) {
 	const ext = vscode.extensions.getExtension('Elender.lsp-sample');
 	if (!ext) {
-		throw new Error('The Português Puro extension is not available in the test host.');
+		throw new Error('The Español Llano extension is not available in the test host.');
 	}
 	extensionActivation ??= ext.activate();
 	await extensionActivation;

@@ -23,7 +23,7 @@ function typeName(value: number): string {
   return `tipo${suffix}`;
 }
 
-suite('Português Puro definitions', () => {
+suite('Español Llano definitions', () => {
   const docUri = getDocUri('definitions/definition.pop');
 
   // Symbols, navigation, and workspace references.

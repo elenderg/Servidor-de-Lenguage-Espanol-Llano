@@ -1,6 +1,6 @@
 {
-  "name": "portugues-puro-language-server",
-  "description": "Cliente para o Servidor de Linguagem do Português Puro",
+  "name": "espanol-llano-language-server",
+  "description": "Cliente para o Servidor de Linguagem do Español Llano",
   "version": "0.0.1",
   "license": "MIT",
   "engines": {

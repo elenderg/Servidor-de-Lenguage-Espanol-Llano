@@ -1,7 +1,7 @@
 {
-  "name": "portugues-puro-language-server",
-  "displayName": "Servidor de Linguagem Português Puro",
-  "description": "Servidor de Linguagem (LSP) para Português Puro, com recursos de navegação, análise e edição inteligente de código no Visual Studio Code.",
+  "name": "espanol-llano-language-server",
+  "displayName": "Servidor de Linguagem Español Llano",
+  "description": "Servidor de Linguagem (LSP) para Español Llano, com recursos de navegação, análise e edição inteligente de código no Visual Studio Code.",
   "version": "1.1.0",
   "author": "Elender Góis Gallas",
   "contributors": [

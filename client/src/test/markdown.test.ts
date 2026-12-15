@@ -3,7 +3,7 @@ import * as path from 'node:path';
 import type { MarkdownIt } from '../markdown';
 import { createMarkdownExtension } from '../markdown';
 
-suite('Português Puro Markdown preview', () => {
+suite('Español Llano Markdown preview', () => {
   test('Highlights POP fences with the language grammar and escapes source text', async () => {
     const extension = await createMarkdownExtension(
       path.resolve(__dirname, '../../../')

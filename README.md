@@ -1,13 +1,13 @@
-# Português Puro Language Server
+# Español Llano Language Server
 
 
-[<img src="logo.png" width="500" alt="Português Puro Language Server"/>](logo.png)
+[<img src="logo.png" width="500" alt="Español Llano Language Server"/>](logo.png)
 
-Complete language support for Português Puro in Visual Studio Code.
+Complete language support for Español Llano in Visual Studio Code.
 
 ## Description
 
-The Português Puro Language Server extends Visual Studio Code with intelligent language features for the [Português Puro](https://github.com/ElenderG/Portugues-Puro) programming language.
+The Español Llano Language Server extends Visual Studio Code with intelligent language features for the [Español Llano](https://github.com/ElenderG/Portugues-Puro) programming language.
 
 The language server analyzes source code, understands declarations and relationships between symbols, and provides intelligent navigation, diagnostics, symbol search, references, renaming, syntax highlighting and automatic formatting.
 
@@ -25,9 +25,9 @@ The language server analyzes source code, understands declarations and relations
 [<img src="./funcionalidades/estrutura.png" width="500" alt="Document symbols in Visual Studio Code"/>](./funcionalidades/estrutura.png)
 
 
-Português Puro is a general-purpose programming language designed to prioritize readability and comprehensibility. It was created by [Elender Gallas](https://www.linkedin.com/in/elender/) and [Élisson Gallas](https://www.linkedin.com/in/elissongois/).
+Español Llano is a general-purpose programming language designed to prioritize readability and comprehensibility. It was created by [Elender Gallas](https://www.linkedin.com/in/elender/) and [Élisson Gallas](https://www.linkedin.com/in/elissongois/).
 
-For more information about the language, visit the [official documentation](https://portugues-puro.gitbook.io/documentacao).
+For more information about the language, visit the [official documentation](https://espanol-llano.gitbook.io/documentacao).
 
 ## Features
 
@@ -124,7 +124,7 @@ The parser recognizes:
 - Decimal integers, fractions, mixed numbers, and hexadecimal values.
 - Boolean and null literals.
 
-Português Puro code fences tagged with `pop` are syntax-highlighted in Markdown
+Español Llano code fences tagged with `pop` are syntax-highlighted in Markdown
 files and their preview.
 
 ### Language Understanding
@@ -141,19 +141,19 @@ files and their preview.
 ## Requirements
 
 - Visual Studio Code.
-- Português Puro source files (`.pop`).
+- Español Llano source files (`.pop`).
 
-The extension uses Windows-1252 (`windows1252`) as the default encoding for Português Puro files.
+The extension uses Windows-1252 (`windows1252`) as the default encoding for Español Llano files.
 
 ## Installation
 
-Install the extension directly from the Visual Studio Code Marketplace or search for **Português Puro Language Server** in the Extensions view (`Ctrl+Shift+X`).
+Install the extension directly from the Visual Studio Code Marketplace or search for **Español Llano Language Server** in the Extensions view (`Ctrl+Shift+X`).
 
 After installation, open any `.pop` file to activate the language server.
 
 ## Related Projects
 
-- [Português Puro](https://github.com/ElenderG/Portugues-Puro) — The programming language, compiler, and documentation.
+- [Español Llano](https://github.com/ElenderG/Portugues-Puro) — The programming language, compiler, and documentation.
 
 ## Development
 
@@ -178,7 +178,7 @@ npm test
 
 ## Related Projects
 
-- [Português Puro](https://github.com/elenderg/Portugues-Puro) — The programming language, compiler, and documentation.
+- [Español Llano](https://github.com/elenderg/Portugues-Puro) — The programming language, compiler, and documentation.
 
 ## Support and Feedback
 

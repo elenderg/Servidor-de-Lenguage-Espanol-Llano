@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Português Puro Language Server are documented in this file.
+All notable changes to the Español Llano Language Server are documented in this file.
 
 ## [Unreleased]
 

@@ -106,7 +106,7 @@ export async function createMarkdownExtension(
   const grammarPath = path.join(
     extensionPath,
     'syntaxes',
-    'portugues-puro.tmLanguage.json'
+    'espanol-llano.tmLanguage.json'
   );
   await loadWASM(await readFile(wasmPath));
 
@@ -121,7 +121,7 @@ export async function createMarkdownExtension(
   });
   const grammar = await registry.loadGrammar(scopeName);
   if (!grammar) {
-    throw new Error(`Could not load the Português Puro grammar: ${grammarPath}`);
+    throw new Error(`Could not load the Español Llano grammar: ${grammarPath}`);
   }
 
   return {

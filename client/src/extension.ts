@@ -218,7 +218,7 @@ export function activate(context: ExtensionContext) {
   // Create the language client and start the client.
   client = new LanguageClient(
     'servidorDeLinguagemPortuguesPuro',
-    'Servidor de Linguagem Português Puro',
+    'Servidor de Linguagem Español Llano',
     serverOptions,
     clientOptions
   );
