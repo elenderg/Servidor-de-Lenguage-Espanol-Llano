@@ -4,46 +4,46 @@ const { formatDocument } = require('../out/documentFormatter');
 
 test('preserves instructions before conditionals and separates top-level blocks', () => {
   const source = [
-    'Um tipo estruturado é uma estrutura com',
+    'Um tipo estruturado es uma estrutura com',
     '  32 bytes,',
     '  Um campo denominado primeiro campo,',
     '\tUm segundo campo e',
-    '\tUm terceiro campo sob o campo.',
-    'Uma escolha é uma estrutura com um byte ou um número.',
-    'A variável global é uma lista com',
+    '\tUm terceiro campo sob el campo.',
+    'Uma escolha es uma estrutura com um byte ou um número.',
+    'La variable global es uma lista com',
     '  Uma string e',
     '\tUm número.',
-    'Rotina para que se faça algo:',
-    '  Decodifique $90.',
-    '  Se válido, retorne.',
-    '  Decodifique $91.',
-    'Função para que se determine se algo é verdadeiro:',
+    'Rotina para faça algo:',
+    '  Intel $90.',
+    '  Se válido, salir.',
+    '  Intel $91.',
+    'Función para determine se algo es verdadeiro:',
     '  Diga sim.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
   assert.equal(formatted, [
-    'Um tipo estruturado é uma estrutura com',
+    'Um tipo estruturado es uma estrutura com',
     '  32 bytes,',
     '  Um campo denominado primeiro campo,',
     '  Um segundo campo e',
-    '  Um terceiro campo sob o campo.',
+    '  Um terceiro campo sob el campo.',
     '',
-    'Uma escolha é uma estrutura com',
+    'Uma escolha es uma estrutura com',
     '  um byte ou',
     '  um número.',
     '',
-    'A variável global é uma lista com',
+    'La variable global es uma lista com',
     '  Uma string e',
     '  Um número.',
     '',
-    'Rotina para que se faça algo:',
-    '  Decodifique $90.',
+    'Rotina para faça algo:',
+    '  Intel $90.',
     '  Se válido,',
-    '    Retorne.',
-    '  Decodifique $91.',
+    '    Salir.',
+    '  Intel $91.',
     '',
-    'Função para que se determine se algo é verdadeiro:',
+    'Función para determine se algo es verdadeiro:',
     '  Diga sim.'
   ].join('\r\n'));
   assert.equal(formatDocument(formatted), formatted);
@@ -51,70 +51,70 @@ test('preserves instructions before conditionals and separates top-level blocks'
 
 test('capitalizes conditional statements and wraps argument lists before the first argument', () => {
   const source = [
-    'Um número é uma estrutura.',
-    'para que se faça outra coisa com um primeiro número e um segundo número e um terceiro número e um quarto número:',
-    '  Se válido, retorne.',
-    'para que se faça algo com um primeiro número e um segundo número e um terceiro número e um quarto número:',
-    '  Faça outra coisa com o primeiro número e o segundo número e o terceiro número e o quarto número.',
-    'Rotina para que se processem cinco números:',
-    '  Processe "lib.dll" "func" com 1 e 2 e 3 e 4 e 5.'
+    'Um número es uma estrutura.',
+    'para faça outra coisa com um primeiro número e um segundo número e um terceiro número e um quarto número:',
+    '  Se válido, salir.',
+    'para faça algo com um primeiro número e um segundo número e um terceiro número e um quarto número:',
+    '  Faça outra coisa com el primeiro número e el segundo número e el terceiro número e el quarto número.',
+    'Rotina para processem cinco números:',
+    '  Llamar "lib.dll" "func" com 1 e 2 e 3 e 4 e 5.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
   assert.ok(formatted.includes([
     'Faça outra coisa com',
-    '      o primeiro número e',
-    '      o segundo número e',
-    '      o terceiro número e',
-    '      o quarto número.'
+    '      el primeiro número e',
+    '      el segundo número e',
+    '      el terceiro número e',
+    '      el quarto número.'
   ].join('\r\n')));
   assert.ok(formatted.includes([
-    'Processe "lib.dll" "func" com',
+    'Llamar "lib.dll" "func" com',
     '      1 e',
     '      2 e',
     '      3 e',
     '      4 e',
     '      5.'
   ].join('\r\n')));
-  assert.ok(formatted.includes('  Se válido,\r\n    Retorne.'));
+  assert.ok(formatted.includes('  Se válido,\r\n    Salir.'));
   assert.equal(formatDocument(formatted), formatted);
 });
 
-test('keeps short arguments separated by a routine preposition on one line', () => {
+test('keeps short arguments separated by la routine preposition on one line', () => {
   const source = [
-    'Rotina para que se mova uma linha reta para a direita uns twips:',
-    '  Mova a linha reta usando os twips e 0.'
+    'Rotina para mova uma linha reta para la direita uns twips:',
+    '  Mova la linha reta usando os twips e 0.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
-  assert.ok(formatted.includes('  Mova a linha reta usando os twips e 0.'), formatted);
+  assert.ok(formatted.includes('  Mova la linha reta usando os twips e 0.'), formatted);
   assert.equal(formatDocument(formatted), formatted);
 });
 
 test('wraps statements above four arguments or column 80 and rejoins shorter input', () => {
   const source = [
-    'Um número é uma estrutura.',
-    'Um deslocamento vertical é um número.',
-    'para que se faça algo com um primeiro número e um segundo número e um terceiro número e um quarto número:',
-    '  retorne.',
-    'para que se faça outra coisa com um primeiro número e um segundo número e um terceiro número e um quarto número e um quinto número:',
-    '  retorne.',
-    'para que se adicione um deslocamento vertical para um segundo deslocamento vertical:',
-    '  retorne.',
-    'para que se subtraia um deslocamento vertical desde um segundo deslocamento vertical:',
-    '  retorne.',
-    'Rotina para que se teste:',
+    'Um número es uma estrutura.',
+    'Um deslocamento vertical es um número.',
+    'para faça algo com um primeiro número e um segundo número e um terceiro número e um quarto número:',
+    '  salir.',
+    'para faça outra coisa com um primeiro número e um segundo número e um terceiro número e um quarto número e um quinto número:',
+    '  salir.',
+    'para adicione um deslocamento vertical para um segundo deslocamento vertical:',
+    '  salir.',
+    'para subtraia um deslocamento vertical desde um segundo deslocamento vertical:',
+    '  salir.',
+    'Rotina para teste:',
     '  Faça algo com',
     '    1 e',
     '    2 e',
     '    3 e',
     '    4.',
     '  Faça outra coisa com 1 e 2 e 3 e 4 e 5.',
-    '  Adicione o deslocamento vertical inferior mais o superior deslocamento vertical dividido por 2 para o deslocamento vertical.',
-    '  Subtraia o deslocamento vertical inferior mais o deslocamento vertical superior dividido por 2 desde o deslocamento vertical.',
+    '  Adicione el deslocamento vertical inferior mais el superior deslocamento vertical dividido por 2 para el deslocamento vertical.',
+    '  Subtraia el deslocamento vertical inferior mais el deslocamento vertical superior dividido por 2 desde el deslocamento vertical.',
     '  Atribua ',
-    '    o número para',
-    '    o byte.'
+    '    el número para',
+    '    el byte.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
@@ -129,36 +129,36 @@ test('wraps statements above four arguments or column 80 and rejoins shorter inp
   ].join('\r\n')), formatted);
   assert.ok(formatted.includes([
     '  Adicione',
-    '      o deslocamento vertical inferior',
+    '      el deslocamento vertical inferior',
     '    mais',
-    '      o superior deslocamento vertical',
+    '      el superior deslocamento vertical',
     '    dividido por',
     '      2',
     '    para',
-    '      o deslocamento vertical.'
+    '      el deslocamento vertical.'
   ].join('\r\n')), formatted);
   assert.ok(formatted.includes([
     '  Subtraia',
-    '      o deslocamento vertical inferior',
+    '      el deslocamento vertical inferior',
     '    mais',
-    '      o deslocamento vertical superior',
+    '      el deslocamento vertical superior',
     '    dividido por',
     '      2',
     '    desde',
-    '      o deslocamento vertical.'
+    '      el deslocamento vertical.'
   ].join('\r\n')), formatted);
-  assert.ok(formatted.includes('  Atribua o número para o byte.'), formatted);
+  assert.ok(formatted.includes('  Atribua el número para el byte.'), formatted);
   assert.equal(formatDocument(formatted), formatted);
 });
 
-test('wraps a two-argument statement only when its end column exceeds 80', () => {
+test('wraps la two-argument statement only when its end column exceeds 80', () => {
   const prefix = 'Atribua "';
-  const suffix = '" para o byte.';
+  const suffix = '" para el byte.';
   const makeSource = endColumn => {
     const literalLength = endColumn - 2 - prefix.length - suffix.length;
     const statement = `${prefix}${'x'.repeat(literalLength)}${suffix}`;
     return [
-      'Rotina para que se teste:',
+      'Rotina para teste:',
       `  ${statement}`
     ].join('\r\n');
   };
@@ -173,15 +173,15 @@ test('wraps a two-argument statement only when its end column exceeds 80', () =>
     '  Atribua',
     `      "${'x'.repeat(81 - 2 - prefix.length - suffix.length)}"`,
     '    para',
-    '      o byte.'
+    '      el byte.'
   ].join('\r\n')), beyondLimit);
 });
 
 test('keeps wrapped statement lines within the absolute column limit', () => {
-  const longOperand = `o ${Array(14).fill('número').join(' ')}`;
+  const longOperand = `el ${Array(14).fill('número').join(' ')}`;
   const source = [
-    'Rotina para que se teste:',
-    `  Atribua ${longOperand} para o byte.`
+    'Rotina para teste:',
+    `  Atribua ${longOperand} para el byte.`
   ].join('\r\n');
   const formatted = formatDocument(source);
 
@@ -191,7 +191,7 @@ test('keeps wrapped statement lines within the absolute column limit', () => {
 test('does not wrap within words containing formatter word characters', () => {
   for (const character of ['-', '/', '&', '#', '@', "'", '£', '€', '1']) {
     const word = `alfa${character}${'beta'.repeat(20)}`;
-    const source = `Rotina para que se teste:\r\n  Diga ${word} agora.`;
+    const source = `Rotina para teste:\r\n  Diga ${word} agora.`;
     const formatted = formatDocument(source);
 
     assert.ok(
@@ -203,10 +203,10 @@ test('does not wrap within words containing formatter word characters', () => {
 
 test('keeps string literals joined to following concatenation operators', () => {
   const source = [
-    'Rotina para que se acrescente uma string para uma segunda string:',
-    '  Retorne.',
-    'Rotina para que se teste:',
-    '  Acrescente "~Finalize um " junto com o nome deste tipo para a string do cabeçalho desta rotina.'
+    'Rotina para acrescente uma string para uma segunda string:',
+    '  Salir.',
+    'Rotina para teste:',
+    '  Acrescente "~Finalize um " junto com el nome deste tipo para la string do cabeçalho desta rotina.'
   ].join('\r\n');
   const formatted = formatDocument(source);
 
@@ -227,19 +227,19 @@ test('does not insert line breaks inside literals, qualifiers, or comments', () 
   const lineComment = Array(18).fill('comentario').join(' ');
   const sources = [
     {
-      source: `Rotina para que se teste:\r\n  Atribua (${qualifier}) para o valor.`,
+      source: `Rotina para teste:\r\n  Atribua (${qualifier}) para el valor.`,
       protectedText: `(${qualifier})`
     },
     {
-      source: `Rotina para que se teste:\r\n  Atribua "${literal}" para o valor.`,
+      source: `Rotina para teste:\r\n  Atribua "${literal}" para el valor.`,
       protectedText: `"${literal}"`
     },
     {
-      source: `Rotina para que se teste:\r\n  Atribua um valor [${blockComment}] para o valor.`,
+      source: `Rotina para teste:\r\n  Atribua um valor [${blockComment}] para el valor.`,
       protectedText: `[${blockComment}]`
     },
     {
-      source: `Rotina para que se teste:\r\n  Atribua um valor \\ ${lineComment}\r\n  Faça algo.`,
+      source: `Rotina para teste:\r\n  Atribua um valor \\ ${lineComment}\r\n  Faça algo.`,
       protectedText: `\\ ${lineComment}`
     }
   ];
@@ -255,18 +255,18 @@ test('does not insert line breaks inside literals, qualifiers, or comments', () 
 test('adds one continuation level for statements containing separators and operators', () => {
   const sources = [
     [
-      'Um número é uma estrutura.',
-      'para que se faça algo com um número usando um segundo número para um terceiro número retornando um quarto número:',
-      '  retorne.',
-      'Rotina para que se teste:',
-      '  Faça algo com o número usando o segundo número para o terceiro número retornando o quarto número.'
+      'Um número es uma estrutura.',
+      'para faça algo com um número usando um segundo número para um terceiro número retornando um quarto número:',
+      '  salir.',
+      'Rotina para teste:',
+      '  Faça algo com el número usando el segundo número para el terceiro número retornando el quarto número.'
     ].join('\r\n'),
     [
-      'Um número é uma estrutura.',
-      'para que se adicione um número para um segundo número:',
-      '  retorne.',
-      'Rotina para que se teste:',
-      '  Adicione o número mais o segundo número vezes o terceiro número dividido pelo quarto número para o quinto número.'
+      'Um número es uma estrutura.',
+      'para adicione um número para um segundo número:',
+      '  salir.',
+      'Rotina para teste:',
+      '  Adicione el número mais el segundo número vezes el terceiro número dividido pelo quarto número para el quinto número.'
     ].join('\r\n')
   ];
 
@@ -274,25 +274,25 @@ test('adds one continuation level for statements containing separators and opera
   const second = formatDocument(sources[1]);
   assert.ok(first.includes([
     '  Faça algo com',
-    '      o número',
+    '      el número',
     '    usando',
-    '      o segundo número',
+    '      el segundo número',
     '    para',
-    '      o terceiro número',
+    '      el terceiro número',
     '    retornando',
-    '      o quarto número.'
+    '      el quarto número.'
   ].join('\r\n')), first);
   assert.ok(second.includes([
     '  Adicione',
-    '      o número',
+    '      el número',
     '    mais',
-    '      o segundo número',
+    '      el segundo número',
     '    vezes',
-    '      o terceiro número',
+    '      el terceiro número',
     '    dividido pelo',
     '      quarto número',
     '    para',
-    '      o quinto número.'
+    '      el quinto número.'
   ].join('\r\n')), second);
   assert.equal(formatDocument(first), first);
   assert.equal(formatDocument(second), second);
@@ -300,9 +300,9 @@ test('adds one continuation level for statements containing separators and opera
 
 test('preserves block comments after statements inside conditionals', () => {
   const source = [
-    'Rotina para que se desmanche algumas mensagens:',
-    '  Itere.',
-    '  Processe "user32.dll" "PeekMessageA" com',
+    'Rotina para desmanche algumas mensagens:',
+    '  Laço.',
+    '  Llamar "user32.dll" "PeekMessageA" com',
     '  \\ Despacha mensagens de entrada não enfileiradas,',
     '    O endereçamento duma MSG [lpMsg]',
     '    e 0 [hWnd]',
@@ -310,20 +310,20 @@ test('preserves block comments after statements inside conditionals', () => {
     '    e 0 [wMsgFilterMax]',
     '    e 1 [wRemoveMsg = PM_REMOVE]',
     '  retornando um número.',
-    '  Se o número for 0, retorne.',
-    '  Se o número for 15,',
-    '    Processe "user32.dll" "ValidateRect" com',
-    '  \\ Valida a área do cliente dentro de um retângulo.',
-    '      A janela principal do programa [hWnd]',
+    '  Se el número for 0, salir.',
+    '  Se el número for 15,',
+    '    Llamar "user32.dll" "ValidateRect" com',
+    '  \\ Valida la área do cliente dentro de um retângulo.',
+    '      La janela principal do programa [hWnd]',
     '      e 0.  [*lpRect]',
-    '  Reitere.'
+    '  Repetir.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
   assert.ok(formatted.includes('[*lpRect]'));
   assert.match(
     formatted,
-    /A janela principal do programa \[hWnd\] e\r?\n\s+0\. \[\*lpRect\]/u
+    /La janela principal do programa \[hWnd\] e\r?\n\s+0\. \[\*lpRect\]/u
   );
   assert.ok(formatted.includes([
     '    O endereçamento duma MSG [lpMsg] e',
@@ -333,14 +333,14 @@ test('preserves block comments after statements inside conditionals', () => {
     '    1 [wRemoveMsg = PM_REMOVE]'
   ].join('\r\n')), formatted);
   assert.ok(formatted.includes('      Retornando\r\n        um número.'));
-  assert.ok(formatted.includes('\\ Valida a área do cliente dentro de um retângulo.'));
+  assert.ok(formatted.includes('\\ Valida la área do cliente dentro de um retângulo.'));
   assert.doesNotMatch(formatted, /^\s*\]\s*$/mu);
   assert.equal(formatDocument(formatted), formatted);
 });
 
 test('moves argument conjunctions before trailing line comments', () => {
   const source = [
-    'Rotina para que se faça algo:',
+    'Rotina para faça algo:',
     '  Adicione',
     '    1 \\ comentário',
     '\te 2 \\ outro comentário',
@@ -355,27 +355,27 @@ test('moves argument conjunctions before trailing line comments', () => {
   assert.equal(formatDocument(formatted), formatted);
 });
 
-test('preserves loop depth after conditional Reitere and assumes an implicit loop', () => {
+test('preserves loop depth after conditional Repetir and assumes an implicit loop', () => {
   const source = [
-    'Rotina para que se mova um percorredor:',
-    '  [Itere.]',
-    '    Avance o percorredor.',
-    '    Se válido, retorne.',
-    '    Se válido, reitere.',
-    '    Avance o percorredor.',
-    '  Reitere.'
+    'Rotina para mova um percorredor:',
+    '  [Laço.]',
+    '    Avance el percorredor.',
+    '    Se válido, salir.',
+    '    Se válido, repetir.',
+    '    Avance el percorredor.',
+    '  Repetir.'
   ].join('\r\n');
 
   const formatted = formatDocument(source);
   assert.ok(formatted.includes([
-    '  [Itere.]',
-    '    Avance o percorredor.',
+    '  [Laço.]',
+    '    Avance el percorredor.',
     '    Se válido,',
-    '      Retorne.',
+    '      Salir.',
     '    Se válido,',
-    '      Reitere.',
-    '    Avance o percorredor.',
-    '  Reitere.'
+    '      Repetir.',
+    '    Avance el percorredor.',
+    '  Repetir.'
   ].join('\r\n')), formatted);
   assert.equal(formatDocument(formatted), formatted);
 });

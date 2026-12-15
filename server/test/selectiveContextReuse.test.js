@@ -112,7 +112,7 @@ test('indexes root POP files at startup when the client reports no workspace fol
     uri: pathToFileURL(workspace).toString(),
     name: 'startup-index-test'
   };
-  fs.writeFileSync(sourcePath, 'Uma localização é uma estrutura.', 'utf8');
+  fs.writeFileSync(sourcePath, 'Uma localização es uma estrutura.', 'utf8');
 
   const child = spawn(
     process.execPath,
@@ -182,15 +182,15 @@ test('resolves only the requested statement and reuses its semantic result', asy
     name: 'lazy-semantic-test'
   };
   const source = [
-    'Um byte é um byte.',
-    'Rotina para que se some um byte denominado valor:',
-    '  Retorne.',
-    'Rotina para que se bar:',
-    '  Retorne.',
-    'Rotina para que se teste:',
+    'Um byte es um byte.',
+    'Rotina para some um byte denominado valor:',
+    '  Salir.',
+    'Rotina para bar:',
+    '  Salir.',
+    'Rotina para teste:',
     '  Some 1.',
     '  Bar.',
-    '  Retorne.'
+    '  Salir.'
   ].join('\n');
   writeWindows1252(filePath, source);
 
@@ -357,11 +357,11 @@ test('discards queued viewport analysis after the document changes', async () =>
     name: 'stale-semantic-test'
   };
   const source = [
-    'Rotina para que se bar:',
-    '  Retorne.',
-    'Rotina para que se teste:',
+    'Rotina para bar:',
+    '  Salir.',
+    'Rotina para teste:',
     ...Array.from({ length: 1000 }, () => '  Bar.'),
-    '  Retorne.'
+    '  Salir.'
   ].join('\n');
   const changedSource = source.replaceAll('  Bar.', '  Baz.');
   writeWindows1252(filePath, source);
@@ -510,7 +510,7 @@ test('discards queued viewport analysis after the document changes', async () =>
   }
 });
 
-test('indexes sibling POP files when opening a file outside the workspace folder', async () => {
+test('indexes sibling POP files when opening la file outside the workspace folder', async () => {
   const temporaryDirectory = fs.mkdtempSync(
     path.join(os.tmpdir(), 'pop-lsp-sibling-catalog-')
   );
@@ -530,20 +530,20 @@ test('indexes sibling POP files when opening a file outside the workspace folder
     name: 'sibling-catalog-test'
   };
   const openedSource = [
-    'Um cliente é uma localização.',
-    'Rotina para que se teste:',
+    'Um cliente es uma localização.',
+    'Rotina para teste:',
     '  Execute algo.',
-    '  Empilhe a configuração.',
-    '  Retorne.'
+    '  Push la configuração.',
+    '  Salir.'
   ].join('\n');
   writeWindows1252(openedPath, openedSource);
   writeWindows1252(siblingPath, [
-    'Uma localização é uma estrutura.',
-    'A configuração é um byte.',
-    'Rotina para que se execute algo:',
-    '  Retorne.'
+    'Uma localização es uma estrutura.',
+    'La configuração es um byte.',
+    'Rotina para execute algo:',
+    '  Salir.'
   ].join('\n'));
-  writeWindows1252(nestedPath, 'Um tipo aninhado é um byte.');
+  writeWindows1252(nestedPath, 'Um tipo aninhado es um byte.');
 
   const child = spawn(
     process.execPath,
@@ -660,9 +660,9 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
     uri: pathToFileURL(workspace).toString(),
     name: 'selective-context-test'
   };
-  const initialAlpha = 'Uma alfa é um tipo ausente.';
-  const initialBeta = 'Um beta é uma alfa.';
-  const initialGamma = 'Uma gama é um byte.';
+  const initialAlpha = 'Uma alfa es um tipo ausente.';
+  const initialBeta = 'Um beta es uma alfa.';
+  const initialGamma = 'Uma gama es um byte.';
   writeWindows1252(alphaPath, initialAlpha);
   writeWindows1252(betaPath, initialBeta);
   writeWindows1252(gammaPath, initialGamma);
@@ -738,7 +738,7 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
       method: 'textDocument/didChange',
       params: {
         textDocument: { uri: alphaUri, version: 2 },
-        contentChanges: [{ text: 'Uma alfa é um byte.' }]
+        contentChanges: [{ text: 'Uma alfa es um byte.' }]
       }
     });
     const diagnosticRefresh = await waitForEvent(
@@ -755,7 +755,7 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
       method: 'textDocument/didChange',
       params: {
         textDocument: { uri: alphaUri, version: 3 },
-        contentChanges: [{ text: 'Uma alfa final é um byte.' }]
+        contentChanges: [{ text: 'Uma alfa final es um byte.' }]
       }
     });
     const selectiveStartIndex = client.events.length;
@@ -809,15 +809,15 @@ test('provides cached semantic tokens only for simple type declarations', async 
     name: 'semantic-token-test'
   };
   const source = [
-    'Um [comentário] nome [comentário] do tipo [comentário] derivado é [comentário] um nome [comentário] do tipo base.',
+    'Um [comentário] nome [comentário] do tipo [comentário] derivado es [comentário] um nome [comentário] do tipo base.',
     'Uma',
     '  coisa derivada',
     '  são',
     '  uns tipos',
     '  base.',
-    'Um pchar é um ponteiro para um byte.',
+    'Um pchar es um puntero para um byte.',
     'Um centímetro são 254/100 polegadas.',
-    'Uma word é uma estrutura com Um byte denominado byte inicial.'
+    'Uma word es uma estrutura com Um byte denominado byte inicial.'
   ].join('\n');
   writeWindows1252(filePath, source);
 
@@ -918,7 +918,7 @@ test('provides cached semantic tokens only for simple type declarations', async 
       { text: 'do', type: 'popTypeDeclarationName' },
       { text: 'tipo', type: 'popTypeDeclarationName' },
       { text: 'derivado', type: 'popTypeDeclarationName' },
-      { text: 'é', type: 'popSimpleTypeOperator' },
+      { text: 'es', type: 'popSimpleTypeOperator' },
       { text: 'um', type: 'popTypeArticle' },
       { text: '.', type: 'popTypeTerminator' }
     ]);
@@ -964,11 +964,11 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
     uri: pathToFileURL(workspace).toString(),
     name: 'body-only-incremental-test'
   };
-  const invalidSource = 'Uma alfa é um tipo ausente.';
+  const invalidSource = 'Uma alfa es um tipo ausente.';
   const initialRoutine = [
-    'Um valor é um byte.',
-    'Rotina para que se altere:',
-    '  Retorne.'
+    'Um valor es um byte.',
+    'Rotina para altere:',
+    '  Salir.'
   ].join('\n');
   writeWindows1252(invalidPath, invalidSource);
   writeWindows1252(routinePath, initialRoutine);
@@ -1032,9 +1032,9 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
       }
     });
     const changedRoutine = [
-      'Um valor é um byte.',
-      'Rotina para que se altere:',
-      '  Atribua 1 para o valor.'
+      'Um valor es um byte.',
+      'Rotina para altere:',
+      '  Atribua 1 para el valor.'
     ].join('\n');
     const startIndex = client.events.length;
     client.send({
@@ -1050,7 +1050,7 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
       client.events,
       event => event.event === 'workspace-refresh' &&
         event.sourceChanges === 1,
-      'incremental reuse for a body-only change',
+      'incremental reuse for la body-only change',
       startIndex
     );
     assert.equal(refresh.documents, 2);
@@ -1083,21 +1083,21 @@ test('keeps routine bodies unresolved across edits until requested', async () =>
     name: 'routine-checkpoint-test'
   };
   const initialSource = [
-    'Uma pessoa é uma estrutura.',
-    'O usuário é uma pessoa.',
-    'Rotina para que se primeira:',
-    '  Retorne.',
-    'Rotina para que se segunda:',
-    '  Retorne.',
-    'Rotina para que se chamadora:',
+    'Uma pessoa es uma estrutura.',
+    'O usuário es uma pessoa.',
+    'Rotina para primeira:',
+    '  Salir.',
+    'Rotina para segunda:',
+    '  Salir.',
+    'Rotina para chamadora:',
     '  Segunda.',
-    '  Retorne.',
-    'Rotina para que se independente:',
-    '  Retorne.'
+    '  Salir.',
+    'Rotina para independente:',
+    '  Salir.'
   ].join('\n');
   const changedSource = initialSource.replace(
-    'Rotina para que se segunda:\n  Retorne.',
-    'Rotina para que se segunda:\n  Pare.'
+    'Rotina para segunda:\n  Salir.',
+    'Rotina para segunda:\n  Interrumpir.'
   );
   writeWindows1252(routinePath, initialSource);
 
@@ -1188,11 +1188,11 @@ test('keeps routine bodies unresolved across edits until requested', async () =>
     );
     assert.equal(baseParse.reusedDeclarationCount, 2);
     for (const phase of [
-      'a análise léxica e o mascaramento de comentários',
-      'a análise sintática',
-      'a construção do catálogo de símbolos',
-      'a resolução de dependências entre tipos',
-      'a resolução de chamadas de rotinas'
+      'la análise lesxica e el mascaramento de comentários',
+      'la análise sintática',
+      'la construção do catálogo de símbolos',
+      'la resolução de dependências entre tipos',
+      'la resolução de chamadas de rotinas'
     ]) {
       assert.ok(client.events.some(event =>
         event.event === 'stage-progress' &&
@@ -1224,8 +1224,8 @@ test('keeps routine bodies unresolved across edits until requested', async () =>
     assert.equal(symbols.result.length, 6);
 
     const changedHeaderSource = changedSource.replace(
-      'Rotina para que se segunda:',
-      'Rotina para que se terceira:'
+      'Rotina para segunda:',
+      'Rotina para terceira:'
     );
     const headerEditStart = client.events.length;
     client.send({
@@ -1298,32 +1298,32 @@ test('treats declaration whitespace as non-semantic but preserves literal spaces
     name: 'declaration-whitespace-test'
   };
   const initialDeclarations = [
-    'Uma pessoa é uma estrutura com um byte denominado idade.',
-    'Uma string é uma estrutura.',
-    'O padrão é uma string igual a "a  b".',
-    'Rotina para que se consulte:',
-    '  Retorne.'
+    'Uma pessoa es uma estrutura com um byte denominado idade.',
+    'Uma string es uma estrutura.',
+    'O padrão es uma string igual la "la  b".',
+    'Rotina para consulte:',
+    '  Salir.'
   ].join('\n');
   const consumerSource = [
-    'Um cliente é uma pessoa.',
-    'O texto é uma string.',
-    'Rotina para que se copie:',
-    '  Atribua o padrão para o texto.',
-    '  Retorne.'
+    'Um cliente es uma pessoa.',
+    'O texto es uma string.',
+    'Rotina para copie:',
+    '  Atribua el padrão para el texto.',
+    '  Salir.'
   ].join('\n');
   const whitespaceChangedDeclarations = [
-    'Uma pessoa é uma',
+    'Uma pessoa es uma',
     '  estrutura com um byte',
     '  denominado idade.',
-    'Uma string é uma estrutura.',
-    'O padrão é uma string igual a "a  b".',
+    'Uma string es uma estrutura.',
+    'O padrão es uma string igual la "la  b".',
     '',
-    'Rotina para que se consulte:',
-    '  Retorne.'
+    'Rotina para consulte:',
+    '  Salir.'
   ].join('\n');
   const literalChangedDeclarations = whitespaceChangedDeclarations.replace(
-    '"a  b"',
-    '"a b"'
+    '"la  b"',
+    '"la b"'
   );
   writeWindows1252(declarationsPath, initialDeclarations);
   writeWindows1252(consumerPath, consumerSource);
@@ -1449,21 +1449,21 @@ test('treats declaration whitespace as non-semantic but preserves literal spaces
 test('excludes the current document base routines from contextual candidates', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-catalog-'));
   const librarySource = [
-    'Rotina para que se bar:',
-    '  Retorne.'
+    'Rotina para bar:',
+    '  Salir.'
   ].join('\n');
   const source = [
-    'Rotina para que se some um byte:',
-    '  Retorne.',
-    'Rotina para que se teste:',
+    'Rotina para some um byte:',
+    '  Salir.',
+    'Rotina para teste:',
     '  Some 1.',
     '  Bar.',
-    '  Retorne.'
+    '  Salir.'
   ].join('\n');
   const filePath = path.join(workspace, 'routines.llano');
   const libraryPath = path.join(workspace, 'library.llano');
   const uri = pathToFileURL(filePath).toString();
-  const openedUri = uri.replace(/^file:\/\/\/([A-Za-z]):/u, 'file:///$1%3A');
+  const openedUri = uri.replace(/^file:\/\/\/([La-Za-z]):/u, 'file:///$1%3A');
   const libraryUri = pathToFileURL(libraryPath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -1505,56 +1505,56 @@ test('excludes the current document base routines from contextual candidates', a
         name: 'routine-hover-test'
       };
       const source = [
-        'Um número é uma estrutura.',
-        'Um segundo número é um número.',
-        'Um número base é uma estrutura com um byte denominado primeiro byte.',
-        'Um número identificador é um número base.',
-        'Um módulo é uma estrutura com um número identificador denominado número identificador.',
-        'Uma base estruturada é uma estrutura com um byte denominado campo base.',
-        'Um tipo derivado é uma base estruturada com um byte denominado campo próprio.',
-        'Um ponteiro é uma estrutura com 4 bytes.',
-        'Uma coisa é uma estrutura com um número denominado valor.',
-        'Uma lista estruturada é uma estrutura.',
-        'Uma lista é um ponteiro para uma lista estruturada.',
-        'Uma linha de texto é uma estrutura.',
-        'O resultado é uma linha de texto.',
-        'O valor global é um tipo derivado com um byte denominado campo global.',
-        'A lista atual é uma lista.',
-        'Função para que se determine se um número é um segundo número: Diga sim.',
-        'Função para que se atribua o valor duma coisa para um número: Retorne.',
-        'Rotina para que se faça algo: Retorne.',
-        'Rotina para que se use um ponteiro: Retorne.',
-        'Rotina para que se use um tipo derivado:',
+        'Um número es uma estrutura.',
+        'Um segundo número es um número.',
+        'Um número base es uma estrutura com um byte denominado primeiro byte.',
+        'Um número identificador es um número base.',
+        'Um módulo es uma estrutura com um número identificador denominado número identificador.',
+        'Uma base estruturada es uma estrutura com um byte denominado campo base.',
+        'Um tipo derivado es uma base estruturada com um byte denominado campo próprio.',
+        'Um puntero es uma estrutura com 4 bytes.',
+        'Uma coisa es uma estrutura com um número denominado valor.',
+        'Uma lista estruturada es uma estrutura.',
+        'Uma lista es um puntero para uma lista estruturada.',
+        'Uma linha de texto es uma estrutura.',
+        'O resultado es uma linha de texto.',
+        'O valor global es um tipo derivado com um byte denominado campo global.',
+        'La lista atual es uma lista.',
+        'Función para determine se um número es um segundo número: Diga sim.',
+        'Función para atribua el valor duma coisa para um número: Salir.',
+        'Rotina para faça algo: Salir.',
+        'Rotina para use um puntero: Salir.',
+        'Rotina para use um tipo derivado:',
         '  Atribua 0 para um tipo derivado denominado contagem.',
-        '  Atribua 1 para o número identificador deste módulo.',
-        'Rotina para que se teste um número:',
-        '  Se o número for um segundo número, retorne.',
-        '  Preserve o número.',
-        '  Itere.',
-        '    Pare.',
-        '  Reitere.',
-        '  Processe "biblioteca.dll" "função.dll".',
-        '  Decodifique $DEADBEEF.',
-        '  Empilhe 123.',
-        '  Empilhe o número.',
-        '  Atribua a primeira linha de texto desta lista atual para o resultado.',
-        '  Atribua a última linha de texto desta lista atual para o resultado.',
-        '  Atribua a próxima linha de texto desta lista atual para o resultado.',
-        '  Atribua a linha de texto anterior desta lista atual para o resultado.',
-        ...['o', 'a', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
+        '  Atribua 1 para el número identificador deste módulo.',
+        'Rotina para teste um número:',
+        '  Se el número for um segundo número, salir.',
+        '  Privatizar el número.',
+        '  Laço.',
+        '    Interrumpir.',
+        '  Repetir.',
+        '  Llamar "biblioteca.dll" "función.dll".',
+        '  Intel $DEADBEEF.',
+        '  Push 123.',
+        '  Push el número.',
+        '  Atribua la primeira linha de texto desta lista atual para el resultado.',
+        '  Atribua la última linha de texto desta lista atual para el resultado.',
+        '  Atribua la próxima linha de texto desta lista atual para el resultado.',
+        '  Atribua la linha de texto anterior desta lista atual para el resultado.',
+        ...['el', 'la', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
           `  Escreva ${word} valor para StdOut.`
         ),
         ...['um', 'uma', 'uns', 'umas', 'esse', 'essa', 'esses', 'essas'].map(word =>
           `  Escreva ${word} valor para StdOut.`
         ),
         ...['deste', 'desta', 'destes', 'destas', 'dum', 'duma', 'duns', 'dumas'].map(word =>
-          `  Escreva o nome ${word} cliente para StdOut.`
+          `  Escreva el nome ${word} cliente para StdOut.`
         ),
-        '  Escreva o endereçamento dum byte para StdOut.',
-        '  Escreva a magnitude dum byte para StdOut.',
+        '  Escreva el endereçamento dum byte para StdOut.',
+        '  Escreva la magnitude dum byte para StdOut.',
         '  Escreva "este" para StdOut.',
         '  \\ magnitude',
-        '  Retorne.'
+        '  Salir.'
       ].join('\n');
       writeWindows1252(filePath, source);
 
@@ -1606,7 +1606,7 @@ test('excludes the current document base routines from contextual candidates', a
 
         for (const [needle, expected] of [
           ['faça algo', 'Rotina para que se'],
-          ['for um segundo número', 'Função para que se determine se']
+          ['for um segundo número', 'Función para determine se']
         ]) {
           const offset = source.indexOf(needle);
           const position = {
@@ -1622,7 +1622,7 @@ test('excludes the current document base routines from contextual candidates', a
 
         const derivedTypeOffset = source.indexOf(
           'tipo derivado',
-          source.indexOf('Rotina para que se use um tipo derivado')
+          source.indexOf('Rotina para use um tipo derivado')
         );
         const derivedTypePosition = {
           line: source.slice(0, derivedTypeOffset).split('\n').length - 1,
@@ -1699,8 +1699,8 @@ test('excludes the current document base routines from contextual candidates', a
         }
 
         const parameterOffset = source.indexOf(
-          'ponteiro:',
-          source.indexOf('Rotina para que se use')
+          'puntero:',
+          source.indexOf('Rotina para use')
         );
         const parameterPosition = {
           line: source.slice(0, parameterOffset).split('\n').length - 1,
@@ -1713,7 +1713,7 @@ test('excludes the current document base routines from contextual candidates', a
         const parameterContents = parameterHover.result?.contents?.value ?? '';
         for (const expected of [
           'Parâmetro',
-          'Tipo: `ponteiro`',
+          'Tipo: `puntero`',
           'Tipo base: `estrutura`.',
           '**Campos**',
           '- `bytes` 4'
@@ -1724,28 +1724,28 @@ test('excludes the current document base routines from contextual candidates', a
           );
         }
 
-        const routineStart = source.indexOf('Rotina para que se teste');
+        const routineStart = source.indexOf('Rotina para teste');
         for (const [needle, expected] of [
-          ['Itere.', ['inicia um laço de repetição']],
-          ['Reitere.', ['início do laço de repetição atual']],
-          ['Pare.', ['abandona o laço de repetição atual']],
-          ['Retorne.', ['devolve o controle de execução']],
-          ['Processe', [
-            'Processe "biblioteca.dll" "função.dll".',
-            'Processe o ponteiro.'
+          ['Laço.', ['inicia um laço de repetição']],
+          ['Repetir.', ['início do laço de repetição atual']],
+          ['Interrumpir.', ['abandona el laço de repetição atual']],
+          ['Salir.', ['devolve el controle de execução']],
+          ['Llamar', [
+            'Llamar "biblioteca.dll" "función.dll".',
+            'Llamar el puntero.'
           ]],
-          ['Decodifique', [
-            'Decodifique $DEADBEEF.',
-            'Decodifique $BebaCafe.'
+          ['Intel', [
+            'Intel $DEADBEEF.',
+            'Intel $BebaCafe.'
           ]],
-          ['Empilhe', [
+          ['Push', [
             'empilha na pilha (*stack*) um valor de 1, 2 ou 4 bytes',
-            'Empilhe 123.',
-            'Empilhe a variável.'
+            'Push 123.',
+            'Push la variable.'
           ]],
-          ['Preserve', [
+          ['Privatizar', [
             'cópia temporária do parâmetro',
-            'Preserve o identificador.'
+            'Privatizar el identificador.'
           ]]
         ]) {
           const offset = source.indexOf(needle, routineStart);
@@ -1767,10 +1767,10 @@ test('excludes the current document base routines from contextual candidates', a
         }
 
         const keywordHoverChecks = [
-          ...['o', 'a', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word => [
+          ...['el', 'la', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word => [
             `Escreva ${word} valor`,
             word,
-            'Declarar uma variável global'
+            'Declarar uma variable global'
           ]),
           ...['um', 'uma', 'uns', 'umas', 'esse', 'essa', 'esses', 'essas'].map(word => [
             `Escreva ${word} valor`,
@@ -1778,21 +1778,21 @@ test('excludes the current document base routines from contextual candidates', a
             'declarar um novo tipo'
           ]),
           ...['deste', 'desta', 'destes', 'destas'].map(word => [
-            `Escreva o nome ${word} cliente`,
+            `Escreva el nome ${word} cliente`,
             word,
             'acessar um campo de lista ou estrutura'
           ]),
           ...['dum', 'duma', 'duns', 'dumas'].map(word => [
-            `Escreva o nome ${word} cliente`,
+            `Escreva el nome ${word} cliente`,
             word,
             'criar um tipo estruturado'
           ]),
-          ['Escreva o endereçamento dum byte', 'endereçamento', 'obter o endereço'],
-          ['Escreva a magnitude dum byte', 'magnitude', 'tamanho (em bytes)'],
-          ['Atribua a primeira linha de texto', 'primeira', 'acessar campos de listas'],
-          ['Atribua a última linha de texto', 'última', 'acessar campos de listas'],
-          ['Atribua a próxima linha de texto', 'próxima', 'acessar campos de listas'],
-          ['Atribua a linha de texto anterior', 'anterior', 'acessar campos de listas']
+          ['Escreva el endereçamento dum byte', 'endereçamento', 'obter el endereço'],
+          ['Escreva la magnitude dum byte', 'magnitude', 'tamanho (em bytes)'],
+          ['Atribua la primeira linha de texto', 'primeira', 'acessar campos de listas'],
+          ['Atribua la última linha de texto', 'última', 'acessar campos de listas'],
+          ['Atribua la próxima linha de texto', 'próxima', 'acessar campos de listas'],
+          ['Atribua la linha de texto anterior', 'anterior', 'acessar campos de listas']
         ];
         for (const [needle, word, expected] of keywordHoverChecks) {
           const phraseOffset = source.indexOf(needle, routineStart);
@@ -1858,16 +1858,16 @@ test('excludes the current document base routines from contextual candidates', a
         name: 'semantic-worklist-test'
       };
       const initialTypes = [
-        'Uma pessoa é uma estrutura.',
-        'Uma palavra é um byte.'
+        'Uma pessoa es uma estrutura.',
+        'Uma palavra es um byte.'
       ].join('\n');
       const changedTypes = initialTypes.replace(
-        'Uma pessoa é uma estrutura.',
-        'Uma pessoa é um byte.'
+        'Uma pessoa es uma estrutura.',
+        'Uma pessoa es um byte.'
       );
       const consumerSource = [
-        'Um cliente é uma pessoa.',
-        'Uma letra é uma palavra.'
+        'Um cliente es uma pessoa.',
+        'Uma letra es uma palavra.'
       ].join('\n');
       writeWindows1252(typesPath, initialTypes);
       writeWindows1252(consumerPath, consumerSource);
@@ -2106,13 +2106,13 @@ test('returns current symbols for documents opened concurrently during startup',
     uri: pathToFileURL(workspace).toString(),
     name: 'document-symbol-startup-test'
   };
-  const diskSource = 'Uma declaracao antiga é um byte.';
+  const diskSource = 'Uma declaracao antiga es um byte.';
   const documentSource = [
-    'Um caractere é um byte.',
-    'Uma pessoa é uma estrutura com um byte denominado idade.',
-    'O usuário é uma pessoa.',
-    'para que se conte usando um caractere denominado letra:',
-    '  Retorne.'
+    'Um caractere es um byte.',
+    'Uma pessoa es uma estrutura com um byte denominado idade.',
+    'O usuário es uma pessoa.',
+    'para conte usando um caractere denominado letra:',
+    '  Salir.'
   ].join('\n');
   const documentsToOpen = [16, 16384, 524288].map((paddingSize, documentIndex) => {
     const directory = path.join(workspace, `document-${documentIndex}`);
@@ -2209,19 +2209,19 @@ test('document symbols reflect edits and reopening the same URI', async () => {
     name: 'document-symbol-sync-test'
   };
   const initialSource = [
-    'Um caractere é um byte.',
-    'Uma pessoa é uma estrutura com um byte denominado idade.',
-    'O usuário é uma pessoa.'
+    'Um caractere es um byte.',
+    'Uma pessoa es uma estrutura com um byte denominado idade.',
+    'O usuário es uma pessoa.'
   ].join('\n');
   const changedSource = [
-    'Um caractere é um byte.',
-    'Uma caixa é uma estrutura com um byte denominado largura.',
-    'O desenho é uma caixa.'
+    'Um caractere es um byte.',
+    'Uma caixa es uma estrutura com um byte denominado largura.',
+    'O desenho es uma caixa.'
   ].join('\n');
   const reopenedSource = [
-    'Um caractere é um byte.',
-    'Uma cor é uma estrutura com um byte denominado matiz.',
-    'O tom é uma cor.'
+    'Um caractere es um byte.',
+    'Uma cor es uma estrutura com um byte denominado matiz.',
+    'O tom es uma cor.'
   ].join('\n');
   writeWindows1252(filePath, initialSource);
 

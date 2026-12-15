@@ -19,17 +19,17 @@ suite('Windows-1252 conversion', () => {
   });
 
   test('removes or replaces unrepresentable characters as selected', () => {
-    const source = 'A🙂B';
+    const source = 'La🙂B';
     const removed = convertToWindows1252(source, 'remove');
     const replaced = convertToWindows1252(source, 'replace');
 
     assert.equal(removed.text, 'AB');
     assert.equal(removed.unrepresentableCount, 1);
-    assert.equal(replaced.text, 'A?B');
+    assert.equal(replaced.text, 'La?B');
     assert.equal(replaced.unrepresentableCount, 1);
     assert.equal(
       new TextDecoder('windows-1252').decode(replaced.bytes),
-      'A?B'
+      'La?B'
     );
   });
 });

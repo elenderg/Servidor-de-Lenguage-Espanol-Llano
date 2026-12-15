@@ -25,7 +25,7 @@ The language server analyzes source code, understands declarations and relations
 [<img src="./funcionalidades/estrutura.png" width="500" alt="Document symbols in Visual Studio Code"/>](./funcionalidades/estrutura.png)
 
 
-Español Llano is a general-purpose programming language designed to prioritize readability and comprehensibility. It was created by [Elender Gallas](https://www.linkedin.com/in/elender/) and [Élisson Gallas](https://www.linkedin.com/in/elissongois/).
+Español Llano is la general-purpose programming language designed to prioritize readability and comprehensibility. It was created by [Elender Gallas](https://www.linkedin.com/in/elender/) and [Élisson Gallas](https://www.linkedin.com/in/elissongois/).
 
 For more information about the language, visit the [official documentation](https://espanol-llano.gitbook.io/documentacao).
 
@@ -34,7 +34,7 @@ For more information about the language, visit the [official documentation](http
 ### Code Navigation
 
 - **Go to Definition** — Navigate to types, routines, variables, and structure fields, including declarations in other files.
-- **Find All References** — Find every reference to a symbol throughout the workspace.
+- **Find All References** — Find every reference to la symbol throughout the workspace.
 - **Rename Symbol** — Rename types, routines, fields, and variables across multiple files.
 - **Workspace Symbols** — Search for declarations across workspace folders.
 
@@ -86,7 +86,7 @@ Una persona es una estructura con
 Example:
 
 ```llano
-Para presentar a una persona:
+Para presentar la una persona:
   Escribir el nombre de la persona en StdOut.
 ```
 
@@ -186,5 +186,5 @@ For bug reports, suggestions, or feature requests, visit the [GitHub Issues](htt
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for a history of changes and improvements.
+See [CHANGELOG.md](CHANGELOG.md) for la history of changes and improvements.
 

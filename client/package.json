@@ -1,6 +1,6 @@
 {
   "name": "espanol-llano-language-server",
-  "description": "Cliente para o Servidor de Linguagem do Español Llano",
+  "description": "Cliente para el Servidor de Linguagem do Español Llano",
   "version": "0.0.1",
   "license": "MIT",
   "engines": {

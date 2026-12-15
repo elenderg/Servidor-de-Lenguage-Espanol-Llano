@@ -122,7 +122,7 @@ async function convertUtf8File(uriString: string): Promise<boolean> {
     const replaceAction = 'Substituir por ?';
     const keepAction = 'Manter UTF-8';
     const choice = await vscode.window.showWarningMessage(
-      `"${path.basename(uri.fsPath)}" contém ${probe.unrepresentableCount} caractere(s) que não podem ser representados em Windows-1252.`,
+      `"${path.basename(uri.fsPath)}" contesm ${probe.unrepresentableCount} caractere(s) que não podem ser representados em Windows-1252.`,
       { modal: true },
       removeAction,
       replaceAction,
@@ -137,7 +137,7 @@ async function convertUtf8File(uriString: string): Promise<boolean> {
     const convertAction = 'Converter para Windows-1252';
     const keepAction = 'Manter UTF-8';
     const choice = await vscode.window.showWarningMessage(
-      `"${path.basename(uri.fsPath)}" está em UTF-8, mas o compilador aceita Windows-1252. Deseja converter o arquivo?`,
+      `"${path.basename(uri.fsPath)}" está em UTF-8, mas el compilador aceita Windows-1252. Deseja converter el arquivo?`,
       { modal: true },
       convertAction,
       keepAction
@@ -161,11 +161,11 @@ async function convertUtf8File(uriString: string): Promise<boolean> {
         conversion.text
       );
       if (!await workspace.applyEdit(edit)) {
-        throw new Error(`Não foi possível atualizar o documento "${uri.fsPath}".`);
+        throw new Error(`Não foi possível atualizar el documento "${uri.fsPath}".`);
       }
     }
     if (openDocument.isDirty && !await openDocument.save()) {
-      throw new Error(`Não foi possível salvar o documento "${uri.fsPath}".`);
+      throw new Error(`Não foi possível salvar el documento "${uri.fsPath}".`);
     }
   }
 
@@ -277,7 +277,7 @@ const stopProfileCommand = vscode.commands.registerCommand(
         await client.sendRequest('pop/profile/stop');
 
         vscode.window.showInformationMessage(
-            'Captura de CPU encerrada. Verifique a saída do servidor de linguagem para localizar o arquivo.'
+            'Captura de CPU encerrada. Verifique la saída do servidor de linguagem para localizar el arquivo.'
         );
     }
 );

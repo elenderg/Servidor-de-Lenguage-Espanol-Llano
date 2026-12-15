@@ -19,7 +19,7 @@ suite('Español Llano Markdown preview', () => {
     };
     extension.extendMarkdownIt(markdown);
 
-    const html = markdown.options.highlight('Retorne 42.', 'llano', '');
+    const html = markdown.options.highlight('Salir 42.', 'llano', '');
     assert.match(html ?? '', /llano-keyword/);
     assert.match(html ?? '', /llano-number/);
     const escaped = markdown.options.highlight("\"<script>\"", 'llano', '');

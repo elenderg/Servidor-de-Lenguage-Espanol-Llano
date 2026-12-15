@@ -24,47 +24,47 @@ suite('Español Llano document formatting', () => {
 
   test('Formats structure fields, statements, conditionals, and loops structurally', async () => {
     const formatted = await format([
-      'Uma string é uma estrutura com um caractere inicial e um caractere final.',
-      'Uma caixa é uma estrutura com um byte.',
-      'Rotina para que se exemplifique:',
+      'Uma string es uma estrutura com um caractere inicial e um caractere final.',
+      'Uma caixa es uma estrutura com um byte.',
+      'Rotina para exemplifique:',
       'Se válido,',
       'Faça y;',
       'Faça z.',
-      'Itere.',
-      'Pare.',
-      'Reitere.'
+      'Laço.',
+      'Interrumpir.',
+      'Repetir.'
     ].join('\n'));
 
     assert.equal(formatted, [
-      'Uma string é uma estrutura com',
+      'Uma string es uma estrutura com',
       '  um caractere inicial e',
       '  um caractere final.',
       '',
-      'Uma caixa é uma estrutura com',
+      'Uma caixa es uma estrutura com',
       '  um byte.',
       '',
-      'Rotina para que se exemplifique:',
+      'Rotina para exemplifique:',
       '  Se válido,',
       '    Faça y;',
       '    Faça z.',
-      '  Itere.',
-      '    Pare.',
-      '  Reitere.'
+      '  Laço.',
+      '    Interrumpir.',
+      '  Repetir.'
     ].join('\n'));
   });
 
   test('Wraps arithmetic and concatenation operators with one continuation indent', async () => {
     const formatted = await format([
-      'A quantidade é um byte.',
-      'Rotina para que se exemplifique:',
-      'Atribua 1 mais 2 menos 3 vezes 4 para a quantidade.',
-      'Atribua "a" junto com "b" para a quantidade.',
-      'Atribua 8 dividido por 2 para a quantidade.'
+      'La quantidade es um byte.',
+      'Rotina para exemplifique:',
+      'Atribua 1 mais 2 menos 3 vezes 4 para la quantidade.',
+      'Atribua "la" junto com "b" para la quantidade.',
+      'Atribua 8 dividido por 2 para la quantidade.'
     ].join('\n'));
 
     assert.equal(formatted, [
-      'A quantidade é um byte.',
-      'Rotina para que se exemplifique:',
+      'La quantidade es um byte.',
+      'Rotina para exemplifique:',
       '  Atribua',
       '      1',
       '    mais',
@@ -74,32 +74,32 @@ suite('Español Llano document formatting', () => {
       '    vezes',
       '      4',
       '    para',
-      '      a quantidade.',
-      '  Atribua "a" junto com "b" para a quantidade.',
-      '  Atribua 8 dividido por 2 para a quantidade.'
+      '      la quantidade.',
+      '  Atribua "la" junto com "b" para la quantidade.',
+      '  Atribua 8 dividido por 2 para la quantidade.'
     ].join('\n'));
   });
 
   test('Wraps expressions and returning clauses, preserving literals and comments', async () => {
     const source = [
-      'A variável X é um byte.',
-      'A variável Y é um byte.',
-      'A variável Z é um byte.',
-      'Rotina para que se exemplifique:',
-      '\tProcesse "NomeBiblioteca" "NomeDaFunção" com a variável X e a variável Y e a variável Z retornando um byte denominado resultado. [Comentário e mais]',
+      'La variable X es um byte.',
+      'La variable Y es um byte.',
+      'La variable Z es um byte.',
+      'Rotina para exemplifique:',
+      '\tProcesse "NomeBiblioteca" "NomeDaFunción" com la variable X e la variable Y e la variable Z retornando um byte denominado resultado. [Comentário e mais]',
       'Escreva "mais e menos vezes junto com retornando".'
     ].join('\n');
     const formatted = await format(source);
 
     assert.equal(formatted, [
-      'A variável X é um byte.',
-      'A variável Y é um byte.',
-      'A variável Z é um byte.',
-      'Rotina para que se exemplifique:',
-      '  Processe "NomeBiblioteca" "NomeDaFunção" com',
-      '      a variável X e',
-      '      a variável Y e',
-      '      a variável Z',
+      'La variable X es um byte.',
+      'La variable Y es um byte.',
+      'La variable Z es um byte.',
+      'Rotina para exemplifique:',
+      '  Llamar "NomeBiblioteca" "NomeDaFunción" com',
+      '      la variable X e',
+      '      la variable Y e',
+      '      la variable Z',
       '    Retornando',
       '      um byte denominado resultado. [Comentário e mais]',
       '  Escreva "mais e menos vezes junto com retornando".'
@@ -111,20 +111,20 @@ suite('Español Llano document formatting', () => {
 
   test('Corrects inconsistent indentation for fields and routine statements', async () => {
     const formatted = await format([
-      'Uma caixa é uma estrutura com',
+      'Uma caixa es uma estrutura com',
       '\tUm byte denominado primeiro,',
       '       Um byte denominado segundo.',
-      'Rotina para que se faça algo:',
-      '       Retorne.'
+      'Rotina para faça algo:',
+      '       Salir.'
     ].join('\n'));
 
     assert.equal(formatted, [
-      'Uma caixa é uma estrutura com',
+      'Uma caixa es uma estrutura com',
       '  Um byte denominado primeiro,',
       '  Um byte denominado segundo.',
       '',
-      'Rotina para que se faça algo:',
-      '  Retorne.'
+      'Rotina para faça algo:',
+      '  Salir.'
     ].join('\n'));
   });
 });

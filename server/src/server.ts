@@ -171,7 +171,7 @@ const semanticPriorityValue: Record<SemanticPriority, number> = {
   idle: 4
 };
 const semanticIncompleteDiagnosticMessage =
-  'A análise semântica deste documento está incompleta; alguns diagnósticos podem ainda não estar disponíveis.';
+  'El análisis semántico de este documento aún no ha terminado; es posible que algunos diagnósticos aún no estén disponibles.s.';
 const semanticQueue: QueuedSemanticStatement[] = [];
 let semanticQueueSequence = 0;
 let semanticQueueRunning = false;
@@ -287,7 +287,7 @@ async function startCpuProfiler(): Promise<void> {
     session.disconnect();
 
     console.error(
-      `[POP-LSP CPU PROF] Falha ao iniciar: ${String(error)}`
+      `[POP-LSP CPU PROF] Error al iniciar: ${String(error)}`
     );
   }
 }
@@ -322,11 +322,11 @@ async function stopCpuProfiler(): Promise<void> {
       );
 
       console.log(
-        `[POP-LSP CPU PROF] Perfil salvo: ${filename}`
+        `[POP-LSP CPU PROF] Perfil guardado: ${filename}`
       );
     } catch (error) {
       console.error(
-        `[POP-LSP CPU PROF] Falha ao salvar: ${String(error)}`
+        `[POP-LSP CPU PROF] Error al guardar: ${String(error)}`
       );
     } finally {
       session.disconnect();
@@ -1105,7 +1105,7 @@ function getWorkspaceCompletions(
           `type:${normalizeTypeName(type.pluralName)}`,
           type.pluralName,
           CompletionItemKind.Class,
-          'Tipo no plural',
+          'Tipo pluralizado',
           '0'
         );
       }
@@ -1117,7 +1117,7 @@ function getWorkspaceCompletions(
         `variable:${variable.normalizedName}`,
         variable.name,
         CompletionItemKind.Variable,
-        variable.typeName ? `Variável: ${variable.typeName}` : 'Variável global',
+        variable.typeName ? `Variable: ${variable.typeName}` : 'Variable global',
         '1'
       );
     }
@@ -1127,7 +1127,7 @@ function getWorkspaceCompletions(
       const parameters = routine.parameters
         .map(parameter => parameter.type.name)
         .join(', ');
-      const detail = `${routine.annotation === 'função' ? 'Função' : 'Rotina'}${parameters ? ` (${parameters})` : ''}`;
+      const detail = `${routine.annotation === 'función' ? 'Función' : 'Rotina'}${parameters ? ` (${parameters})` : ''}`;
       const routineNames = [
         {
           ...routine.name,
@@ -1144,7 +1144,7 @@ function getWorkspaceCompletions(
         add(
           `routine:${bindingId}:${normalizeTypeName(label)}`,
           label,
-          routine.annotation === 'função'
+          routine.annotation === 'función'
             ? CompletionItemKind.Function
             : CompletionItemKind.Method,
           detail,
@@ -1199,7 +1199,7 @@ function documentParseProgress(
   return (phase, state, durationMs) => {
     const message = state === 'start'
       ? `Iniciando ${phase}.`
-      : `Finalizado ${phase}. Esta etapa levou ${(durationMs ?? 0).toFixed(2)
+      : `Terminado ${phase}. Esta etapa llevó ${(durationMs ?? 0).toFixed(2)
       } ms.`;
     logProfile({
       event: 'stage-progress',
@@ -1278,7 +1278,7 @@ function profileRequest<T>(
     event: 'stage-progress',
     requestId,
     documentUri: documentUri ?? '',
-    message: `Iniciando a solicitação LSP "${name}".`
+    message: `Iniciando la solicitud LSP "${name}".`
   });
   let requestCompleted = false;
   const watchdog = setTimeout(() => {
@@ -1322,7 +1322,7 @@ function profileRequest<T>(
       requestId,
       documentUri: documentUri ?? '',
       durationMs,
-      message: `Finalizada a solicitação LSP "${name}". Esta etapa levou ${durationMs.toFixed(2)
+      message: `Finalizada la solicitud LSP "${name}". Esta etapa llevó ${durationMs.toFixed(2)
         } ms.`
     });
     if (durationMs >= slowProfileThresholdMs) {
@@ -1631,38 +1631,38 @@ function getReservedInstructionHover(
   let value: string | undefined;
   if (node.loopInstruction) {
     keyword = {
-      iterate: 'itere',
-      repeat: 'reitere',
-      break: 'pare'
+      iterate: 'laço',
+      repeat: 'repetir',
+      break: 'interrumpir'
     }[node.loopInstruction.kind];
     value = {
-      iterate: 'A instrução *Itere* inicia um laço de repetição. Quando o laço começa na primeira linha do corpo da rotina, a instrução *Itere* pode ser omitida.',
-      repeat: 'A instrução *Reitere* direciona o fluxo de execução de volta ao início do laço de repetição atual.',
-      break: 'A instrução *Pare* abandona o laço de repetição atual e transfere a execução para a primeira linha após o bloco de repetição.'
+      iterate: 'La instrucción *Laço* inicia un bucle de repetición. Cuando el bucle comienza en la primera línea del cuerpo de la rutina, la instrucción *Laço* puede omitirse.',
+      repeat: 'La instrucción *Repetir* dirige el flujo de ejecución de vuelta al inicio del bucle de repetición actual.',
+      break: 'La instrucción *Interrumpir* abandona el bucle de repetición actual y transfiere la ejecución la la primera línea después del bloque de repetición.'
     }[node.loopInstruction.kind];
   } else if (node.returnStatement?.kind === 'return') {
-    keyword = 'retorne';
-    value = 'A instrução *Retorne* abandona a rotina atual e devolve o controle de execução à linha seguinte da rotina que a chamou.';
+    keyword = 'salir';
+    value = 'La instrucción *Salir* abandona la rutina actual y devuelve el control de ejecución la la línea siguiente de la rutina que la llamó.';
   } else if (node.kind === 'process') {
-    keyword = 'processe';
+    keyword = 'llamar';
     value = [
-      'A instrução *Processe* invoca funções externas (como funções exportadas por DLLs) ou indiretas (por meio de ponteiros).',
+      'La instrucción *Llamar* invoca funciones externas (como funciones exportadas por DLLs) el indirectas (mediante punteros).',
       '',
-      '**Invocação de função externa**',
-      '',
-      '```',
-      'Processe "biblioteca.dll" "função.dll".',
-      '```',
-      '',
-      '**Invocação de função indireta**',
+      '**Invocación de función externa**',
       '',
       '```',
-      'Processe o ponteiro.',
+      'Llamar "biblioteca.dll" "función.dll".',
+      '```',
+      '',
+      '**Invocación de función indireta**',
+      '',
+      '```',
+      'Llamar el puntero.',
       '```'
     ].join('\n');
   } else if (node.memoryAllocation) {
     const statement = source.slice(node.range.start, node.range.end);
-    const match = /^\s*(aloque\s+memória)/iu.exec(statement);
+    const match = /^\s*(asigne\s+memoria)/iu.exec(statement);
     if (!match) {
       return undefined;
     }
@@ -1673,14 +1673,14 @@ function getReservedInstructionHover(
     }
     return {
       value: [
-        'A instrução *Aloque memória* aloca memória para um parâmetro, uma variável local ou global, ou um tipo derivado de `ponteiro`, `lista` ou `listas`.',
+        'La instrucción *Asignar memoria* asigna memoria para un parámetro, una variable local el global, el un tipo derivado de `puntero`, `lista` el `listas`.',
         '',
         '**Exemplos**',
         '',
         '```llano',
-        'Aloque memória para um ponteiro.',
-        'Aloque memória para a lista.',
-        'Aloque memória para as listas.',
+        'Asignar memoria para um puntero.',
+        'Asignar memoria para la lista.',
+        'Asignar memoria para as listas.',
         '```'
       ].join('\n'),
       start,
@@ -1690,51 +1690,51 @@ function getReservedInstructionHover(
     keyword = source.slice(node.range.start, node.range.end)
       .trimStart()
       .match(/^\p{L}+/u)?.[0]
-      .toLocaleLowerCase('pt-BR');
+      .toLocaleLowerCase('es-AR');
     value = [
-      'As palavras-chave *Desaloque*, *Destrua* e *Desassocie* liberam a memória previamente alocada para um tipo.',
+      'Las palabras clave *Desasignar* y *Destruir*  liberan la memoria previamente asignada a un tipo.',
       '',
       '**Exemplos**',
       '',
       '```llano',
-      'Desassocie o ponteiro.',
-      'Desaloque a lista.',
+      'Desasignar el puntero.',
+      'Destruir la lista.',
       'Destrua as listas.',
       '```'
     ].join('\n');
   } else if (node.simpleInstruction?.kind === 'decode') {
-    keyword = 'decodifique';
+    keyword = 'intel';
     value = [
-      'A instrução *Decodifique* acrescenta trechos de código hexadecimal diretamente ao corpo da rotina.',
+      'La instrucción *Intel* añade fragmentos de código hexadecimal directamente al cuerpo de la rutina.',
       '',
       '**Exemplos**',
       '',
       '```',
-      'Decodifique $DEADBEEF.',
-      'Decodifique $BebaCafe.',
+      'Intel $DEADBEEF.',
+      'Intel $BebaCafe.',
       '```'
     ].join('\n');
   } else if (node.simpleInstruction?.kind === 'push') {
-    keyword = 'empilhe';
+    keyword = 'push';
     value = [
-      'A instrução *Empilhe* empilha na pilha (*stack*) um valor de 1, 2 ou 4 bytes.',
+      'La instrucción *Push* coloca en la pila (*stack*) un valor de 1, 2 o 4 bytes.',
       '',
       '**Exemplos**',
       '',
       '```',
-      'Empilhe 123.',
-      'Empilhe a variável.',
+      'Push 123.',
+      'Push la variable.',
       '```'
     ].join('\n');
   } else if (node.preservedParameter) {
-    keyword = 'preserve';
+    keyword = 'privatizar';
     value = [
-      'A instrução *Preserve* cria uma cópia temporária do parâmetro ou da variável para permitir modificações sem alterar o conteúdo original do símbolo.',
+      'La instrucción *Privatizar* crea una copia temporal del parámetro o de la variable para permitir modificaciones sin alterar el contenido original del símbolo.',
       '',
       '**Exemplo**',
       '',
       '```',
-      'Preserve o identificador.',
+      'Privatizar el identificador.',
       '```'
     ].join('\n');
   }
@@ -1744,7 +1744,7 @@ function getReservedInstructionHover(
 
   const statement = source.slice(node.range.start, node.range.end);
   const match = /^\s*(\p{L}+)/u.exec(statement);
-  if (!match || match[1].toLocaleLowerCase('pt-BR') !== keyword) {
+  if (!match || match[1].toLocaleLowerCase('es-AR') !== keyword) {
     return undefined;
   }
   const start = node.range.start + match[0].length - match[1].length;
@@ -1755,11 +1755,11 @@ function getReservedInstructionHover(
 }
 
 const definiteArticleHover =
-  'Os artigos e pronomes *o*, *a*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variável global.\n2. Fazer referência a um parâmetro, tipo ou variável global declarado anteriormente.\n\n**Exemplos**\n\n```llano\nO valor é um byte.\nIncremente o valor.\n```';
+  'Os artigos e pronomes *el*, *la*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variable global.\n2. Fazer referência la um parâmetro, tipo ou variable global declarado anteriormente.\n\n**Exemplos**\n\n```llano\nO valor es um byte.\nIncremente el valor.\n```';
 const indefiniteArticleHover =
-  'Os artigos e pronomes *um*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar um novo tipo.\n\n**Exemplos**\n\n```llano\nUm valor é um byte.\nIncremente um valor.\nRotina para que se faça algo com um byte denominado valor:\n```';
+  'Os artigos e pronomes *um*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar um novo tipo.\n\n**Exemplos**\n\n```llano\nUm valor es um byte.\nIncremente um valor.\nRotina para faça algo com um byte denominado valor:\n```';
 const languageKeywordHovers = new Map<string, string>([
-  ...['o', 'a', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
+  ...['el', 'la', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
     [word, definiteArticleHover] as const
   ),
   ...['um', 'uma', 'uns', 'umas', 'esse', 'essa', 'esses', 'essas'].map(word =>
@@ -1767,23 +1767,23 @@ const languageKeywordHovers = new Map<string, string>([
   ),
   ...['denominado', 'denominada', 'denominados', 'denominadas'].map(word => [
     word,
-    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```llano\nUm tipo é uma estrutura com\n  Um campo denominado nome.\n\nRotina para que se use um parâmetro denominado x:\n  Atribua o x para uma variável local denominada y.\n```'
+    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```llano\nUm tipo es uma estrutura com\n  Um campo denominado nome.\n\nRotina para use um parâmetro denominado x:\n  Atribua el x para uma variable local denominada y.\n```'
   ] as const),
   [
     'original',
-    'A palavra-chave *original* acessa a cópia de uma variável ou parâmetro protegida anteriormente pela instrução *Preserve*. Após preservar uma variável, referências a seu nome original podem ser modificadas sem alterar a cópia acessada por *original*.\n\n**Exemplo**\n\n```llano\nPreserve a variável.\nAltere a variável original.\n```'
+    'La palabra-chave *original* acessa la cópia de uma variable ou parâmetro protegida anteriormente pela instrução *Privatizar*. Após preservar uma variable, referências la seu nome original podem ser modificadas sem alterar la cópia acessada por *original*.\n\n**Exemplo**\n\n```llano\nPrivatizar la variable.\nAltere la variable original.\n```'
   ],
   [
     'endereçamento',
-    'A keyword *endereçamento* é utilizada para se obter o endereço de um tipo ou variável.\n\n**Exemplos**\n\n```llano\no endereçamento dum byte.\no endereçamento deste número.\n```'
+    'La keyword *endereçamento* es utilizada para se obter el endereço de um tipo ou variable.\n\n**Exemplos**\n\n```llano\no endereçamento dum byte.\no endereçamento deste número.\n```'
   ],
   [
     'magnitude',
-    'A keyword *magnitude* é utilizada para se obter o tamanho (em bytes) de um tipo ou variável.\n\n**Exemplos**\n\n```llano\na magnitude dum byte.\na magnitude deste número.\n```'
+    'La keyword *magnitude* es utilizada para se obter el tamanho (em bytes) de um tipo ou variable.\n\n**Exemplos**\n\n```llano\na magnitude dum byte.\na magnitude deste número.\n```'
   ],
   ...['tal', 'como', 'qual'].map(word => [
     word,
-    'Em Español Llano, a conversão de dados geralmente é feita de forma explícita.\n\n**Exemplos**\n\n```llano\nConverta o número para uma string denominada valor.\nConverta a string para um número denominado quantidade.\n```\n\nApesar disso é possível "forçar" o compilador a tratar um tipo de dado como sendo outro tipo.\nPara fazer isto é necessário utilizar a expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```llano\nAtribua o byte à cifra binária tal como [se ele fosse] um byte.\nConverta a string tal qual uma cifra hexadecimal para um texto hexadecimal.\nConverta o ponteiro para uma string tal qual uma cifra hexadecimal.\nConverta o trecho tal como [se ele fosse] uma cifra hexadecimal para um texto hexadecimal.\nDestrinche a variável global tal como [se ela fosse] uma variável.\nDestrinche o campo tal como [se ele fosse] uma variável.\nDisjuncione logicamente o ponteiro tal como [se ele fosse] um número com o número.\nInicie a folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione a caixa arredondada tal como [se ela fosse] uma caixa usando a fração.\n```'
+    'Em Español Llano, la conversão de dados geralmente es feita de forma explícita.\n\n**Exemplos**\n\n```llano\nConverta el número para uma string denominada valor.\nConverta la string para um número denominado quantidade.\n```\n\nApesar disso es possível "forçar" el compilador la tratar um tipo de dado como sendo outro tipo.\nPara fazer isto es necessário utilizar la expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```llano\nAtribua el byte à cifra binária tal como [se ele fosse] um byte.\nConverta la string tal qual uma cifra hexadecimal para um texto hexadecimal.\nConverta el puntero para uma string tal qual uma cifra hexadecimal.\nConverta el trecho tal como [se ele fosse] uma cifra hexadecimal para um texto hexadecimal.\nDestrinche la variable global tal como [se ela fosse] uma variable.\nDestrinche el campo tal como [se ele fosse] uma variable.\nDisjuncione logicamente el puntero tal como [se ele fosse] um número com el número.\nInicie la folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione la caixa arredondada tal como [se ela fosse] uma caixa usando la fração.\n```'
   ] as const),
   ...['deste', 'desta', 'destes', 'destas'].map(word => [
     word,
@@ -1849,7 +1849,7 @@ function getLanguageKeywordHover(
   while (isLetter(source[end])) {
     end++;
   }
-  const word = source.slice(start, end).toLocaleLowerCase('pt-BR');
+  const word = source.slice(start, end).toLocaleLowerCase('es-AR');
 
   let value = languageKeywordHovers.get(word);
   if (
@@ -2036,7 +2036,7 @@ connection.onHover(params => profileRequest('hover', async requestId => {
         'Representa um valor inteiro sem sinal de 8 bits.',
         '',
         '*Intervalo de valores*',
-        '`0` a `255`',
+        '`0` la `255`',
         '',
         '*Tamanho*',
         '`1 byte`'
@@ -2162,12 +2162,12 @@ connection.onHover(params => profileRequest('hover', async requestId => {
       const routine = owner?.routineDeclaration;
       if (routine) {
         const routineKind = routine.isBooleanFunction
-          ? 'Função para que se determine se'
+          ? 'Función para determine se'
           : routine.computedField
-            ? 'Função para que se'
+            ? 'Función para que se'
             : 'Rotina para que se';
         const parameters = routine.parameters.map(parameter =>
-          `um(a) ${parameter.type.name}${parameter.name.name !== parameter.type.name ? ` denominado(a) ${parameter.name.name}` : ''}`
+          `um(la) ${parameter.type.name}${parameter.name.name !== parameter.type.name ? ` denominado(la) ${parameter.name.name}` : ''}`
         );
         contents = `**${routineKind} ${routine.name.name.trim()}**${routine.qualifier ? ` ${routine.qualifier}` : ''}${parameters.length > 0 ? `\n\nParâmetros: ${parameters.join(' e ')}` : ''}`;
       }
@@ -3564,13 +3564,13 @@ async function buildWorkspaceDocumentIndex(
       event: 'stage-progress',
       requestId,
       requestDocumentUri,
-      message: 'Iniciando a atualização do catálogo do workspace.'
+      message: 'Iniciando la atualização do catálogo do workspace.'
     });
     logProfile({
       event: 'stage-progress',
       requestId,
       requestDocumentUri,
-      message: 'Iniciando a descoberta dos documentos do workspace.'
+      message: 'Iniciando la descoberta dos documentos do workspace.'
     });
     const sourceDocuments = new Map<string, {
       document: TextDocument;
@@ -3662,7 +3662,7 @@ async function buildWorkspaceDocumentIndex(
       requestId,
       requestDocumentUri,
       durationMs: sourceDiscoveryMs,
-      message: `Finalizada a descoberta dos documentos do workspace. Esta etapa levou ${sourceDiscoveryMs.toFixed(2)
+      message: `Finalizada la descoberta dos documentos do workspace. Esta etapa levou ${sourceDiscoveryMs.toFixed(2)
         } ms.`
     });
 
@@ -3850,7 +3850,7 @@ async function buildWorkspaceDocumentIndex(
         for (const entry of group) {
           const parsed = entry.analysis.parsed;
           if (!parsed) {
-            throw new Error('A reusable workspace catalog entry is missing its parsed document.');
+            throw new Error('La reusable workspace catalog entry is missing its parsed document.');
           }
           result.set(entry.uri, {
             document: entry.document,
@@ -4073,7 +4073,7 @@ async function buildWorkspaceDocumentIndex(
         requestId,
         requestDocumentUri,
         durationMs: endTimeMs - startedAt,
-        message: `Finalizada a atualização do catálogo do workspace. Esta etapa levou ${(endTimeMs - startedAt).toFixed(2)
+        message: `Finalizada la atualização do catálogo do workspace. Esta etapa levou ${(endTimeMs - startedAt).toFixed(2)
           } ms.`
       });
     }
@@ -4207,7 +4207,7 @@ function pumpSemanticQueue(): void {
         if (previousStatement.status === 'invalid') {
           statement.status = 'invalid';
           statement.reject?.(
-            new Error(`A semantic dependency is stale for ${statement.uri}.`)
+            new Error(`La semantic dependency is stale for ${statement.uri}.`)
           );
           continue;
         }
@@ -4215,7 +4215,7 @@ function pumpSemanticQueue(): void {
           previousStatement,
           statement.priority
         ).catch(error => connection.console.error(
-          `Could not schedule a semantic dependency for ${statement.uri}: ${
+          `Could not schedule la semantic dependency for ${statement.uri}: ${
             error instanceof Error ? error.message : String(error)
           }`
         ));
@@ -4381,7 +4381,7 @@ function enqueueSemanticAtOffset(
       routine.statements[index],
       priority
     ).catch(error => connection.console.error(
-      `Could not resolve a queued statement in ${uri}: ${
+      `Could not resolve la queued statement in ${uri}: ${
         error instanceof Error ? error.message : String(error)
       }`
     ));

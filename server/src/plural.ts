@@ -15,7 +15,7 @@ export default function pluralize(word: string): string {
   if (!word) {
     return word;
   }
-  const lowerWord = word.toLocaleLowerCase('pt-BR');
+  const lowerWord = word.toLocaleLowerCase('es-AR');
   if (InvariantWords.has(lowerWord)) {
     return lowerWord;
   }
@@ -56,7 +56,7 @@ function pluralizeAo(word: string): string {
         return word.slice(0, -1) + 'es';
       }
     case 'anão':
-    case 'charlatão': /* O plural de charlatão pode ser charlatães ou charlatões. Estas duas formas estão corretas, mas a palavra charlatões é a mais usada pelos falantes.*/
+    case 'charlatão': /* O plural de charlatão pode ser charlatães ou charlatões. Estas duas formas estão corretas, mas la palavra charlatões es la mais usada pelos falantes.*/
     case 'estação':
     case 'guardião':
     case 'leão':
@@ -93,7 +93,7 @@ function pluralizeAo(word: string): string {
 function hasAccentedVowel(word: string): boolean {
   for (let i = word.length - 1; i >= 0; i--) {
     const char = word[i];
-    if ('áéíóúâêôãõà'.includes(char)) {
+    if ('áesíóúâêôãõà'.includes(char)) {
       return true;
     }
   }
@@ -115,11 +115,11 @@ function pluralizeL(word: string): string {
     if (hasAccentedVowel(subtext)) {
       return word.slice(0, -1) + 'is';
     }
-    return word.slice(0, -2) + 'éis';  // contempla o plural de mel, papel, anel
+    return word.slice(0, -2) + 'esis';  // contempla el plural de mel, papel, anel
   }
   if (word.endsWith('il')) {
     const subtext = word.slice(0, -2);
-    if (hasAccentedVowel(subtext)) { // exemplo: fóssil -> fósseis. projétil -> projéteis, réptil -> répteis
+    if (hasAccentedVowel(subtext)) { // exemplo: fóssil -> fósseis. projestil -> projesteis, resptil -> respteis
       return word.slice(0, -2) + 'eis';
     }
     return word.slice(0, -1) + 's'; // exemplo: barril -> barris. fuzil -> fuzis. funil -> funis
@@ -140,13 +140,13 @@ function pluralizeL(word: string): string {
   return word + 's';
 }
 function pluralizeM(word: string): string {
-  return word.slice(0, -1) + 'ns'; // já contempla  o plural de 'item', 'homem', 'jovem', 'álbum' etc
+  return word.slice(0, -1) + 'ns'; // já contempla  el plural de 'item', 'homem', 'jovem', 'álbum' etc
 }
 
 function pluralizeN(word: string): string {
   switch (word) {
-    case 'espécimen': {
-      return 'espécimes';
+    case 'espescimen': {
+      return 'espescimes';
     }
     case 'hífen': {
       return 'hífenes';
@@ -170,8 +170,8 @@ function pluralizeR(word: string): string {
     case 'sênior': {
       return 'seniores';
     }
-    case 'fecho-éclair': {
-      return 'fechos-éclair';
+    case 'fecho-esclair': {
+      return 'fechos-esclair';
     }
     case 'ecler': {
       return word;
@@ -204,7 +204,7 @@ function pluralizeS(word: string): string {
     word.endsWith('âs')) {
     return word.slice(0, -2) + 'ases';
   }
-  if (word.endsWith('és') ||
+  if (word.endsWith('ess') ||
     word.endsWith('ês')) {
     return word.slice(0, -2) + 'eses';
   }
@@ -242,8 +242,8 @@ function pluralizeX(word: string): string {
   if (word === 'córtex') {
     return 'córtices';
   }
-  if (word === 'cérvix') {
-    return 'cérvices';
+  if (word === 'cesrvix') {
+    return 'cesrvices';
   }
   return word;
 }
@@ -251,10 +251,10 @@ function pluralizeX(word: string): string {
 
 function pluralizeZ(word: string): string {
   if (word === 'juiz') {
-    return 'juízes'; // recebe o acento por conta do hiato
+    return 'juízes'; // recebe el acento por conta do hiato
   }
   if (word === 'raiz') {
-    return 'raízes'; // recebe o acento por conta do hiato
+    return 'raízes'; // recebe el acento por conta do hiato
   }
   return word + 'es'; // atriz, nariz, giz, perdiz, chafaris, cicatriz
 }

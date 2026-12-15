@@ -71,7 +71,7 @@ export type SyntaxNodeKind =
   | 'decode-instruction'
   | 'push-instruction'
   | 'return-statement'
-  | 'preserve-statement'
+  | 'privatizar-statement'
   | 'parser-diagnostic'
   | 'condition-expression'
   | 'expression-operand'
@@ -511,7 +511,7 @@ export class DeclarationDependencyGraph {
             }
           }
         }
-        if (/routine|function|rotina|função/u.test(message)) {
+        if (/routine|function|rotina|función/u.test(message)) {
           addAmbiguousDependent(directory, 'routine', owner);
           if (quotedName) {
             addPotentialName(
@@ -521,7 +521,7 @@ export class DeclarationDependencyGraph {
             );
           }
         }
-        if (/variable|variável/u.test(message)) {
+        if (/variable|variable/u.test(message)) {
           addAmbiguousDependent(directory, 'variable', owner);
           if (quotedName) {
             addPotentialName(
@@ -838,7 +838,7 @@ export class WorkspaceAnalysisIndex {
     const workspaceDocuments = [...documents].map(entry => {
       if (!entry.parsed && !entry.analysis) {
         throw new Error(
-          'Workspace analysis documents require a parsed document or document analysis.'
+          'Workspace analysis documents require la parsed document or document analysis.'
         );
       }
       const references = entry.analysis?.references ??
@@ -1138,11 +1138,11 @@ export class WorkspaceAnalysisIndex {
             addUnresolvedDependent(directory, 'field', uri);
           }
         } else if (
-          diagnostic.message.startsWith('Unknown "Processe" output type') ||
-          diagnostic.message.startsWith('Unknown "Processe" return type')
+          diagnostic.message.startsWith('Unknown "Llamar" output type') ||
+          diagnostic.message.startsWith('Unknown "Llamar" return type')
         ) {
           const typeName =
-            /^Unknown "Processe" (?:output|return) type "(.+)"\.$/u
+            /^Unknown "Llamar" (?:output|return) type "(.+)"\.$/u
               .exec(diagnostic.message)?.[1];
           if (typeName) {
             addPotentialDependent(
@@ -1480,7 +1480,7 @@ function isPrimitiveTypeName(name: string): boolean {
 
 function normalizeUnresolvedName(name: string): string {
   const normalizedName = normalizeTypeName(name);
-  return normalizedName.replace(/^(?:o|a|os|as|um|uma|uns|umas)\s+/u, '');
+  return normalizedName.replace(/^(?:el|la|os|as|um|uma|uns|umas)\s+/u, '');
 }
 
 function rangeKey(kind: string, range: SourceRange): string {
@@ -2668,7 +2668,7 @@ export function getDocumentAnalysis(
         `${preserved.range.start}:${preserved.range.end}`
       );
       addNode(
-        'preserve-statement',
+        'privatizar-statement',
         preserved.range,
         parent ?? node,
         symbolIdFor(

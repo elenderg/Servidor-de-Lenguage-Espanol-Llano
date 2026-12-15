@@ -40,7 +40,7 @@ const wrappedExpressionOperators = new Set([
   'dividido por',
   'junto com'
 ]);
-const formatterWordCharacter = /[A-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\\-/&]/u;
+const formatterWordCharacter = /[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\\-/&]/u;
 const routineSeparators = new Set([
   'à', 'ao', 'aos', 'às',
   'com', 'contendo',
@@ -176,7 +176,7 @@ function findFieldSeparatorText(gap: string): string {
   } else {
     const conjunction = /\b(e|ou)\b/iu.exec(masked);
     if (conjunction) {
-      separator = ` ${conjunction[1].toLocaleLowerCase('pt-BR')}`;
+      separator = ` ${conjunction[1].toLocaleLowerCase('es-AR')}`;
       separatorStart = conjunction.index;
       separatorEnd = conjunction.index + conjunction[0].length;
     }
@@ -263,7 +263,7 @@ function formatRoutineBody(
             formattedStatement[0] = capitalizeStatementStart(formattedStatement[0]);
           }
           statements.push(...formattedStatement);
-          if (firstWord === 'itere') {
+          if (firstWord === 'laço') {
             loopDepth++;
           }
         }
@@ -294,7 +294,7 @@ function formatRoutineBody(
     }
     const firstWord = firstWordToken(masked, statement.range);
     let indent = loopDepth;
-    if (firstWord === 'reitere') {
+    if (firstWord === 'repetir') {
       loopDepth = Math.max(0, loopDepth - 1);
       indent = loopDepth;
     }
@@ -312,7 +312,7 @@ function formatRoutineBody(
     }
     statements.push(...formattedStatement);
     hasSeenStatement = true;
-    if (firstWord === 'itere') {
+    if (firstWord === 'laço') {
       loopDepth++;
     }
     cursor = trailingComment?.end ?? statement.range.end;
@@ -488,7 +488,7 @@ function formatStatement(
   const leadingWhitespace = raw.length - raw.trimStart().length;
   const textOffset = sourceOffset + leadingWhitespace;
   const tokens = wordTokens(maskProtectedText(trimmed));
-  if (tokens[0]?.text === 'processe') {
+  if (tokens[0]?.text === 'llamar') {
     const returningToken = tokens.find(token => token.text === 'retornando');
     if (returningToken && syntax.returning === undefined) {
       syntax.returning = textOffset + returningToken.start;
@@ -1062,7 +1062,7 @@ function wordTokens(source: string): WordToken[] {
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(source))) {
     tokens.push({
-      text: match[0].toLocaleLowerCase('pt-BR'),
+      text: match[0].toLocaleLowerCase('es-AR'),
       start: match.index,
       end: match.index + match[0].length
     });
@@ -1158,7 +1158,7 @@ function isStringLiteralOperatorBoundary(source: string, offset: number): boolea
   ) {
     return false;
   }
-  const following = source.slice(offset).trimStart().toLocaleLowerCase('pt-BR');
+  const following = source.slice(offset).trimStart().toLocaleLowerCase('es-AR');
   return [...wrappedExpressionOperators].some(operator =>
     following.startsWith(operator) &&
     !formatterWordCharacter.test(following[operator.length] ?? '')

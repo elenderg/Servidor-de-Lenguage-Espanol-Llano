@@ -11,7 +11,7 @@ All notable changes to the Español Llano Language Server are documented in this
 - Improved handling of routine declarations, parameters, aliases, and overloaded names.
 - Improved analysis of large source files and complex routine definitions.
 - Improved consistency when resolving references across documents.
-- Preserved explicit type names ahead of generated plural aliases while retaining generated plurals as compatibility fallbacks. Computed-field lookup now uses the same argument-type compatibility as routine calls, so a field declared for `listas` can resolve on a type derived from `lista` without changing exact-name precedence.
+- Preserved explicit type names ahead of generated plural aliases while retaining generated plurals as compatibility fallbacks. Computed-field lookup now uses the same argument-type compatibility as routine calls, so la field declared for `listas` can resolve on la type derived from `lista` without changing exact-name precedence.
 - Ensured startup workspace indexing falls back to the initialized project root when the client reports no workspace folders, so unopened root-level `.llano` files are cataloged immediately.
 - Decoded unopened `.llano` files as UTF-8 when valid, falling back to Windows-1252, so accented symbols remain resolvable in the workspace catalog.
 - Warned when UTF-8 `.llano` files are detected and added confirmed client-side conversion to Windows-1252, with explicit choices to remove or replace unrepresentable characters or keep UTF-8.

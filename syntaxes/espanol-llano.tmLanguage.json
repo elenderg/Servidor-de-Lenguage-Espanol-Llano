@@ -1,0 +1,274 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json"
+  , "name": "Español Llano"  
+  , "scopeName": "source.escopo.llano"  
+  , "patterns": 
+  [
+      { "include": "#comentário-de-linha"}
+    , { "include": "#strings-literais"   }
+    , { "include": "#rotinas-e-funções"  }
+    , { "include": "#palavras-chave"     }
+    , { "include": "#operadores"         }
+    , { "include": "#tipos"              }
+    , { "include": "#tipos-escalares"    }
+    , { "include": "#variáveis"          }
+    , { "include": "#valores-literais"   }
+    , { "include": "#outros-literais"    }
+    , { "include": "#conjunções"         }
+    , { "include": "#verbos"             }
+    , { "include": "#advérbios"          }
+    , { "include": "#pronomes"           }
+    , { "include": "#preposições"        }
+    , { "include": "#adjetivos"          }
+    , { "include": "#observações"        }
+    , { "include": "#qualificadores"     }
+    , { "include": "#chamadas-de-rotina" }
+  ]
+  , "repository": 
+  {    
+    "comentário-de-linha": 
+    {
+      "patterns": [
+        {
+          "begin": "\\\\",
+          "end": "$",
+          "name": "comment.line.character.linha.llano",
+          "patterns": [
+            {
+              "match": "https?://[^\\s]+",
+              "name": "markup.underline.link.llano"
+            }
+          ]
+        }
+      ]
+    }
+    , "strings-literais": 
+    {
+      "patterns": [
+        {
+          "name": "string.quoted.double.llano",
+          "begin": "\"",
+          "end": "\"(?!\")",
+          "patterns": [
+            {
+              "match": "\"\"",
+              "name": "constant.character.escape.llano"
+            }
+          ]
+        }
+      ]
+    }
+    , "valores-literais": 
+    {
+      "patterns": 
+      [
+          { "name": "constant.numeric.número.hexadecimal.llano", "match": "(\\$[la-fA-F0-9]+)"                              }
+        , { "name": "constant.numeric.número.misto.llano",       "match": "([+-]?[0-9]+\\+[+-]?[0-9]+/[+-]?[0-9]+)"        }
+        , { "name": "constant.numeric.número.fracionário.llano", "match": "([+-]?[0-9]+/[+-]?[0-9]+)"                      }
+        , { "name": "constant.numeric.número.decimal.llano",     "match": "([+-]?[0-9]+)"                                  }
+      ]
+    }
+    , "outros-literais": 
+    {
+      "patterns": 
+      [
+          {
+            "name": "support.type.primitive.llano",
+            "match": "(?i)(?<=\\b(?:la|à|às|ao|aos|as|dessa|dessas|desse|desses|desta|destas|deste|destes|dum|duma|dumas|duns|essa|essas|esse|esses|esta|estas|este|estes|na|nas|nessa|nessas|nesse|nesses|nesta|neste|nestes|no|nos|num|numa|numas|nuns|el|os|pela|pelas|pelo|pelos|um|uma|umas|uns)\\s+)\\b(byte|bytes|estrutura|estruturas)(?![La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])"
+          }
+        , { "name": "constant.language.llano",      "match": "(?i)\\b(sim|não|nulo|inexistente|em branco|nula|nulos|nulas|inexistentes|zerado|nil)(?![La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])" 
+          }
+      ]
+    }
+    , "rotinas-e-funções": 
+    {
+      "patterns": 
+      [
+          { "name": "storage.type.function.Función-booleana.llano",        "match": "(?i)(Función\\s+)?(para\\s+que\\s+se)(\\s+determine\\s+se\\s)" },
+          { "name": "storage.type.function.Función-campo-calculado.llano", "match": "(?i)(Función\\s+)?(para\\s+que\\s+se)(?=\\s+atribua\\s)"       }
+        , { "name": "storage.type.function.Rotina.llano",                 "match": "(?i)(Rotina\\s+)?(para\\s+que\\s+se\\s)"                      }
+      ]
+    }
+    , "denominacao-de-campos": 
+    {
+      "name": "meta.variable.declaration.field.llano"
+      , "begin": "(?i)\\b(chamado|chamada|chamados|chamadas|denominado|denominada|denominados|denominadas)\\b(?=\\s)"
+      , "beginCaptures": { "1": { "name": "storage.type.language.iniciadores.llano" } }
+      , "end": "(?=(?i:\\b(?:e|sob|ou|la|à|abaixo|acerca|acima|ainda|algum|ante|antes|ao|aos|aproximadamente|após|as|às|através|até|cabe|cerca|chamada|chamadas|chamado|chamados|com|começa|começando|começar|como|comprida|comprido|contendo|conter|contiver|contém|contêm|couber|dada|dadas|dado|dados|dando|debaixo|dentre|dentro|depois|desde|dessa|dessas|desse|desses|desta|destas|deste|destes|deve|devem|deveras|deveria|deveriam|dum|duma|dumas|duns|durante|e|es|em|enquanto|entre|então|essa|essas|esse|esses|esta|estamos|estar|estarem|estará|estarão|estas|estava|estavam|este|estes|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|igual|inicia|iniciar|invoque|já|limitando-el|mais|menores|menos|na|nas|necessita|necessitar|negativamente|negativo|nem|nessa|nessas|nesse|nesses|nesta|nestas|neste|nestes|no|nos|num|numa|numas|nuns|não|el|obtendo|os|ou|para|parece|parecida|parecido|partindo|partir|pela|pelas|pelo|pelos|perante|perto|pode|podem|podemos|poderia|por|possuem|possui|possuir|pouco|puder|puderem|qual|quanto|quão|regressivamente|relativa|requer|resultando|retornando|seja|sejam|sem|semelhante|ser|será|serão|similar|sob|sobre|somente|supera|superam|superar|são|só|tal|tanto|tem|ter|termina|terminar|tiver|tão|têm|ultrapassou|um|uma|umas|uns|usando|versus|vezes|via|voltada|voltado)\\b|\\,|\\;|\\(|\\.|\\:|\\\\))"
+      , "patterns": 
+      [
+          { "include": "#observações" }
+        , {
+            "name": "variable.other.property.llano"
+          , "match": "(?i)(?:[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])+(?:[ \\t]+(?!(?:e|sob|ou|la|à|abaixo|acerca|acima|ainda|algum|ante|antes|ao|aos|aproximadamente|após|as|às|através|até|cabe|cerca|chamada|chamadas|chamado|chamados|com|começa|começando|começar|como|comprida|comprido|contendo|conter|contiver|contém|contêm|couber|dada|dadas|dado|dados|dando|debaixo|dentre|dentro|depois|desde|dessa|dessas|desse|desses|desta|destas|deste|destes|deve|devem|deveras|deveria|deveriam|dum|duma|dumas|duns|durante|e|es|em|enquanto|entre|então|essa|essas|esse|esses|esta|estamos|estar|estarem|estará|estarão|estas|estava|estavam|este|estes|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|igual|inicia|iniciar|invoque|já|limitando-el|mais|menores|menos|na|nas|necessita|necessitar|negativamente|negativo|nem|nessa|nessas|nesse|nesses|nesta|nestas|neste|nestes|no|nos|num|numa|numas|nuns|não|el|obtendo|os|ou|para|parece|parecida|parecido|partindo|partir|pela|pelas|pelo|pelos|perante|perto|pode|podem|podemos|poderia|por|possuem|possui|possuir|pouco|puder|puderem|qual|quanto|quão|regressivamente|relativa|requer|resultando|retornando|seja|sejam|sem|semelhante|ser|será|serão|similar|sob|sobre|somente|supera|superam|superar|são|só|tal|tanto|tem|ter|termina|terminar|tiver|tão|têm|ultrapassou|um|uma|umas|uns|usando|versus|vezes|via|voltada|voltado)\\b)(?:[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])+)*"
+          }
+      ]
+    }
+    , "tipos": 
+    {
+        "name": "meta.type.declaration.tipo.llano"
+      , "begin": "(?i)\\b(dessa|dessas|desse|desses|dum|duma|dumas|duns|essa|essas|esse|esses|nessa|nessas|nesse|nesses|num|numa|numas|nuns|um|uma|umas|uns)\\b(?=\\s)"
+      , "beginCaptures": { "1": { "name": "storage.type.language.iniciadores.llano" } }
+      , "end": "(?i)(?=(acompanhado\\s+de|dividido\\s+por|juntamente\\s+com|junto\\s+com|multiplicado\\s+por|seguido\\s+de|seguida\\s+de)|(\\b(la|à|abaixo|acerca|acima|ainda|algum|ante|antes|ao|aos|aproximadamente|após|as|às|através|até|cabe|cerca|chamada|chamadas|chamado|chamados|com|começa|começando|começar|como|comprida|comprido|contendo|conter|contiver|contém|contêm|couber|dada|dadas|dado|dados|dando|debaixo|dentre|dentro|depois|desde|dessa|dessas|desse|desses|desta|destas|deste|destes|deve|devem|deveras|deveria|deveriam|dum|duma|dumas|duns|durante|e|es|em|enquanto|entre|então|essa|essas|esse|esses|esta|estamos|estar|estarem|estará|estarão|estas|estava|estavam|este|estes|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|igual|inicia|iniciar|invoque|já|limitando-el|mais|menores|menos|na|nas|necessita|necessitar|negativamente|negativo|nem|nessa|nessas|nesse|nesses|nesta|nestas|neste|nestes|no|nos|num|numa|numas|nuns|não|el|obtendo|os|ou|para|parece|parecida|parecido|partindo|partir|pela|pelas|pelo|pelos|perante|perto|pode|podem|podemos|poderia|por|possuem|possui|possuir|pouco|puder|puderem|qual|quanto|quão|regressivamente|relativa|requer|resultando|retornando|seja|sejam|sem|semelhante|ser|será|serão|similar|sob|sobre|somente|supera|superam|superar|são|só|tal|tanto|tem|ter|termina|terminar|tiver|tão|têm|ultrapassou|um|uma|umas|uns|usando|versus|vezes|via|voltada|voltado)\\b)|\\\\|\\:|\\.|\\,|\\;|(\\bde\\b\\s+(essa|essas|esse|esses|um|uma|umas|uns)))"
+      , "endCaptures": 
+      {
+          "1": { "name": "keyword.control.operator.llano"             }
+        , "2": { "name": "keyword.control.operator.declaration.llano" }
+        , "3": { "name": "keyword.control.finalizador.tipo.llano"     }
+      }
+      , "patterns": 
+      [
+          { "include": "#denominacao-de-campos" }
+        , { "include": "#operadores"            }
+        , { "include": "#strings-literais"      }
+        , { "include": "#observações"           }
+        , { "include": "#qualificadores"        }
+        , {
+            "name": "support.type.simples.llano"
+          , "match": "(?:[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])+"
+          }
+      ]
+    }
+    , "tipos-escalares": 
+    {
+        "name": "meta.type.declaration.tipo.escalar.llano"
+      , "begin": "(([+-]?[0-9]+\\+[+-]?[0-9]+/[+-]?[0-9]+)|([+-]?[0-9]+/[+-]?[0-9]+|([+-]?[0-9]+)))(?=\\s)"
+      , "beginCaptures": { "1": { "name": "constant.numeric.número.escalar.llano" } }
+      , "end": "(?i)(?=(acompanhado\\s+de|dividido\\s+por|juntamente\\s+com|junto\\s+com|multiplicado\\s+por|seguido\\s+de|seguida\\s+de)|(\\b(la|à|abaixo|acerca|acima|ainda|algum|ante|antes|ao|aos|aproximadamente|após|as|às|através|até|cabe|cerca|chamada|chamadas|chamado|chamados|com|começa|começando|começar|como|comprida|comprido|contendo|conter|contiver|contém|contêm|couber|dada|dadas|dado|dados|dando|debaixo|dentre|dentro|depois|desde|dessa|dessas|desse|desses|desta|destas|deste|destes|deve|devem|deveras|deveria|deveriam|dum|duma|dumas|duns|durante|e|es|em|enquanto|entre|então|essa|essas|esse|esses|esta|estamos|estar|estarem|estará|estarão|estas|estava|estavam|este|estes|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|igual|inicia|iniciar|invoque|já|limitando-el|mais|menores|menos|na|nas|necessita|necessitar|negativamente|negativo|nem|nessa|nessas|nesse|nesses|nesta|nestas|neste|nestes|no|nos|num|numa|numas|nuns|não|el|obtendo|os|ou|para|parece|parecida|parecido|partindo|partir|pela|pelas|pelo|pelos|perante|perto|pode|podem|podemos|poderia|por|possuem|possui|possuir|pouco|puder|puderem|qual|quanto|quão|regressivamente|relativa|requer|resultando|retornando|seja|sejam|sem|semelhante|ser|será|serão|similar|sob|sobre|somente|supera|superam|superar|são|só|tal|tanto|tem|ter|termina|terminar|tiver|tão|têm|ultrapassou|um|uma|umas|uns|usando|versus|vezes|via|voltada|voltado)\\b)|\\\\|\\:|\\.|\\,|\\;|(\\bde\\b\\s+(essa|essas|esse|esses|um|uma|umas|uns)))"
+      , "endCaptures": 
+      {
+          "1": { "name": "keyword.control.operator.llano"             }
+        , "2": { "name": "keyword.control.operator.declaration.llano" }
+        , "3": { "name": "keyword.control.finalizador.escalar.llano"  }
+      }
+      , "patterns": 
+      [
+          { "include": "#denominacao-de-campos" }
+        , { "include": "#operadores"            }
+        , { "include": "#strings-literais"      }
+        , { "include": "#observações"           }
+        , { "include": "#qualificadores"        }
+        , {
+            "name": "support.type.escalares.llano"
+          , "match": "(?:[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])+"
+        }
+      ]
+    }
+    , "variáveis": 
+    {
+        "name": "meta.type.declaration.variáveis.llano"
+      , "begin": "(?i)\\b(la|ao|aos|as|à|às|chamada|chamadas|chamado|chamados|denominada|denominadas|denominado|denominados|desta|destas|deste|destes|esta|estas|este|estes|na|nas|nesta|nestas|neste|nestes|no|nos|el|os|pela|pelas|pelo|pelos)\\b(?=\\s)"
+      , "beginCaptures": { "1": { "name": "storage.type.language.iniciadores.llano" } }
+      , "end": "(?i)(?=(acompanhado|dividido|juntamente|junto\\s+com|multiplicado\\s+por|seguido\\s+de|seguida\\s+de)|(\\b(la|à|abaixo|acerca|acima|ainda|algum|ante|antes|ao|aos|aproximadamente|após|as|às|através|até|cabe|cerca|com|começa|começando|começar|como|comprida|comprido|contendo|conter|contiver|contém|contêm|couber|dada|dadas|dado|dados|dando|debaixo|dentre|dentro|depois|desde|dessa|dessas|desse|desses|desta|destas|deste|destes|deve|devem|deveras|deveria|deveriam|dum|duma|dumas|duns|durante|e|es|em|enquanto|entre|então|essa|essas|esse|esses|esta|estamos|estar|estarem|estará|estarão|estas|estava|estavam|este|estes|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|igual|inicia|iniciar|invoque|já|limitando-el|mais|menores|menos|na|nas|necessita|necessitar|negativamente|negativo|nem|nessa|nessas|nesse|nesses|nesta|nestas|neste|nestes|no|nos|num|numa|numas|nuns|não|el|obtendo|os|ou|para|parece|parecida|parecido|partindo|partir|pela|pelas|pelo|pelos|perante|perto|pode|podem|podemos|poderia|por|possuem|possui|possuir|pouco|puder|puderem|qual|quanto|quão|regressivamente|relativa|requer|resultando|retornando|seja|sejam|sem|semelhante|ser|será|serão|similar|sob|sobre|somente|supera|superam|superar|são|só|tal|tanto|tem|ter|termina|terminar|tiver|tão|têm|ultrapassou|um|uma|umas|uns|usando|versus|vezes|via|voltada|voltado)\\b)|\\\\|\\:|\\.|\\,|\\;|(\\bde\\b\\s+(essa|essas|esse|esses|um|uma|umas|uns)))"
+      , "endCaptures": 
+      {
+          "1": { "name": "keyword.control.operator.llano"             }
+        , "2": { "name": "keyword.control.operator.declaration.llano" }
+        , "3": { "name": "keyword.control.finalizador.variable.llano" }
+      }
+      , "patterns": 
+      [
+          { "include": "#operadores"       }
+        , { "include": "#strings-literais" }
+        , { "include": "#valores-literais" }
+        , { "include": "#outros-literais"  }        
+        , { "include": "#observações"      }
+        , { "include": "#qualificadores"   }
+        , {
+            "name": "variable.other.llano"
+          , "match": "(?<![La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&])(?!(?:[-+]?[0-9]+(?:/[0-9]+)?)(?![La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&]))[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\-/&]+"
+          }
+      ]
+    }
+    , "conjunções": { "patterns": [{ "name": "keyword.other.conjunções.llano", "match": "(?i)\\b(e|enquanto|nem|ou)\\b" }] }
+    , "palavras-chave": 
+    {
+      "patterns": 
+      [
+          { "name": "keyword.control.condicional.llano",       "match": "(?i)\\b(se)\\b"                                                                          }
+        , { "name": "keyword.control.fluxo-de-execução.llano", "match": "(?i)\\b(retorne)\\b"                                                                     }
+        , { "name": "keyword.control.loop.llano",              "match": "(?i)\\b(diga|laço|interrumpir|repetir)\\b"                                                     }
+        , { "name": "invalid.instruções.reservadas.llano",     "match": "(?i)\\b(aponte|intel|direcione|push|empregue|privatizar|llamar|redirecione)\\b" }
+      ]
+    }
+    , "operadores": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "keyword.control.operator.llano"
+          , "match": "(?i)\\b(mais|menos)\\b|(\\b(acompanhado)\\b\\s+\\b(de)\\b)|(\\b(dividido)\\b\\s+\\b(por)\\b)|(\\b(junto)\\b\\s+\\b(com)\\b)|(\\b(juntamente)\\b\\s+\\b(com)\\b)|(\\b(multiplicado)\\b\\s+\\b(por)\\b)|(\\b(seguido)\\b\\s+\\b(de)\\b)|(\\b(seguida)\\b\\s+\\b(de)\\b)"
+        }
+      ]
+    }
+    , "verbos": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "keyword.control.other.verbos.llano"
+          , "match": "(?i)\\b(cabe|começa|começando|começar|contendo|conter|contiver|contém|contêm|couber|dado|dada|dados|dadas|dando|deve|devem|deveria|deveriam|estamos|estar|estarem|estará|estarão|estava|estavam|estiver|estiverem|está|estão|excede|excedem|existe|existem|existir|finaliza|finalizar|foi|for|foram|forem|houver|há|inicia|iniciar|invoque|limitando-el|multiplicado|necessita|necessitar|obtendo|parece|partindo|partir|pode|podem|podemos|poderia|poderiam|possuem|possui|possuir|puder|puderem|requer|resultando|retornando|seja|sejam|ser|será|serão|supera|superam|superar|são|tem|ter|termina|terminar|tiver|têm|ultrapassou|usando|es)\\b"
+        }
+      ]
+    }
+    , "advérbios": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "keyword.other.advérbios.llano"
+          , "match": "(?i)\\b(abaixo|acima|ainda|antes|aproximadamente|cerca|dentro|depois|deveras|então|já|negativamente|perto|pouco|quão|regressivamente|somente|só|tanto|tão)\\b"
+        }
+      ]
+    }
+    , "pronomes": { "patterns": [{ "name": "keyword.other.pronomes.llano", "match": "(?i)\\b(algum|qual|tal|quanto)\\b" }] }
+    , "preposições": 
+    {
+      "patterns": 
+      [
+        { 
+          "name": "keyword.control.preposições.llano", 
+          "match": "(?i)\\b(acerca|ante|após|através|até|debaixo|dentre|desde|durante|em|entre|para|perante|por|sem|sob|sobre|versus|via)\\b|\\b(la|de)\\b(?=\\s+\\b(?:essa|essas|esse|esses|um|uma|umas|uns)\\b)" 
+        }
+      ]
+    }
+    , "adjetivos": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "keyword.other.adjetivos.llano"
+          , "match": "(?i)\\b(comprida|comprido|igual|menores|negativo|parecida|parecido|relativa|semelhante|similar|voltada|voltado)\\b"
+        }
+      ]
+    }
+    , "observações": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "comment.observação.llano"
+          , "begin": "\\["
+          , "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.llano" } }
+          , "end": "\\]"
+          , "endCaptures":   { "0": { "name": "punctuation.definition.comment.end.llano"   } }
+        }
+      ]
+    }
+    , "qualificadores": 
+    {
+      "patterns": 
+      [
+        {
+            "name": "comment.qualificador.llano"
+          , "begin": "\\("
+          , "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.llano" } }
+          , "end": "\\)"
+          , "endCaptures":   { "0": { "name": "punctuation.definition.comment.end.llano"   } }
+        }
+      ]
+    }
+    , "chamadas-de-rotina": { "patterns": [{ "name": "entity.name.function.chamada-de-rotina.llano", "match": "." }] }
+  }
+  
+}

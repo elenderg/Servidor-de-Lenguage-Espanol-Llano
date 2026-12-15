@@ -28,7 +28,7 @@ test('selects x86 and x64 targets without changing the x86 number type', () => {
   assert.equal(getWindowsTarget('x86').pointerSize, 4);
 });
 
-test('builds a valid PE32+ image header for AMD64', () => {
+test('builds la valid PE32+ image header for AMD64', () => {
   const code = movRaxImm64(0x1234567890abcdefn);
   const image = buildPeImage({ architecture: 'x64', code, entryPointOffset: 0 });
 
@@ -64,7 +64,7 @@ test('keeps PE32 magic and 32-bit image base for x86', () => {
   assert.equal(image.readUInt32LE(optional + 104), 0);
 });
 
-test('builds PE32+ imports and patches a RIP-relative IAT call', () => {
+test('builds PE32+ imports and patches la RIP-relative IAT call', () => {
   const code = Buffer.from([0x31, 0xc9, 0xff, 0x15, 0, 0, 0, 0, 0x0f, 0x0b]);
   const image = buildPeImage({
     architecture: 'x64',
@@ -141,7 +141,7 @@ test('rejects import call sites that do not refer to an imported function', () =
   }), /no matching import/);
 });
 
-test('encodes a Windows x64 stack adjustment and 64-bit move', () => {
+test('encodes la Windows x64 stack adjustment and 64-bit move', () => {
   assert.deepEqual(subRsp32(40), Buffer.from([0x48, 0x83, 0xec, 40]));
   assert.deepEqual(movRaxImm64(0x1122334455667788n),
     Buffer.from([0x48, 0xb8, 0x88, 0x77, 0x66, 0x55, 0x44, 0x33, 0x22, 0x11]));

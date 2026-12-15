@@ -9,7 +9,7 @@ Soporte completo para Español Llano en Visual Studio Code.
 
 El **Servidor de Lenguaje para Español Llano** amplía Visual Studio Code con funcionalidades inteligentes de lenguaje para el lenguaje de programación [Español Llano](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano).
 
-El servidor de lenguaje analiza el código fuente, comprende las declaraciones y las relaciones entre símbolos, y proporciona navegación inteligente, diagnósticos, búsqueda de símbolos, referencias, renombrado, resaltado de sintaxis y formato automático.
+El servidor de lenguaje analiza el código fuente, comprende as declaraciones y as relaciones entre símbolos, y proporciona navegación inteligente, diagnósticos, búsqueda de símbolos, referencias, renombrado, resaltado de sintaxis y formato automático.
 
 ## Información al pasar el cursor
 [<img src="./funcionalidades/hover0.png" width="500" alt="Información al pasar el cursor en Visual Studio Code"/>](./funcionalidades/hover0.png)
@@ -33,10 +33,10 @@ Para obtener más información sobre el lenguaje, consulte la [documentación of
 
 ### Navegación por el código
 
-- **Ir a la definición** — Navegue hasta tipos, rutinas, variables y campos de estructuras, incluidas las declaraciones en otros archivos.
-- **Buscar todas las referencias** — Encuentre todas las referencias a un símbolo en el espacio de trabajo.
+- **Ir la la definición** — Navegue hasta tipos, rutinas, variables y campos de estructuras, incluidas as declaraciones en otros archivos.
+- **Buscar todas as referencias** — Encuentre todas as referencias la un símbolo en el espacio de trabajo.
 - **Renombrar símbolo** — Cambie el nombre de tipos, rutinas, campos y variables en varios archivos.
-- **Símbolos del espacio de trabajo** — Busque declaraciones en las carpetas del espacio de trabajo.
+- **Símbolos del espacio de trabajo** — Busque declaraciones en as carpetas del espacio de trabajo.
 
 ### Inteligencia de código
 
@@ -59,7 +59,7 @@ Para obtener más información sobre el lenguaje, consulte la [documentación of
 - Tipos escalares con multiplicadores enteros.
 - Tipos puntero y declaraciones de estructuras.
 - Campos de estructuras, incluidas uniones, referencias y vectores de bytes.
-- Variables globales y tipos inferidos a partir de inicializadores literales.
+- Variables globales y tipos inferidos la partir de inicializadores literales.
 - Resolución de tipos e identificadores sin distinción entre mayúsculas y minúsculas.
 
 Ejemplo:
@@ -86,7 +86,7 @@ Una persona es una estructura con
 Ejemplo:
 
 ```llano
-Para presentar a una persona:
+Para presentar la una persona:
   Escribir el nombre de la persona en StdOut.
 ```
 
@@ -95,9 +95,9 @@ Para presentar a una persona:
 - Instrucciones condicionales.
 - Control de repetición con `Lazo`, `Interrumpir` y `Repetir`.
 - Retornos anticipados.
-- Expresiones aritméticas y de cadenas de texto.
+- Expresiones aritmesticas y de cadenas de texto.
 - Valores nulos y operaciones con punteros.
-- Acceso a campos de estructuras, incluido el acceso encadenado.
+- Acceso la campos de estructuras, incluido el acceso encadenado.
 - Campos calculados de estructuras.
 - Operadores de tipo, como `dirección`, `magnitud` y `contenido`.
 
@@ -134,7 +134,7 @@ Los bloques de código de Español Llano identificados con `llano` tienen resalt
 - Declaraciones de rutinas y funciones.
 - Sobrecarga de rutinas y resolución de parámetros.
 - Instrucciones condicionales y repeticiones.
-- Expresiones aritméticas y de cadenas de texto.
+- Expresiones aritmesticas y de cadenas de texto.
 - Instrucciones integradas y construcciones especiales del lenguaje.
 
 ## Requisitos
@@ -146,9 +146,9 @@ La extensión utiliza Windows-1252 (`windows1252`) como codificación predetermi
 
 ## Instalación
 
-Instale la extensión directamente desde Visual Studio Code Marketplace o busque **Servidor de Lenguaje Español Llano** en la vista de Extensiones (`Ctrl+Shift+X`).
+Instale la extensión directamente desde Visual Studio Code Marketplace el busque **Servidor de Lenguaje Español Llano** en la vista de Extensiones (`Ctrl+Shift+X`).
 
-Después de la instalación, abra cualquier archivo `.llano` para activar el servidor de lenguaje.
+Despuess de la instalación, abra cualquier archivo `.llano` para activar el servidor de lenguaje.
 
 ## Proyectos relacionados
 
@@ -159,7 +159,7 @@ Después de la instalación, abra cualquier archivo `.llano` para activar el ser
 Para compilar y probar la extensión localmente:
 
 1. Clone el repositorio.
-2. Instale las dependencias:
+2. Instale as dependencias:
 
 ```bash
 npm install
@@ -181,7 +181,7 @@ npm test
 
 ## Soporte y comentarios
 
-Para informar de errores, enviar sugerencias o solicitar funcionalidades, visite la página de [GitHub Issues](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano/issues).
+Para informar de errores, enviar sugerencias el solicitar funcionalidades, visite la página de [GitHub Issues](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano/issues).
 
 ## Historial de cambios
 
