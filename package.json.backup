@@ -11,12 +11,12 @@
     "Élisson Góis Gallas"
   ],
   "license": "MIT",
-  "version": "1.1.1",
+  "version": "1.1.5",
   "repository": {
     "type": "git",
-    "url": "https://github.com/elenderg/POP-LSP"
+    "url": "https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano"
   },
-  "homepage": "https://github.com/elenderg/POP-LSP/blob/main/README.md",
+  "homepage": "https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano/blob/main/README.md",
   "publisher": "ElenderGoisGallas",
   "categories": [
     "Education",
@@ -55,12 +55,8 @@
   ],
   "keywords": [
     "Español Llano",
-    "Portugues Puro",
     "espanol-llano",
-    "PoP",
     "llano",
-    "PortuguesPuro",
-    "Programação em Português",
     "Linguagem Natural"
   ],
   "galleryBanner": {
@@ -68,7 +64,7 @@
     "theme": "dark"
   },
   "bugs": {
-    "url": "https://github.com/elenderg/POP-LSP/issues",
+    "url": "https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano/issues",
     "email": "help@osmosian.com"
   },
   "engines": {
@@ -81,10 +77,8 @@
         "id": "llano",
         "aliases": [
           "Español Llano",
-          "Portugues Puro",
-          "espanol-llano",
-          "PoP",
-          "llano"
+          "Espanol Llano",
+          "espanol-llano"
         ],
         "extensions": [
           ".llano"
@@ -100,7 +94,7 @@
       },
       {
         "scopeName": "markdown.llano",
-        "path": "./syntaxes/markdown_pop.json",
+        "path": "./syntaxes/markdown_llano.json",
         "injectTo": [
           "text.html.markdown"
         ],
@@ -111,7 +105,7 @@
     ],
     "markdown.markdownItPlugins": true,
     "markdown.previewStyles": [
-      "./syntaxes/markdown_pop.css"
+      "./syntaxes/markdown_llano.css"
     ],
     "semanticTokenScopes": [
       {
@@ -163,7 +157,7 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile && npm run bundle",
-    "compile": "tsc -b",
+    "compile": "tsc -b && tsc -b server --force",
     "bundle": "node esbuild.mjs",
     "watch": "tsc -b -w",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
@@ -195,6 +189,9 @@
     "mocha": {
       "glob": "14.0.6",
       "minimatch": "11.0.9"
+    },
+    "@vscode/vsce": {
+      "minimatch": "11.0.10"
     }
   },
   "allowScripts": {

@@ -1677,7 +1677,7 @@ function getReservedInstructionHover(
         '',
         '**Exemplos**',
         '',
-        '```pop',
+        '```llano',
         'Aloque memória para um ponteiro.',
         'Aloque memória para a lista.',
         'Aloque memória para as listas.',
@@ -1696,7 +1696,7 @@ function getReservedInstructionHover(
       '',
       '**Exemplos**',
       '',
-      '```pop',
+      '```llano',
       'Desassocie o ponteiro.',
       'Desaloque a lista.',
       'Destrua as listas.',
@@ -1755,9 +1755,9 @@ function getReservedInstructionHover(
 }
 
 const definiteArticleHover =
-  'Os artigos e pronomes *o*, *a*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variável global.\n2. Fazer referência a um parâmetro, tipo ou variável global declarado anteriormente.\n\n**Exemplos**\n\n```pop\nO valor é um byte.\nIncremente o valor.\n```';
+  'Os artigos e pronomes *o*, *a*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variável global.\n2. Fazer referência a um parâmetro, tipo ou variável global declarado anteriormente.\n\n**Exemplos**\n\n```llano\nO valor é um byte.\nIncremente o valor.\n```';
 const indefiniteArticleHover =
-  'Os artigos e pronomes *um*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar um novo tipo.\n\n**Exemplos**\n\n```pop\nUm valor é um byte.\nIncremente um valor.\nRotina para que se faça algo com um byte denominado valor:\n```';
+  'Os artigos e pronomes *um*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar um novo tipo.\n\n**Exemplos**\n\n```llano\nUm valor é um byte.\nIncremente um valor.\nRotina para que se faça algo com um byte denominado valor:\n```';
 const languageKeywordHovers = new Map<string, string>([
   ...['o', 'a', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
     [word, definiteArticleHover] as const
@@ -1767,38 +1767,38 @@ const languageKeywordHovers = new Map<string, string>([
   ),
   ...['denominado', 'denominada', 'denominados', 'denominadas'].map(word => [
     word,
-    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```pop\nUm tipo é uma estrutura com\n  Um campo denominado nome.\n\nRotina para que se use um parâmetro denominado x:\n  Atribua o x para uma variável local denominada y.\n```'
+    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```llano\nUm tipo é uma estrutura com\n  Um campo denominado nome.\n\nRotina para que se use um parâmetro denominado x:\n  Atribua o x para uma variável local denominada y.\n```'
   ] as const),
   [
     'original',
-    'A palavra-chave *original* acessa a cópia de uma variável ou parâmetro protegida anteriormente pela instrução *Preserve*. Após preservar uma variável, referências a seu nome original podem ser modificadas sem alterar a cópia acessada por *original*.\n\n**Exemplo**\n\n```pop\nPreserve a variável.\nAltere a variável original.\n```'
+    'A palavra-chave *original* acessa a cópia de uma variável ou parâmetro protegida anteriormente pela instrução *Preserve*. Após preservar uma variável, referências a seu nome original podem ser modificadas sem alterar a cópia acessada por *original*.\n\n**Exemplo**\n\n```llano\nPreserve a variável.\nAltere a variável original.\n```'
   ],
   [
     'endereçamento',
-    'A keyword *endereçamento* é utilizada para se obter o endereço de um tipo ou variável.\n\n**Exemplos**\n\n```pop\no endereçamento dum byte.\no endereçamento deste número.\n```'
+    'A keyword *endereçamento* é utilizada para se obter o endereço de um tipo ou variável.\n\n**Exemplos**\n\n```llano\no endereçamento dum byte.\no endereçamento deste número.\n```'
   ],
   [
     'magnitude',
-    'A keyword *magnitude* é utilizada para se obter o tamanho (em bytes) de um tipo ou variável.\n\n**Exemplos**\n\n```pop\na magnitude dum byte.\na magnitude deste número.\n```'
+    'A keyword *magnitude* é utilizada para se obter o tamanho (em bytes) de um tipo ou variável.\n\n**Exemplos**\n\n```llano\na magnitude dum byte.\na magnitude deste número.\n```'
   ],
   ...['tal', 'como', 'qual'].map(word => [
     word,
-    'Em Español Llano, a conversão de dados geralmente é feita de forma explícita.\n\n**Exemplos**\n\n```pop\nConverta o número para uma string denominada valor.\nConverta a string para um número denominado quantidade.\n```\n\nApesar disso é possível "forçar" o compilador a tratar um tipo de dado como sendo outro tipo.\nPara fazer isto é necessário utilizar a expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```pop\nAtribua o byte à cifra binária tal como [se ele fosse] um byte.\nConverta a string tal qual uma cifra hexadecimal para um texto hexadecimal.\nConverta o ponteiro para uma string tal qual uma cifra hexadecimal.\nConverta o trecho tal como [se ele fosse] uma cifra hexadecimal para um texto hexadecimal.\nDestrinche a variável global tal como [se ela fosse] uma variável.\nDestrinche o campo tal como [se ele fosse] uma variável.\nDisjuncione logicamente o ponteiro tal como [se ele fosse] um número com o número.\nInicie a folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione a caixa arredondada tal como [se ela fosse] uma caixa usando a fração.\n```'
+    'Em Español Llano, a conversão de dados geralmente é feita de forma explícita.\n\n**Exemplos**\n\n```llano\nConverta o número para uma string denominada valor.\nConverta a string para um número denominado quantidade.\n```\n\nApesar disso é possível "forçar" o compilador a tratar um tipo de dado como sendo outro tipo.\nPara fazer isto é necessário utilizar a expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```llano\nAtribua o byte à cifra binária tal como [se ele fosse] um byte.\nConverta a string tal qual uma cifra hexadecimal para um texto hexadecimal.\nConverta o ponteiro para uma string tal qual uma cifra hexadecimal.\nConverta o trecho tal como [se ele fosse] uma cifra hexadecimal para um texto hexadecimal.\nDestrinche a variável global tal como [se ela fosse] uma variável.\nDestrinche o campo tal como [se ele fosse] uma variável.\nDisjuncione logicamente o ponteiro tal como [se ele fosse] um número com o número.\nInicie a folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione a caixa arredondada tal como [se ela fosse] uma caixa usando a fração.\n```'
   ] as const),
   ...['deste', 'desta', 'destes', 'destas'].map(word => [
     word,
-    'Os operadores *deste*, *desta*, *destes* e *destas* são utilizados para se acessar um campo de lista ou estrutura.\n\n**Exemplos**\n\n```pop\no nome deste cliente.\no caractere inicial desta string.\na primeira aba destas abas.\no próximo item destes itens.\n```'
+    'Os operadores *deste*, *desta*, *destes* e *destas* são utilizados para se acessar um campo de lista ou estrutura.\n\n**Exemplos**\n\n```llano\no nome deste cliente.\no caractere inicial desta string.\na primeira aba destas abas.\no próximo item destes itens.\n```'
   ] as const),
   ...['dum', 'duma', 'duns', 'dumas'].map(word => [
     word,
-    'Os operadores *dum*, *duma*, *duns* e *dumas* são utilizados para criar um tipo estruturado (lista ou estrutura) e acessar seu campo em seguida.\n\n**Exemplos**\n\n```pop\no nome dum cliente.\no caractere inicial duma string.\na primeira aba dumas abas.\no próximo item duns itens.\n```'
+    'Os operadores *dum*, *duma*, *duns* e *dumas* são utilizados para criar um tipo estruturado (lista ou estrutura) e acessar seu campo em seguida.\n\n**Exemplos**\n\n```llano\no nome dum cliente.\no caractere inicial duma string.\na primeira aba dumas abas.\no próximo item duns itens.\n```'
   ] as const)
 ]);
 const listFieldOperatorWords = new Set([
   'primeiro', 'primeira', 'próximo', 'próxima', 'anterior', 'último', 'última'
 ]);
 const listFieldOperatorHover =
-  'Os operadores *primeiro*, *primeira*, *próximo*, *próxima*, *anterior*, *último* e *última* são utilizados para se acessar campos de listas.\n\n**Exemplos**\n\n```pop\nA primeira aba destas abas.\nO primeiro item destes itens.\nA próxima aba destas abas.\nA última aba destas abas.\nA aba anterior destas abas.\n```';
+  'Os operadores *primeiro*, *primeira*, *próximo*, *próxima*, *anterior*, *último* e *última* são utilizados para se acessar campos de listas.\n\n**Exemplos**\n\n```llano\nA primeira aba destas abas.\nO primeiro item destes itens.\nA próxima aba destas abas.\nA última aba destas abas.\nA aba anterior destas abas.\n```';
 
 function getLanguageKeywordHover(
   parsedDocument: ParsedDocument,
@@ -2473,7 +2473,7 @@ function publishDiagnostics(
       end: document.positionAt(diagnostic.range.end)
     },
     message: diagnostic.message,
-    source: 'pop'
+    source: 'llano'
   }));
   for (const duplicate of duplicateDeclarations) {
     diagnostics.push({
@@ -2483,7 +2483,7 @@ function publishDiagnostics(
         end: document.positionAt(duplicate.range.end)
       },
       message: `Identificador "${duplicate.name}" (${duplicate.kind}) já declarado neste diretório.`,
-      source: 'pop'
+      source: 'llano'
     });
   }
   if (semanticIncomplete) {
@@ -2492,7 +2492,7 @@ function publishDiagnostics(
       severity: DiagnosticSeverity.Hint,
       range: { start: position, end: position },
       message: semanticIncompleteDiagnosticMessage,
-      source: 'pop'
+      source: 'llano'
     });
   }
   connection.sendDiagnostics({
@@ -2511,14 +2511,14 @@ function publishSemanticIncompleteHint(document: TextDocument): void {
       severity: DiagnosticSeverity.Hint,
       range: { start: position, end: position },
       message: semanticIncompleteDiagnosticMessage,
-      source: 'pop'
+      source: 'llano'
     }]
   });
 }
 
 documents.onDidOpen(({ document }) => {
   parsedDocuments.delete(document.uri);
-  if (extname(fileURLToPath(document.uri)).toLocaleLowerCase() === '.pop') {
+  if (extname(fileURLToPath(document.uri)).toLocaleLowerCase() === '.llano') {
     publishSemanticIncompleteHint(document);
   }
   if (profileEnabled) {
@@ -2538,17 +2538,17 @@ documents.onDidOpen(({ document }) => {
       getWorkspacePathKey(directory) === getWorkspacePathKey(documentDirectory)
     );
   void updateDocumentSymbols(
-    extname(documentPath).toLocaleLowerCase() === '.pop' &&
+    extname(documentPath).toLocaleLowerCase() === '.llano' &&
       !directoryAlreadyIndexed
   );
-  if (extname(documentPath).toLocaleLowerCase() === '.pop') {
+  if (extname(documentPath).toLocaleLowerCase() === '.llano') {
     scheduleIdleSemanticSweep(documentDirectory);
   }
 });
 
 documents.onDidChangeContent(({ document }) => {
   parsedDocuments.delete(document.uri);
-  if (extname(fileURLToPath(document.uri)).toLocaleLowerCase() === '.pop') {
+  if (extname(fileURLToPath(document.uri)).toLocaleLowerCase() === '.llano') {
     publishSemanticIncompleteHint(document);
     scheduleIdleSemanticSweep(dirname(fileURLToPath(document.uri)));
   }
@@ -3613,7 +3613,7 @@ async function buildWorkspaceDocumentIndex(
       });
       const entries = await readdir(directory, { withFileTypes: true });
       for (const entry of entries) {
-        if (!entry.isFile() || extname(entry.name).toLocaleLowerCase() !== '.pop') {
+        if (!entry.isFile() || extname(entry.name).toLocaleLowerCase() !== '.llano') {
           continue;
         }
 

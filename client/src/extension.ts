@@ -49,7 +49,7 @@ let semanticViewportTimer: ReturnType<typeof setTimeout> | undefined;
 
 function queueSemanticViewport(editor: vscode.TextEditor): void {
   if (
-    editor.document.languageId !== 'pop' ||
+    editor.document.languageId !== 'llano' ||
     editor.document.uri.scheme !== 'file'
   ) {
     return;
@@ -209,15 +209,15 @@ export function activate(context: ExtensionContext) {
 
   // Options to control the language client
   const clientOptions: LanguageClientOptions = {
-    documentSelector: [{ scheme: 'file', language: 'pop' }],
+    documentSelector: [{ scheme: 'file', language: 'llano' }],
     synchronize: {
-      fileEvents: workspace.createFileSystemWatcher('**/*.pop')
+      fileEvents: workspace.createFileSystemWatcher('**/*.llano')
     }
   };
 
   // Create the language client and start the client.
   client = new LanguageClient(
-    'servidorDeLinguagemPortuguesPuro',
+    'servidorDeLinguagemEspanolLLano',
     'Servidor de Linguagem Español Llano',
     serverOptions,
     clientOptions

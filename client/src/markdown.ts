@@ -11,7 +11,7 @@ import {
   Registry
 } from 'vscode-textmate';
 
-const scopeName = 'source.escopo.pop';
+const scopeName = 'source.escopo.llano';
 
 export interface MarkdownIt {
   options: {
@@ -128,7 +128,7 @@ export async function createMarkdownExtension(
     extendMarkdownIt(markdown: MarkdownIt): MarkdownIt {
       const originalHighlight = markdown.options.highlight;
       markdown.options.highlight = (code, language, attributes) => {
-        if (language.trim().split(/\s+/, 1)[0]?.toLowerCase() === 'pop') {
+        if (language.trim().split(/\s+/, 1)[0]?.toLowerCase() === 'llano') {
           return highlight(grammar, code);
         }
         return originalHighlight?.(code, language, attributes);

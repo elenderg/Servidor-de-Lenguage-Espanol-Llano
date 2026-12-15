@@ -24,7 +24,7 @@ function typeName(value: number): string {
 }
 
 suite('Español Llano definitions', () => {
-  const docUri = getDocUri('definitions/definition.pop');
+  const docUri = getDocUri('definitions/definition.llano');
 
   // Symbols, navigation, and workspace references.
   test('Provides document symbols for an open source document', async () => {
@@ -129,7 +129,7 @@ suite('Español Llano definitions', () => {
 
   test('Resolves declarations and diagnostics from sibling source files', async () => {
     await activate(docUri);
-    const externalPath = getDocPath('definitions/cross-file-types.pop');
+    const externalPath = getDocPath('definitions/cross-file-types.llano');
     const externalUri = vscode.Uri.file(externalPath);
     await writeFile(externalPath, [
       'Um caractere é um byte.',
@@ -231,7 +231,7 @@ suite('Español Llano definitions', () => {
   test('Diagnoses duplicate type declarations across sibling source files', async () => {
     await activate(docUri);
     const typeName = `tipoDuplicado${Date.now()}`;
-    const externalPath = getDocPath('definitions/duplicate-type-test.pop');
+    const externalPath = getDocPath('definitions/duplicate-type-test.llano');
     const externalUri = vscode.Uri.file(externalPath);
     await writeFile(
       externalPath,
@@ -288,8 +288,8 @@ suite('Español Llano definitions', () => {
 
   test('Keeps invalid-call diagnostics consistent when routine headers have indentation', async () => {
     await activate(docUri);
-    const unindentedPath = getDocPath('definitions/routine-unindented.pop');
-    const indentedPath = getDocPath('definitions/routine-indented.pop');
+    const unindentedPath = getDocPath('definitions/routine-unindented.llano');
+    const indentedPath = getDocPath('definitions/routine-indented.llano');
     const unindentedUri = vscode.Uri.file(unindentedPath);
     const indentedUri = vscode.Uri.file(indentedPath);
     const routine = 'para que se faça algo com um caractere: Foo.';
@@ -337,7 +337,7 @@ suite('Español Llano definitions', () => {
   test('Resolves a multi-word type name without confusing similar names', async () => {
     await activate(docUri);
     const document = await vscode.workspace.openTextDocument(docUri);
-    assert.equal(document.languageId, 'pop');
+    assert.equal(document.languageId, 'llano');
     assert.equal(
       vscode.workspace.getConfiguration('files', document).get('encoding'),
       'windows1252'
@@ -725,7 +725,7 @@ suite('Español Llano definitions', () => {
 
   test('Searches symbols in closed workspace source files', async () => {
     await activate(docUri);
-    const filePath = getDocPath('definitions/workspace-symbol-test.pop');
+    const filePath = getDocPath('definitions/workspace-symbol-test.llano');
     const fileUri = vscode.Uri.file(filePath);
     await writeFile(filePath, 'Um WorkspaceSymbolProbe é uma estrutura.\n', 'ascii');
     try {
@@ -760,7 +760,7 @@ suite('Español Llano definitions', () => {
     await diagnosticsUpdated;
     const document = await vscode.workspace.openTextDocument(docUri);
     const text = document.getText();
-    const externalPath = getDocPath('definitions/references-test.pop');
+    const externalPath = getDocPath('definitions/references-test.llano');
     const externalUri = vscode.Uri.file(externalPath);
     await writeFile(externalPath, 'Um conversivel é um carro.\n', 'latin1');
     try {
@@ -814,7 +814,7 @@ suite('Español Llano definitions', () => {
 
     const document = await vscode.workspace.openTextDocument(docUri);
     const text = document.getText();
-    const externalPath = getDocPath('definitions/rename-test.pop');
+    const externalPath = getDocPath('definitions/rename-test.llano');
     const externalUri = vscode.Uri.file(externalPath);
     await writeFile(externalPath, 'Um caminhao é um veiculo.\n', 'latin1');
     try {

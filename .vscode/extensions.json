@@ -5,6 +5,6 @@
 	// List of extensions which should be recommended for users of this workspace.
 	"recommendations": [
 		"dbaeumer.vscode-eslint",
-		"elendergoisgallas.portugues-puro-language-server"
+		"elendergoisgallas.espanol-llano-language-server"
 	]
 }

@@ -55,12 +55,8 @@
   ],
   "keywords": [
     "Español Llano",
-    "Portugues Puro",
     "espanol-llano",
-    "PoP",
     "llano",
-    "PortuguesPuro",
-    "Programação em Português",
     "Linguagem Natural"
   ],
   "galleryBanner": {
@@ -98,7 +94,7 @@
       },
       {
         "scopeName": "markdown.llano",
-        "path": "./syntaxes/markdown_pop.json",
+        "path": "./syntaxes/markdown_llano.json",
         "injectTo": [
           "text.html.markdown"
         ],
@@ -109,7 +105,7 @@
     ],
     "markdown.markdownItPlugins": true,
     "markdown.previewStyles": [
-      "./syntaxes/markdown_pop.css"
+      "./syntaxes/markdown_llano.css"
     ],
     "semanticTokenScopes": [
       {

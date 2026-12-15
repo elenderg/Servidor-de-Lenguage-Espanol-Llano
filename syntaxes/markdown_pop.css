@@ -1,68 +1,68 @@
-.pop-token {
+.llano-token {
   color: var(--vscode-editor-foreground);
 }
 
-.pop-keyword {
+.llano-keyword {
   color: #c586c0;
   font-weight: 600;
 }
 
-.pop-string {
+.llano-string {
   color: #ce9178;
 }
 
-.pop-number,
-.pop-constant {
+.llano-number,
+.llano-constant {
   color: #b5cea8;
 }
 
-.pop-type {
+.llano-type {
   color: #4ec9b0;
 }
 
-.pop-variable {
+.llano-variable {
   color: #9cdcfe;
 }
 
-.pop-comment {
+.llano-comment {
   color: #6a9955;
   font-style: italic;
 }
 
-.pop-punctuation {
+.llano-punctuation {
   color: #d4d4d4;
 }
 
-.pop-link {
+.llano-link {
   color: #3794ff;
   text-decoration: underline;
 }
 
-body.vscode-light .pop-keyword {
+body.vscode-light .llano-keyword {
   color: #af00db;
 }
 
-body.vscode-light .pop-string {
+body.vscode-light .llano-string {
   color: #a31515;
 }
 
-body.vscode-light .pop-number,
-body.vscode-light .pop-constant {
+body.vscode-light .llano-number,
+body.vscode-light .llano-constant {
   color: #098658;
 }
 
-body.vscode-light .pop-type {
+body.vscode-light .llano-type {
   color: #267f99;
 }
 
-body.vscode-light .pop-variable {
+body.vscode-light .llano-variable {
   color: #001080;
 }
 
-body.vscode-light .pop-comment {
+body.vscode-light .llano-comment {
   color: #008000;
 }
 
-body.vscode-light .pop-punctuation {
+body.vscode-light .llano-punctuation {
   color: #333333;
 }

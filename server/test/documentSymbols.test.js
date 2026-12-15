@@ -13,8 +13,8 @@ test('builds ordered document symbols directly from parsed declarations', () => 
     'para que se conte usando um caractere denominado letra:',
     '  Retorne.'
   ].join('\n');
-  const uri = 'file:///project/Tipos.pop';
-  const document = TextDocument.create(uri, 'pop', 1, source);
+  const uri = 'file:///project/Tipos.llano';
+  const document = TextDocument.create(uri, 'llano', 1, source);
   const parsed = parseTypeDeclarations(source);
   const { symbols, metrics } = buildDocumentSymbols(
     parsed,

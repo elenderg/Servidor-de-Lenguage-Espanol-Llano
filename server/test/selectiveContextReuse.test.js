@@ -106,7 +106,7 @@ function writeWindows1252(filePath, contents) {
 
 test('indexes root POP files at startup when the client reports no workspace folders', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-startup-index-'));
-  const sourcePath = path.join(workspace, 'types.pop');
+  const sourcePath = path.join(workspace, 'types.llano');
   const sourceUri = pathToFileURL(sourcePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -175,7 +175,7 @@ test('resolves only the requested statement and reuses its semantic result', asy
   const workspace = fs.mkdtempSync(
     path.join(os.tmpdir(), 'pop-lsp-lazy-semantic-')
   );
-  const filePath = path.join(workspace, 'consumer.pop');
+  const filePath = path.join(workspace, 'consumer.llano');
   const uri = pathToFileURL(filePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -240,7 +240,7 @@ test('resolves only the requested statement and reuses its semantic result', asy
       params: {
         textDocument: {
           uri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: source
         }
@@ -350,7 +350,7 @@ test('discards queued viewport analysis after the document changes', async () =>
   const workspace = fs.mkdtempSync(
     path.join(os.tmpdir(), 'pop-lsp-stale-semantic-')
   );
-  const filePath = path.join(workspace, 'consumer.pop');
+  const filePath = path.join(workspace, 'consumer.llano');
   const uri = pathToFileURL(filePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -410,7 +410,7 @@ test('discards queued viewport analysis after the document changes', async () =>
       params: {
         textDocument: {
           uri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: source
         }
@@ -520,9 +520,9 @@ test('indexes sibling POP files when opening a file outside the workspace folder
   fs.mkdirSync(workspace);
   fs.mkdirSync(nestedDirectory, { recursive: true });
 
-  const openedPath = path.join(sourceDirectory, 'consumer.pop');
-  const siblingPath = path.join(sourceDirectory, 'types.pop');
-  const nestedPath = path.join(nestedDirectory, 'nested.pop');
+  const openedPath = path.join(sourceDirectory, 'consumer.llano');
+  const siblingPath = path.join(sourceDirectory, 'types.llano');
+  const nestedPath = path.join(nestedDirectory, 'nested.llano');
   const openedUri = pathToFileURL(openedPath).toString();
   const siblingUri = pathToFileURL(siblingPath).toString();
   const workspaceFolder = {
@@ -584,7 +584,7 @@ test('indexes sibling POP files when opening a file outside the workspace folder
       params: {
         textDocument: {
           uri: openedUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: openedSource
         }
@@ -651,9 +651,9 @@ test('indexes sibling POP files when opening a file outside the workspace folder
 
 test('rebuilds contextual catalogs without eagerly resolving statements', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-context-'));
-  const alphaPath = path.join(workspace, 'alpha.pop');
-  const betaPath = path.join(workspace, 'beta.pop');
-  const gammaPath = path.join(workspace, 'gamma.pop');
+  const alphaPath = path.join(workspace, 'alpha.llano');
+  const betaPath = path.join(workspace, 'beta.llano');
+  const gammaPath = path.join(workspace, 'gamma.llano');
   const alphaUri = pathToFileURL(alphaPath).toString();
   const betaUri = pathToFileURL(betaPath).toString();
   const workspaceFolder = {
@@ -708,7 +708,7 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
       params: {
         textDocument: {
           uri: alphaUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: initialAlpha
         }
@@ -720,7 +720,7 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
       params: {
         textDocument: {
           uri: betaUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: initialBeta
         }
@@ -802,7 +802,7 @@ test('rebuilds contextual catalogs without eagerly resolving statements', async 
 
 test('provides cached semantic tokens only for simple type declarations', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-semantic-tokens-'));
-  const filePath = path.join(workspace, 'types.pop');
+  const filePath = path.join(workspace, 'types.llano');
   const uri = pathToFileURL(filePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -860,7 +860,7 @@ test('provides cached semantic tokens only for simple type declarations', async 
       params: {
         textDocument: {
           uri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: source
         }
@@ -956,8 +956,8 @@ test('provides cached semantic tokens only for simple type declarations', async 
 
 test('keeps body-only edits out of unchanged contextual documents', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-body-edit-'));
-  const invalidPath = path.join(workspace, 'invalid.pop');
-  const routinePath = path.join(workspace, 'routine.pop');
+  const invalidPath = path.join(workspace, 'invalid.llano');
+  const routinePath = path.join(workspace, 'routine.llano');
   const invalidUri = pathToFileURL(invalidPath).toString();
   const routineUri = pathToFileURL(routinePath).toString();
   const workspaceFolder = {
@@ -1013,7 +1013,7 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
       params: {
         textDocument: {
           uri: invalidUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: invalidSource
         }
@@ -1025,7 +1025,7 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
       params: {
         textDocument: {
           uri: routineUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: initialRoutine
         }
@@ -1076,7 +1076,7 @@ test('keeps body-only edits out of unchanged contextual documents', async () => 
 
 test('keeps routine bodies unresolved across edits until requested', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-routine-checkpoint-'));
-  const routinePath = path.join(workspace, 'routine.pop');
+  const routinePath = path.join(workspace, 'routine.llano');
   const routineUri = pathToFileURL(routinePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -1146,7 +1146,7 @@ test('keeps routine bodies unresolved across edits until requested', async () =>
       params: {
         textDocument: {
           uri: routineUri,
-          languageId: 'pop',
+          languageId: 'llano',
           version: 1,
           text: initialSource
         }
@@ -1289,8 +1289,8 @@ test('keeps routine bodies unresolved across edits until requested', async () =>
 
 test('treats declaration whitespace as non-semantic but preserves literal spaces', async () => {
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-declaration-whitespace-'));
-  const declarationsPath = path.join(workspace, 'declarations.pop');
-  const consumerPath = path.join(workspace, 'consumer.pop');
+  const declarationsPath = path.join(workspace, 'declarations.llano');
+  const consumerPath = path.join(workspace, 'consumer.llano');
   const declarationsUri = pathToFileURL(declarationsPath).toString();
   const consumerUri = pathToFileURL(consumerPath).toString();
   const workspaceFolder = {
@@ -1374,7 +1374,7 @@ test('treats declaration whitespace as non-semantic but preserves literal spaces
         params: {
           textDocument: {
             uri,
-            languageId: 'pop',
+            languageId: 'llano',
             version: 1,
             text
           }
@@ -1460,8 +1460,8 @@ test('excludes the current document base routines from contextual candidates', a
     '  Bar.',
     '  Retorne.'
   ].join('\n');
-  const filePath = path.join(workspace, 'routines.pop');
-  const libraryPath = path.join(workspace, 'library.pop');
+  const filePath = path.join(workspace, 'routines.llano');
+  const libraryPath = path.join(workspace, 'library.llano');
   const uri = pathToFileURL(filePath).toString();
   const openedUri = uri.replace(/^file:\/\/\/([A-Za-z]):/u, 'file:///$1%3A');
   const libraryUri = pathToFileURL(libraryPath).toString();
@@ -1498,7 +1498,7 @@ test('excludes the current document base routines from contextual candidates', a
 
     test('shows distinct hover prefixes for boolean functions and routines', async () => {
       const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-routine-hover-'));
-      const filePath = path.join(workspace, 'routines.pop');
+      const filePath = path.join(workspace, 'routines.llano');
       const uri = pathToFileURL(filePath).toString();
       const workspaceFolder = {
         uri: pathToFileURL(workspace).toString(),
@@ -1589,7 +1589,7 @@ test('excludes the current document base routines from contextual candidates', a
           params: {
             textDocument: {
               uri,
-              languageId: 'pop',
+              languageId: 'llano',
               version: 1,
               text: source
             }
@@ -1849,8 +1849,8 @@ test('excludes the current document base routines from contextual candidates', a
 
     test('reuses declarations outside the cross-document semantic dependency closure', async () => {
       const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pop-lsp-semantic-worklist-'));
-      const typesPath = path.join(workspace, 'types.pop');
-      const consumerPath = path.join(workspace, 'consumer.pop');
+      const typesPath = path.join(workspace, 'types.llano');
+      const consumerPath = path.join(workspace, 'consumer.llano');
       const typesUri = pathToFileURL(typesPath).toString();
       const consumerUri = pathToFileURL(consumerPath).toString();
       const workspaceFolder = {
@@ -1914,7 +1914,7 @@ test('excludes the current document base routines from contextual candidates', a
           params: {
             textDocument: {
               uri: typesUri,
-              languageId: 'pop',
+              languageId: 'llano',
               version: 1,
               text: initialTypes
             }
@@ -1965,7 +1965,7 @@ test('excludes the current document base routines from contextual candidates', a
           params: {
             textDocument: {
               uri: consumerUri,
-              languageId: 'pop',
+              languageId: 'llano',
               version: 1,
               text: consumerSource
             }
@@ -2043,7 +2043,7 @@ test('excludes the current document base routines from contextual candidates', a
         params: {
           textDocument: {
             uri: documentUri,
-            languageId: 'pop',
+            languageId: 'llano',
             version: 1,
             text: documentSource
           }
@@ -2117,7 +2117,7 @@ test('returns current symbols for documents opened concurrently during startup',
   const documentsToOpen = [16, 16384, 524288].map((paddingSize, documentIndex) => {
     const directory = path.join(workspace, `document-${documentIndex}`);
     fs.mkdirSync(directory);
-    const filePath = path.join(directory, 'current.pop');
+    const filePath = path.join(directory, 'current.llano');
     writeWindows1252(filePath, diskSource);
     return {
       uri: pathToFileURL(filePath).toString(),
@@ -2156,7 +2156,7 @@ test('returns current symbols for documents opened concurrently during startup',
         params: {
           textDocument: {
             uri: document.uri,
-            languageId: 'pop',
+            languageId: 'llano',
             version: 1,
             text: document.text
           }
@@ -2202,7 +2202,7 @@ test('document symbols reflect edits and reopening the same URI', async () => {
   const workspace = fs.mkdtempSync(
     path.join(os.tmpdir(), 'pop-lsp-document-symbol-sync-')
   );
-  const filePath = path.join(workspace, 'symbols.pop');
+  const filePath = path.join(workspace, 'symbols.llano');
   const uri = pathToFileURL(filePath).toString();
   const workspaceFolder = {
     uri: pathToFileURL(workspace).toString(),
@@ -2241,7 +2241,7 @@ test('document symbols reflect edits and reopening the same URI', async () => {
     params: {
       textDocument: {
         uri,
-        languageId: 'pop',
+        languageId: 'llano',
         version,
         text
       }

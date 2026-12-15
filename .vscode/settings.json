@@ -5,10 +5,10 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "[portugues-puro]": {
+  "[espanol-llano]": {
     "files.encoding": "windows1252"
   },
-  "[pop]": {
+  "[llano]": {
     "files.encoding": "windows1252"
   },
   "chat.mcp.serverSampling": {},

@@ -3,7 +3,7 @@ import * as assert from 'assert';
 import { activate, getDocUri, setTestContent } from './helper';
 
 suite('Español Llano document formatting', () => {
-  const docUri = getDocUri('formatting/formatting.pop');
+  const docUri = getDocUri('formatting/formatting.llano');
 
   async function format(source: string): Promise<string> {
     await activate(docUri);
