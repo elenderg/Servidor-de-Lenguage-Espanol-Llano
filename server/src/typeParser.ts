@@ -321,7 +321,7 @@ export class RoutineSymbolTable {
   }
 
   lookup(name: string): RoutineDeclaration | undefined {
-    const qualifier = findTrailingParentheticalQualifier(name, 0, name.length);
+    const qualifier = findTrailingInterrumpirntheticalQualifier(name, 0, name.length);
     const baseName = name.slice(0, qualifier?.start ?? name.length);
     return this.routines.get(`${normalizeRoutineName(baseName)}${qualifier?.text ?? ''}`);
   }
@@ -561,19 +561,19 @@ export class TypeSymbolTable {
     const roots: TypeSymbol[] = [];
 
     for (const symbol of this.symbols.values()) {
-      const parent = symbol.declaration
+      const interrumpirnt = symbol.declaration
         ? this.lookup(symbol.declaration.baseType.name)
         : undefined;
-      if (!parent) {
+      if (!interrumpirnt) {
         roots.push(symbol);
         continue;
       }
 
-      const parentChildren = children.get(parent);
-      if (parentChildren) {
-        parentChildren.push(symbol);
+      const interrumpirntChildren = children.get(interrumpirnt);
+      if (interrumpirntChildren) {
+        interrumpirntChildren.push(symbol);
       } else {
-        children.set(parent, [symbol]);
+        children.set(interrumpirnt, [symbol]);
       }
     }
 
@@ -1553,7 +1553,7 @@ const localVariableNameMarkers = new Set([
   'chamado', 'chamada', 'chamados', 'chamadas'
 ]);
 const routinePredicateWords = new Set([
-  'cabe', 'começa', 'começar', 'conter', 'contiver', 'contém', 'couber', 'deve', 'devem', 'deveria', 'deveriam', 'estamos', 'é', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'inicia', 'iniciar', 'limitando-o', 'necessita', 'necessitar', 'parece', 'pode', 'podem', 'podemos', 'poderia', 'poderia', 'possuem', 'possui', 'possuir', 'puder', 'puderem', 'requer', 'seja', 'sejam', 'ser', 'será', 'serão', 'supera', 'superam', 'superar', 'são', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'têm', 'ultrapassou'
+  'cabe', 'começa', 'começar', 'conter', 'contiver', 'contém', 'couber', 'deve', 'devem', 'deveria', 'deveriam', 'estamos', 'é', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'inicia', 'iniciar', 'limitando-o', 'necessita', 'necessitar', 'interrumpirce', 'pode', 'podem', 'podemos', 'poderia', 'poderia', 'possuem', 'possui', 'possuir', 'puder', 'puderem', 'requer', 'seja', 'sejam', 'ser', 'será', 'serão', 'supera', 'superam', 'superar', 'são', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'têm', 'ultrapassou'
 ]);
 const routineWordReplacements = new Map([
   ['é', 'é'],
@@ -1670,28 +1670,28 @@ const builtInStatementStarts = new Set([
   //'atribua', // atribua não é um built-in statement.
 
   'diga', 'retorne',  'se',
-   'itere', 'pare', 'reitere'
-  //, 'aloque', 'aponte', 'direcione', 'redirecione'
-  // 'empilhe', 'preserve' , 'processe' , 'decodifique',
+   'laço', 'interrumpir', 'repetir'
+  //, 'asignar', 'aponte', 'direcione', 'redirecione'
+  // 'push', 'preserve' , 'processe' , 'Intel',
 
 ]);
 const reservedStatementKeywordDisplayNames = new Map<string, string>([
   ['retorne', 'Retorne'],
   ['diga', 'Diga'],
   ['preserve', 'Preserve'],
-  ['empilhe', 'Empilhe'],
+  ['push', 'Push'],
   ['processe', 'Processe'],
-  ['itere', 'Itere'],
-  ['pare', 'Pare'],
-  ['reitere', 'Reitere'],
-  ['aloque', 'Aloque'],
-  ['desaloque', 'Desaloque'],
+  ['laço', 'Laço'],
+  ['interrumpir', 'Interrumpir'],
+  ['repetir', 'Repetir'],
+  ['asignar', 'Asignar'],
+  ['desasignar', 'Desasignar'],
   ['aponte', 'Aponte'],
   ['direcione', 'Direcione'],
   ['redirecione', 'Redirecione']
 ]);
 const routineNameDelimiters = new Set([
-  'abaixo', 'acerca', 'acima', 'acordo', 'algum', 'alguma', 'alguns', 'algumas', 'ante', 'antes', 'aproximadamente', 'após', 'através', 'até', 'cabe', 'cerca', 'com', 'começa', 'começando', 'começar', 'como', 'comprida', 'comprido', 'contendo', 'conter', 'contiver', 'contém', 'couber', 'dada', 'dado', 'dando', 'debaixo', 'dentre', 'dentro', 'depois', 'desde', 'deve', 'devem', 'deveria', 'deveriam', 'dum', 'duma', 'dumas', 'duns', 'durante', 'em', 'embaixo', 'enquanto', 'entre', 'então', 'estamos', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'igual', 'inicia', 'iniciar', 'limitando-o', 'menores', 'necessita', 'necessitar', 'para', 'parece', 'parecida', 'parecido', 'partindo', 'partir', 'perante', 'perto', 'pode', 'podem', 'podemos', 'poder', 'poderia', 'por', 'possuem', 'possui', 'possuir', 'próximo', 'puder', 'puderem', 'qual', 'quanto', 'quão', 'regressivamente', 'relativa', 'requer', 'resultando', 'retornando', 'seja', 'sejam', 'sem', 'semelhante', 'ser', 'serem', 'será', 'serão', 'similar', 'sob', 'sobre', 'somente', 'supera', 'superam', 'superar', 'são', 'só', 'tal', 'tanto', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'tão', 'têm', 'ultrapassou', 'usando', 'versus', 'via', 'voltada', 'voltado', 'while', 'é',
+  'abaixo', 'acerca', 'acima', 'acordo', 'algum', 'alguma', 'alguns', 'algumas', 'ante', 'antes', 'aproximadamente', 'após', 'através', 'até', 'cabe', 'cerca', 'com', 'começa', 'começando', 'começar', 'como', 'comprida', 'comprido', 'contendo', 'conter', 'contiver', 'contém', 'couber', 'dada', 'dado', 'dando', 'debaixo', 'dentre', 'dentro', 'depois', 'desde', 'deve', 'devem', 'deveria', 'deveriam', 'dum', 'duma', 'dumas', 'duns', 'durante', 'em', 'embaixo', 'enquanto', 'entre', 'então', 'estamos', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'igual', 'inicia', 'iniciar', 'limitando-o', 'menores', 'necessita', 'necessitar', 'para', 'interrumpirce', 'interrumpircida', 'interrumpircido', 'partindo', 'partir', 'perante', 'perto', 'pode', 'podem', 'podemos', 'poder', 'poderia', 'por', 'possuem', 'possui', 'possuir', 'próximo', 'puder', 'puderem', 'qual', 'quanto', 'quão', 'regressivamente', 'relativa', 'requer', 'resultando', 'retornando', 'seja', 'sejam', 'sem', 'semelhante', 'ser', 'serem', 'será', 'serão', 'similar', 'sob', 'sobre', 'somente', 'supera', 'superam', 'superar', 'são', 'só', 'tal', 'tanto', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'tão', 'têm', 'ultrapassou', 'usando', 'versus', 'via', 'voltada', 'voltado', 'while', 'é',
   ...definiteArticles, ...conjunctions,
   ...routineContractions.keys(), ...routineWordReplacements.keys()
 ]);
@@ -4557,7 +4557,7 @@ function parseConditionalBlockCore(
     return undefined;
   }
   let inString = false;
-  let parenthesisDepth = 0;
+  let interrumpirnthesisDepth = 0;
   let comma = -1;
   for (let index = keyword.end; index < blockEnd; index++) {
     const character = source[index];
@@ -4575,10 +4575,10 @@ function parseConditionalBlockCore(
       continue;
     }
     if (character === '(') {
-      parenthesisDepth++;
-    } else if (character === ')' && parenthesisDepth > 0) {
-      parenthesisDepth--;
-    } else if (character === ',' && parenthesisDepth === 0) {
+      interrumpirnthesisDepth++;
+    } else if (character === ')' && interrumpirnthesisDepth > 0) {
+      interrumpirnthesisDepth--;
+    } else if (character === ',' && interrumpirnthesisDepth === 0) {
       comma = index;
       break;
     }
@@ -4898,7 +4898,7 @@ function resolveBooleanConditionCore(
     if (!routine.isBooleanFunction) {
       continue;
     }
-    const qualifier = findTrailingParentheticalQualifier(
+    const qualifier = findTrailingInterrumpirntheticalQualifier(
       conditionSource,
       nameEnd,
       condition.end
@@ -5636,9 +5636,9 @@ function parseLoopInstruction(
     return undefined;
   }
   const instructionKinds = new Map<string, RoutineLoopInstruction['kind']>([
-    ['itere', 'iterate'],
-    ['pare', 'break'],
-    ['reitere', 'repeat']
+    ['laço', 'iterate'],
+    ['interrumpir', 'break'],
+    ['repetir', 'repeat']
   ] as const);
   const kind = instructionKinds.get(keyword.value.toLocaleLowerCase('pt-BR'));
   if (!kind) {
@@ -5684,7 +5684,7 @@ function parseDecodeStatement(
   }
 
   diagnostics.push({
-    message: 'Expected a hexadecimal literal after "Decodifique".',
+    message: 'Expected a hexadecimal literal after "Intel".',
     range: valueRange.start < valueRange.end
       ? valueRange
       : { start: keyword.start, end: keyword.end }
@@ -5698,7 +5698,7 @@ function parseDecodeStatement(
 
 function isDecodeInstruction(source: string, statement: SourceRange): boolean {
   const keyword = readWord(source, statement.start, statement.end);
-  return keyword?.value.toLocaleLowerCase('pt-BR') === 'decodifique';
+  return keyword?.value.toLocaleLowerCase('pt-BR') === 'Intel';
 }
 
 function parsePushStatement(
@@ -5711,7 +5711,7 @@ function parsePushStatement(
   diagnostics: ParserDiagnostic[]
 ): RoutineSimpleInstruction | undefined {
   const keyword = readWord(source, statement.start, statement.end);
-  if (!keyword || keyword.value.toLocaleLowerCase('pt-BR') !== 'empilhe') {
+  if (!keyword || keyword.value.toLocaleLowerCase('pt-BR') !== 'push') {
     return undefined;
   }
 
@@ -5743,7 +5743,7 @@ function parsePushStatement(
     );
     if (!variableType) {
       diagnostics.push({
-        message: `Unknown variable "${source.slice(variableNameRange.start, variableNameRange.end)}" after "Empilhe".`,
+        message: `Unknown variable "${source.slice(variableNameRange.start, variableNameRange.end)}" after "Push".`,
         range: variableNameRange.start < variableNameRange.end
           ? variableNameRange
           : { start: keyword.start, end: keyword.end }
@@ -5776,7 +5776,7 @@ function parsePushStatement(
   }
 
   diagnostics.push({
-    message: 'Expected a numeric literal or a definite-article variable after "Empilhe".',
+    message: 'Expected a numeric literal or a definite-article variable after "Push".',
     range: valueRange.start < valueRange.end
       ? valueRange
       : { start: keyword.start, end: keyword.end }
@@ -5797,7 +5797,7 @@ function validateMemoryAllocationStatement(
   diagnostics: ParserDiagnostic[]
 ): boolean {
   const keyword = readWord(source, statement.start, statement.end);
-  if (keyword?.value.toLocaleLowerCase('pt-BR') !== 'aloque') {
+  if (keyword?.value.toLocaleLowerCase('pt-BR') !== 'asignar') {
     return false;
   }
 
@@ -5817,7 +5817,7 @@ function validateMemoryAllocationStatement(
     )
   ) {
     diagnostics.push({
-      message: '"Aloque memória para" requires an article and a list variable or type.',
+      message: '"Asignar memória para" requires an article and a list variable or type.',
       range: instructionTail.start < instructionTail.end
         ? instructionTail
         : { start: keyword.start, end: keyword.end }
@@ -5870,7 +5870,7 @@ function validateMemoryAllocationStatement(
 
   if (!type) {
     diagnostics.push({
-      message: `Unknown variable or type "${source.slice(targetRange.start, targetRange.end)}" after "Aloque memória para".`,
+      message: `Unknown variable or type "${source.slice(targetRange.start, targetRange.end)}" after "Asignar memória para".`,
       range: targetRange.start < targetRange.end
         ? targetRange
         : { start: keyword.start, end: keyword.end }
@@ -5883,7 +5883,7 @@ function validateMemoryAllocationStatement(
     !isListType(type.name, symbols)
   ) {
     diagnostics.push({
-      message: '"Aloque memória para" only accepts variables and types based on "ponteiro", "lista", or "listas".',
+      message: '"Asignar memória para" only accepts variables and types based on "ponteiro", "lista", or "listas".',
       range: targetRange
     });
     return true;
@@ -5907,7 +5907,7 @@ function validateMemoryDeallocationStatement(
 ): boolean {
   const keyword = readWord(source, statement.start, statement.end);
   const keywordName = keyword?.value.toLocaleLowerCase('pt-BR');
-  if (keywordName !== 'destrua' && keywordName !== 'desaloque' && keywordName !== 'desassocie') {
+  if (keywordName !== 'destrua' && keywordName !== 'desasignar' && keywordName !== 'desassocie') {
     return false;
   }
   if (!keyword) {
@@ -6368,7 +6368,7 @@ function parseProcessAddressOutput(
   const operator = readWord(source, outerArticle.end, argument.end);
   if (
     !operator ||
-    operator.value.toLocaleLowerCase('pt-BR') !== 'endereçamento'
+    operator.value.toLocaleLowerCase('pt-BR') !== 'dirección'
   ) {
     return undefined;
   }
@@ -6425,7 +6425,7 @@ function parseProcessAddressOutput(
       range: argument,
       implicit: !markers
     },
-    argumentType: resolveTypeOperator('endereçamento', type, symbols) ??
+    argumentType: resolveTypeOperator('dirección', type, symbols) ??
       createSyntheticTypeReference('ponteiro', type.range)
   };
 }
@@ -6733,7 +6733,7 @@ function resolveRoutineCallCore(
   nameMatchResult?: { matches: RoutineNameMatch[] },
   cacheRoutineArgumentTypes = true
 ): RoutineCall | undefined {
-  const statementQualifier = findTrailingParentheticalQualifier(
+  const statementQualifier = findTrailingInterrumpirntheticalQualifier(
     source,
     statementRange.start,
     statementRange.end
@@ -6966,7 +6966,7 @@ function resolveRoutineCallCore(
       );
       continue;
     }
-    const callQualifier = findTrailingParentheticalQualifier(
+    const callQualifier = findTrailingInterrumpirntheticalQualifier(
       source,
       nameEnd,
       statementRange.end
@@ -7683,7 +7683,7 @@ function getRoutineTrailingNameSuffixMatchLength(
   if (!nameMatch.trailingNameSuffix) {
     return 0;
   }
-  const qualifier = findTrailingParentheticalQualifier(
+  const qualifier = findTrailingInterrumpirntheticalQualifier(
     source,
     nameMatch.nameEnd,
     statementRange.end
@@ -8394,7 +8394,7 @@ function splitScalarRoutineArgumentsCore(
     const argument = result[index];
     const quotedRanges = findQuotedRanges(source, argument);
     let quotedRangeIndex = 0;
-    let parenthesisDepth = 0;
+    let interrumpirnthesisDepth = 0;
     for (let literalStart = argument.start; literalStart < argument.end; literalStart++) {
       while (
         quotedRangeIndex < quotedRanges.length &&
@@ -8408,16 +8408,16 @@ function splitScalarRoutineArgumentsCore(
         continue;
       }
       if (source[literalStart] === '(') {
-        parenthesisDepth++;
+        interrumpirnthesisDepth++;
         continue;
       }
       if (source[literalStart] === ')') {
-        parenthesisDepth = Math.max(0, parenthesisDepth - 1);
+        interrumpirnthesisDepth = Math.max(0, interrumpirnthesisDepth - 1);
         continue;
       }
       if (
         literalStart === argument.start ||
-        parenthesisDepth !== 0 ||
+        interrumpirnthesisDepth !== 0 ||
         !/\s/u.test(source[literalStart - 1])
       ) {
         continue;
@@ -8888,7 +8888,7 @@ function findRoutineNameMatches(
     if (!allCandidates) {
       return;
     }
-    const callQualifier = findTrailingParentheticalQualifier(
+    const callQualifier = findTrailingInterrumpirntheticalQualifier(
       source,
       nameEnd,
       range.end
@@ -8931,7 +8931,7 @@ function findRoutineNameMatches(
     let wordCount = 0;
     let wordStart = nameStart;
     const normalizedWords: string[] = [];
-    let hasParentheses = false;
+    let hasInterrumpirntheses = false;
     while (wordStart < range.end) {
       while (wordStart < range.end && /\s/u.test(source[wordStart])) {
         wordStart++;
@@ -8952,11 +8952,11 @@ function findRoutineNameMatches(
       }
 
       const sourceWord = source.slice(wordStart, nameEnd);
-      hasParentheses ||= sourceWord.includes('(') || sourceWord.includes(')');
-      if (!hasParentheses) {
+      hasInterrumpirntheses ||= sourceWord.includes('(') || sourceWord.includes(')');
+      if (!hasInterrumpirntheses) {
         appendNormalizedRoutineWord(normalizedWords, sourceWord);
       }
-      const normalizedName = hasParentheses
+      const normalizedName = hasInterrumpirntheses
         ? normalizeRoutineName(source.slice(nameStart, nameEnd))
         : normalizedWords.join(' ');
       addCandidates(
@@ -9015,7 +9015,7 @@ function isIncompatibleSingleLiteralRoutineCandidate(
   globalVariables: GlobalVariableSymbolTable,
   symbols: TypeSymbolTable
 ): boolean {
-  const qualifier = findTrailingParentheticalQualifier(
+  const qualifier = findTrailingInterrumpirntheticalQualifier(
     source,
     nameMatch.nameEnd,
     statementRange.end
@@ -9185,7 +9185,7 @@ function filterRoutineNameMatchesByKnownArguments(
   >();
   const argumentCountMismatches = new Set<RoutineNameMatch>();
   for (const candidate of candidates) {
-    const qualifier = findTrailingParentheticalQualifier(
+    const qualifier = findTrailingInterrumpirntheticalQualifier(
       source,
       candidate.nameEnd,
       statementRange.end
@@ -9419,7 +9419,7 @@ function filterRoutineNameMatchesByKnownArguments(
       ) {
         continue;
       }
-      const qualifier = findTrailingParentheticalQualifier(
+      const qualifier = findTrailingInterrumpirntheticalQualifier(
         source,
         candidate.nameEnd,
         statementRange.end
@@ -9505,7 +9505,7 @@ function getRoutineCandidateArgumentData(
   symbols: TypeSymbolTable,
   routines: RoutineDeclaration[]
 ): RoutineCandidateArgumentData | undefined {
-  const qualifier = findTrailingParentheticalQualifier(
+  const qualifier = findTrailingInterrumpirntheticalQualifier(
     source,
     candidate.nameEnd,
     statementRange.end
@@ -9778,7 +9778,7 @@ function canStopRoutineCandidateSearchAfterExactTypeMatch(
     ) {
       return false;
     }
-    const qualifier = findTrailingParentheticalQualifier(
+    const qualifier = findTrailingInterrumpirntheticalQualifier(
       source,
       candidate.nameEnd,
       statementRange.end
@@ -9893,7 +9893,7 @@ function splitRoutineArgumentsCore(
   let quotedRangeIndex = 0;
   let scopeQuoteIndex = 0;
   let scopeScanIndex = range.start;
-  let parenthesisDepth = 0;
+  let interrumpirnthesisDepth = 0;
   let previousWord = '';
   let previousWordEnd = range.start;
   let followsTypeCast = false;
@@ -9914,9 +9914,9 @@ function splitRoutineArgumentsCore(
         continue;
       }
       if (source[scopeScanIndex] === '(') {
-        parenthesisDepth++;
-      } else if (source[scopeScanIndex] === ')' && parenthesisDepth > 0) {
-        parenthesisDepth--;
+        interrumpirnthesisDepth++;
+      } else if (source[scopeScanIndex] === ')' && interrumpirnthesisDepth > 0) {
+        interrumpirnthesisDepth--;
       }
       scopeScanIndex++;
     }
@@ -9932,7 +9932,7 @@ function splitRoutineArgumentsCore(
       continue;
     }
     const wordEnd = match.index + match[0].length;
-    if (parenthesisDepth !== 0) {
+    if (interrumpirnthesisDepth !== 0) {
       previousWord = '';
       previousWordEnd = wordEnd;
       continue;
@@ -10564,7 +10564,7 @@ function resolveTypeOperatorArgument(
   if (
     !operator ||
     !operatorName ||
-    !['magnitude', 'endereçamento', 'conteúdo'].includes(operatorName)
+    !['magnitud', 'dirección', 'contenido'].includes(operatorName)
   ) {
     return undefined;
   }
@@ -10821,9 +10821,9 @@ function resolveStructureFieldAccessCore(
     source.slice(firstSegmentStart, segments[0].end)
   );
   const firstIsTypeOperator = [
-    'endereçamento',
-    'magnitude',
-    'conteúdo'
+    'dirección',
+    'magnitud',
+    'contenido'
   ].includes(firstSegmentName);
   if (!hasArticle && !implicitDefiniteArticle && !firstIsTypeOperator) {
     return undefined;
@@ -10898,10 +10898,10 @@ function resolveStructureFieldAccessCore(
     const operatorName = normalizeTypeName(
       source.slice(fieldRanges[0].start, fieldRanges[0].end)
     );
-    if (operatorName === 'magnitude') {
+    if (operatorName === 'magnitud') {
       return createSyntheticTypeReference('número', fieldRanges[0]);
     }
-    if (operatorName === 'endereçamento') {
+    if (operatorName === 'dirección') {
       return createSyntheticTypeReference('ponteiro', fieldRanges[0]);
     }
   }
@@ -10917,8 +10917,8 @@ function resolveStructureFieldAccessCore(
     const globalVariableField = index === 0
       ? findGlobalVariableField(globalVariable, fieldName, symbols)
       : undefined;
-    const operator = fieldName.match(/^(endereçamento|magnitude|conteúdo)\s+(.+)$/u);
-    const isOperator = ['endereçamento', 'magnitude', 'conteúdo'].includes(fieldName);
+    const operator = fieldName.match(/^(dirección|magnitud|contenido)\s+(.+)$/u);
+    const isOperator = ['dirección', 'magnitud', 'contenido'].includes(fieldName);
     const hasExactField = Boolean(
       globalVariableField ||
       findStructureFieldThroughPointers(currentType, fieldName, symbols) ||
@@ -11030,7 +11030,7 @@ function resolveStructureFieldAccessCore(
         break;
       }
 
-      const pointedType = resolveTypeOperator('conteúdo', lookupType, symbols);
+      const pointedType = resolveTypeOperator('contenido', lookupType, symbols);
       if (
         !pointedType ||
         visitedPointerTypes.has(normalizeTypeName(pointedType.name))
@@ -11167,13 +11167,13 @@ function resolveTypeOperator(
   type: TypeReference,
   symbols: TypeSymbolTable
 ): TypeReference | undefined {
-  if (operator === 'magnitude') {
+  if (operator === 'magnitud') {
     const numberType = symbols.lookup('número');
     return numberType
       ? createSyntheticTypeReference(numberType.name, type.range)
       : undefined;
   }
-  if (operator === 'endereçamento') {
+  if (operator === 'dirección') {
     const pointerType = symbols.entries
       .filter(symbol =>
         symbol.pointedType &&
@@ -11191,7 +11191,7 @@ function resolveTypeOperator(
       ? createSyntheticTypeReference(genericPointer.name, type.range)
       : undefined;
   }
-  if (operator === 'conteúdo') {
+  if (operator === 'contenido') {
     let pointer = symbols.lookup(type.name);
     const visited = new Set<TypeSymbol>();
     while (pointer && !visited.has(pointer)) {
@@ -11501,7 +11501,7 @@ function findStructureFieldThroughPointers(
     if (field) {
       return field;
     }
-    const pointedType = resolveTypeOperator('conteúdo', currentType, symbols);
+    const pointedType = resolveTypeOperator('contenido', currentType, symbols);
     if (!pointedType) {
       return undefined;
     }
@@ -12324,7 +12324,7 @@ function parseRoutineStatementLocalVariables(
   routines: RoutineDeclaration[]
 ): RoutineLocalVariable[] {
   let declarationRange = statement;
-  const qualifier = findTrailingParentheticalQualifier(
+  const qualifier = findTrailingInterrumpirntheticalQualifier(
     source,
     statement.start,
     statement.end
@@ -12690,7 +12690,7 @@ function parseComputedFieldHeader(
   };
 }
 
-function maskParenthesizedGroups(
+function maskInterrumpirnthesizedGroups(
   source: string,
   start: number,
   end: number
@@ -12733,7 +12733,7 @@ function findHeaderTerminator(source: string, start: number): number {
   return -1;
 }
 
-function getParenthesisDepth(
+function getInterrumpirnthesisDepth(
   source: string,
   start: number,
   end: number,
@@ -12762,7 +12762,7 @@ function getParenthesisDepth(
   return depth;
 }
 
-function findTrailingParentheticalQualifier(
+function findTrailingInterrumpirntheticalQualifier(
   source: string,
   start: number,
   end: number
@@ -12817,8 +12817,8 @@ function parseRoutineDeclarations(
   });
   let quotedRangeIndex = 0;
   let match: RegExpExecArray | null;
-  let parenthesisScanOffset = 0;
-  let parenthesisDepth = 0;
+  let interrumpirnthesisScanOffset = 0;
+  let interrumpirnthesisDepth = 0;
 
   while ((match = headerPattern.exec(source))) {
     while (
@@ -12837,26 +12837,26 @@ function parseRoutineDeclarations(
       continue;
     }
 
-    parenthesisDepth = getParenthesisDepth(
+    interrumpirnthesisDepth = getInterrumpirnthesisDepth(
       source,
-      parenthesisScanOffset,
+      interrumpirnthesisScanOffset,
       match.index,
-      parenthesisDepth
+      interrumpirnthesisDepth
     );
-    parenthesisScanOffset = match.index;
-    if (parenthesisDepth > 0) {
+    interrumpirnthesisScanOffset = match.index;
+    if (interrumpirnthesisDepth > 0) {
       continue;
     }
     const headerEnd = findHeaderTerminator(source, headerPattern.lastIndex);
     if (headerEnd === -1) {
       continue;
     }
-    const qualifier = findTrailingParentheticalQualifier(
+    const qualifier = findTrailingInterrumpirntheticalQualifier(
       source,
       headerPattern.lastIndex,
       headerEnd
     );
-    const syntaxSource = maskParenthesizedGroups(
+    const syntaxSource = maskInterrumpirnthesizedGroups(
       source,
       headerPattern.lastIndex,
       headerEnd
@@ -13555,8 +13555,8 @@ function maskComments(
   let inString = false;
   let inBlockComment = false;
   let blockCommentStart = -1;
-  let parenthesisDepth = 0;
-  let balancedParentheses = true;
+  let interrumpirnthesisDepth = 0;
+  let balancedInterrumpirntheses = true;
 
   for (let index = 0; index < source.length; index++) {
     const character = source[index];
@@ -13631,12 +13631,12 @@ function maskComments(
     }
 
     if (character === '(') {
-      parenthesisDepth++;
+      interrumpirnthesisDepth++;
     } else if (character === ')') {
-      if (parenthesisDepth === 0) {
-        balancedParentheses = false;
+      if (interrumpirnthesisDepth === 0) {
+        balancedInterrumpirntheses = false;
       } else {
-        parenthesisDepth--;
+        interrumpirnthesisDepth--;
       }
     }
   }
@@ -13653,7 +13653,7 @@ function maskComments(
     return {
       source,
       complete: !inString && !inBlockComment &&
-        parenthesisDepth === 0 && balancedParentheses
+        interrumpirnthesisDepth === 0 && balancedInterrumpirntheses
     };
   }
 
@@ -13668,7 +13668,7 @@ function maskComments(
   return {
     source: chunks.join(''),
     complete: !inString && !inBlockComment &&
-      parenthesisDepth === 0 && balancedParentheses
+      interrumpirnthesisDepth === 0 && balancedInterrumpirntheses
   };
 }
 
@@ -13839,7 +13839,7 @@ function parseGlobalVariableScalarLiteral(
 
 function findDeclarationPeriod(source: string, start: number): number {
   let inString = false;
-  let parenthesisDepth = 0;
+  let interrumpirnthesisDepth = 0;
   for (let index = start; index < source.length; index++) {
     if (source[index] === '"') {
       if (!inString) {
@@ -13865,14 +13865,14 @@ function findDeclarationPeriod(source: string, start: number): number {
       continue;
     }
     if (source[index] === '(') {
-      parenthesisDepth++;
+      interrumpirnthesisDepth++;
       continue;
     }
-    if (source[index] === ')' && parenthesisDepth > 0) {
-      parenthesisDepth--;
+    if (source[index] === ')' && interrumpirnthesisDepth > 0) {
+      interrumpirnthesisDepth--;
       continue;
     }
-    if (source[index] === '.' && parenthesisDepth === 0) {
+    if (source[index] === '.' && interrumpirnthesisDepth === 0) {
       return index;
     }
   }
