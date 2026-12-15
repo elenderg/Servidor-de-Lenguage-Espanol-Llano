@@ -7,7 +7,7 @@ Complete language support for Español Llano in Visual Studio Code.
 
 ## Description
 
-The Español Llano Language Server extends Visual Studio Code with intelligent language features for the [Español Llano](https://github.com/ElenderG/Portugues-Puro) programming language.
+The Español Llano Language Server extends Visual Studio Code with intelligent language features for the [Español Llano](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano) programming language.
 
 The language server analyzes source code, understands declarations and relationships between symbols, and provides intelligent navigation, diagnostics, symbol search, references, renaming, syntax highlighting and automatic formatting.
 
@@ -64,13 +64,13 @@ For more information about the language, visit the [official documentation](http
 
 Example:
 
-```pop
-Um caractere é um byte.
-Uma quantidade é um número.
+```llano
+Un carácter es un byte.
+Una cantidad es un número.
 
-Uma pessoa é uma estrutura com
-    Uma string denominada nome,
-    Um número denominado idade.
+Una persona es una estructura con
+  Una cadena denominada nombre,
+  Un número denominado edad.
 ```
 
 ### Routines and Functions
@@ -85,33 +85,33 @@ Uma pessoa é uma estrutura com
 
 Example:
 
-```pop
-Rotina para que se apresente uma pessoa:
-    Escreva o nome da pessoa para StdOut.
+```llano
+Para presentar a una persona:
+  Escribir el nombre de la persona en StdOut.
 ```
 
 ### Statements and Expressions
 
 - Conditional statements.
-- Loop control with `Itere`, `Pare`, and `Reitere`.
+- Loop control with `Lazo`, `Interrumpir`, and `Repetir`.
 - Early returns.
 - Arithmetic and string expressions.
 - Null values and pointer operations.
 - Structure field access, including chained access.
 - Computed structure fields.
-- Type operators such as `endereçamento`, `magnitude`, and `conteúdo`.
+- Type operators such as `dirección`, `magnitud`, and `contenido`.
 
 ### Built-in Instructions
 
 The language server recognizes and validates special instructions, including:
 
-- `Decodifique`
-- `Empilhe`
-- `Aloque memória para`
-- `Direcione`, `Aponte`, and `Redirecione`
-- `Processe`
-- `Retorne`
-- `Preserve`
+- `Intel`
+- `Push`
+- `Asignar memoria para`
+- `Apuntar`
+- `Llamar`
+- `Salir`
+- `Privatizar`
 - `Diga`
 
 ### Comments and Literals
@@ -124,7 +124,7 @@ The parser recognizes:
 - Decimal integers, fractions, mixed numbers, and hexadecimal values.
 - Boolean and null literals.
 
-Español Llano code fences tagged with `pop` are syntax-highlighted in Markdown
+Español Llano code fences tagged with `llano` are syntax-highlighted in Markdown
 files and their preview.
 
 ### Language Understanding
@@ -141,7 +141,7 @@ files and their preview.
 ## Requirements
 
 - Visual Studio Code.
-- Español Llano source files (`.pop`).
+- Español Llano source files (`.llano`).
 
 The extension uses Windows-1252 (`windows1252`) as the default encoding for Español Llano files.
 
@@ -149,11 +149,11 @@ The extension uses Windows-1252 (`windows1252`) as the default encoding for Espa
 
 Install the extension directly from the Visual Studio Code Marketplace or search for **Español Llano Language Server** in the Extensions view (`Ctrl+Shift+X`).
 
-After installation, open any `.pop` file to activate the language server.
+After installation, open any `.llano` file to activate the language server.
 
 ## Related Projects
 
-- [Español Llano](https://github.com/ElenderG/Portugues-Puro) — The programming language, compiler, and documentation.
+- [Español Llano](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano) — The programming language, compiler, and documentation.
 
 ## Development
 
@@ -178,11 +178,11 @@ npm test
 
 ## Related Projects
 
-- [Español Llano](https://github.com/elenderg/Portugues-Puro) — The programming language, compiler, and documentation.
+- [Español Llano](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano) — The programming language, compiler, and documentation.
 
 ## Support and Feedback
 
-For bug reports, suggestions, or feature requests, visit the [GitHub Issues](https://github.com/ElenderG/Portugues-Puro/issues) page.
+For bug reports, suggestions, or feature requests, visit the [GitHub Issues](https://github.com/elenderg/Servidor-de-Lenguage-Espanol-Llano/issues) page.
 
 ## Changelog
 
