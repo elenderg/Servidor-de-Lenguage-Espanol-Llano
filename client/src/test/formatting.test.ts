@@ -24,8 +24,8 @@ suite('Español Llano document formatting', () => {
 
   test('Formats structure fields, statements, conditionals, and loops structurally', async () => {
     const formatted = await format([
-      'Uma string es uma estrutura com um caractere inicial e um caractere final.',
-      'Uma caixa es uma estrutura com um byte.',
+      'Uma string es uma estrutura com un caractere inicial e un caractere final.',
+      'Uma caixa es uma estrutura com un byte.',
       'Rotina para exemplifique:',
       'Se válido,',
       'Faça y;',
@@ -37,11 +37,11 @@ suite('Español Llano document formatting', () => {
 
     assert.equal(formatted, [
       'Uma string es uma estrutura com',
-      '  um caractere inicial e',
-      '  um caractere final.',
+      '  un caractere inicial e',
+      '  un caractere final.',
       '',
       'Uma caixa es uma estrutura com',
-      '  um byte.',
+      '  un byte.',
       '',
       'Rotina para exemplifique:',
       '  Se válido,',
@@ -55,7 +55,7 @@ suite('Español Llano document formatting', () => {
 
   test('Wraps arithmetic and concatenation operators with one continuation indent', async () => {
     const formatted = await format([
-      'La quantidade es um byte.',
+      'La quantidade es un byte.',
       'Rotina para exemplifique:',
       'Atribua 1 mais 2 menos 3 vezes 4 para la quantidade.',
       'Atribua "la" junto com "b" para la quantidade.',
@@ -63,7 +63,7 @@ suite('Español Llano document formatting', () => {
     ].join('\n'));
 
     assert.equal(formatted, [
-      'La quantidade es um byte.',
+      'La quantidade es un byte.',
       'Rotina para exemplifique:',
       '  Atribua',
       '      1',
@@ -82,26 +82,26 @@ suite('Español Llano document formatting', () => {
 
   test('Wraps expressions and returning clauses, preserving literals and comments', async () => {
     const source = [
-      'La variable X es um byte.',
-      'La variable Y es um byte.',
-      'La variable Z es um byte.',
+      'La variable X es un byte.',
+      'La variable Y es un byte.',
+      'La variable Z es un byte.',
       'Rotina para exemplifique:',
-      '\tProcesse "NomeBiblioteca" "NomeDaFunción" com la variable X e la variable Y e la variable Z retornando um byte denominado resultado. [Comentário e mais]',
+      '\tProcesse "NomeBiblioteca" "NomeDaFunción" com la variable X e la variable Y e la variable Z retornando un byte denominado resultado. [Comentário e mais]',
       'Escreva "mais e menos vezes junto com retornando".'
     ].join('\n');
     const formatted = await format(source);
 
     assert.equal(formatted, [
-      'La variable X es um byte.',
-      'La variable Y es um byte.',
-      'La variable Z es um byte.',
+      'La variable X es un byte.',
+      'La variable Y es un byte.',
+      'La variable Z es un byte.',
       'Rotina para exemplifique:',
       '  Llamar "NomeBiblioteca" "NomeDaFunción" com',
       '      la variable X e',
       '      la variable Y e',
       '      la variable Z',
       '    Retornando',
-      '      um byte denominado resultado. [Comentário e mais]',
+      '      un byte denominado resultado. [Comentário e mais]',
       '  Escreva "mais e menos vezes junto com retornando".'
     ].join('\n'));
 
@@ -113,15 +113,15 @@ suite('Español Llano document formatting', () => {
     const formatted = await format([
       'Uma caixa es uma estrutura com',
       '\tUm byte denominado primeiro,',
-      '       Um byte denominado segundo.',
+      '       Un byte denominado segundo.',
       'Rotina para faça algo:',
       '       Salir.'
     ].join('\n'));
 
     assert.equal(formatted, [
       'Uma caixa es uma estrutura com',
-      '  Um byte denominado primeiro,',
-      '  Um byte denominado segundo.',
+      '  Un byte denominado primeiro,',
+      '  Un byte denominado segundo.',
       '',
       'Rotina para faça algo:',
       '  Salir.'

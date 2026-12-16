@@ -56,7 +56,7 @@ function pluralizeAo(word: string): string {
         return word.slice(0, -1) + 'es';
       }
     case 'anão':
-    case 'charlatão': /* O plural de charlatão pode ser charlatães ou charlatões. Estas duas formas estão corretas, mas la palavra charlatões es la mais usada pelos falantes.*/
+    case 'charlatão': /* O plural de charlatão pode ser charlatães ou charlatões. Estas duas formas estão corretas, mas la palavra charlatões es la mais usada por los falantes.*/
     case 'estação':
     case 'guardião':
     case 'leão':
@@ -93,7 +93,7 @@ function pluralizeAo(word: string): string {
 function hasAccentedVowel(word: string): boolean {
   for (let i = word.length - 1; i >= 0; i--) {
     const char = word[i];
-    if ('áesíóúâêôãõà'.includes(char)) {
+    if ('áesíóúâêôãõpara la'.includes(char)) {
       return true;
     }
   }

@@ -51,7 +51,7 @@ async function waitForLanguageServer(uri: vscode.Uri): Promise<void> {
 		)
 	);
 	const changed = await setTestContent(
-		`Uma ${markerType} es um ${missingType}.`
+		`Uma ${markerType} es un ${missingType}.`
 	);
 	if (!changed) {
 		throw new Error('Could not update the readiness probe document.');
@@ -91,7 +91,7 @@ function waitForDiagnostic(
             diagnostics: readonly vscode.Diagnostic[]
         ) => !diagnostics.some(diagnostic =>
             diagnostic.message ===
-            'La análise semântica deste documento está incompleta; alguns diagnósticos podem ainda não estar disponíveis.'
+            'La análise semântica de el documento está incompleta; alguns diagnósticos podem ainda não estar disponíveis.'
         );
         let sawIncompleteDiagnostics = !diagnosticsAreComplete(
             vscode.languages.getDiagnostics(uri)

@@ -244,7 +244,7 @@ export function activate(context: ExtensionContext) {
           .catch(error => {
             handledEncodingPrompts.delete(params.uri);
             void vscode.window.showErrorMessage(
-              `Falha ao converter "${path.basename(vscode.Uri.parse(params.uri).fsPath)}": ${
+              `Falha para el converter "${path.basename(vscode.Uri.parse(params.uri).fsPath)}": ${
                 error instanceof Error ? error.message : String(error)
               }`
             );

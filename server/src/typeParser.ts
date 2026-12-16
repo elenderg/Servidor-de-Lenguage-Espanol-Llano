@@ -108,8 +108,8 @@ export type ExpressionOperator =
   | 'menos'
   | 'vezes'
   | 'dividido por'
-  | 'junto com'
-  | 'seguido de'
+  | 'luego com'
+  | 'luego de'
   | '/';
 
 export interface RoutineExpressionOperand {
@@ -1538,43 +1538,38 @@ const definiteArticles = new Set([
   'el', 'los', 'la', 'las'
 ]);
 const nullLiteralWords = new Set([
-  'nulo',
-  'nula',
-  'nulos',
-  'nulas',
   'nil'
 ]);
-const conjunctions = new Set(['e', 'ou', 'nem']);
+const conjunctions = new Set(['y', 'o', 'ni']);
 const localVariableNameMarkers = new Set([
-  'denominado', 'denominada', 'denominados', 'denominadas',
-  'chamado', 'chamada', 'chamados', 'chamadas'
+  'llamado', 'llamada'
 ]);
 const routinePredicateWords = new Set([
-  'cabe', 'começa', 'começar', 'conter', 'contiver', 'contesm', 'couber', 'deve', 'devem', 'deveria', 'deveriam', 'estamos', 'es', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'inicia', 'iniciar', 'limitando-el', 'necessita', 'necessitar', 'interrumpirce', 'pode', 'podem', 'podemos', 'poderia', 'poderia', 'possuem', 'possui', 'possuir', 'puder', 'puderem', 'requer', 'seja', 'sejam', 'ser', 'será', 'serão', 'supera', 'superam', 'superar', 'são', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'têm', 'ultrapassou'
+  'comenzar', 'comienza', 'debe', 'deben', 'es', 'estaba', 'estaban', 'estar', 'estará', 'estarán', 'está', 'están', 'finaliza', 'finalizar', 'fue', 'fueron', 'inicia', 'luce', 'necesita', 'necesitar', 'parece', 'pudiera', 'pudieran', 'pudiéramos', 'puede', 'pueden', 'requiere', 'ser', 'será', 'serán', 'son', 'supera', 'termina', 'terminar', 'tiene', 'tienen'
 ]);
 const routineWordReplacements = new Map([
-  ['es', 'es'],
-  ['for', 'es'],
-  ['foi', 'es'],
-  ['foram', 'es'],
-  ['forem', 'es'],
-  ['seja', 'es'],
-  ['sejam', 'es'],
-  ['são', 'es'],
-  ['está', 'es'],
-  ['estão', 'es'],
-  ['estiver', 'es'],
-  ['estiverem', 'es'],
-  ['estamos', 'es'],
-  ['tiver', 'tem'],
-  ['houver', 'há'],
-  ['existir', 'existe'],
-  ['começar', 'começa'],
-  ['começa', 'começa'],
+  ['és',        'é'],
+  ['for',       'é'],
+  ['foi',       'é'],
+  ['foram',     'é'],
+  ['forem',     'é'],
+  ['seja',      'é'],
+  ['sejam',     'é'],
+  ['são',       'é'],
+  ['está',      'é'],
+  ['estão',     'é'],
+  ['estiver',   'é'],
+  ['estiverem', 'é'],
+  ['estamos',   'é'],
+  ['tiver',        'tem'],
+  ['houver',        'há'],
+  ['existir',   'existe'],
+  ['começar',   'começa'],
+  ['começa',    'começa'],
   ['terminar', 'termina'],
-  ['termina', 'termina'],
-  ['puder', 'pode'],
-  ['puderem', 'pode'],
+  ['termina',  'termina'],
+  ['puder',       'pode'],
+  ['puderem',     'pode'],
   ['contesm', 'contesm'],
   ['contiver', 'contesm'],
   ['possuir', 'possui'],
@@ -1592,47 +1587,14 @@ const routineWordReplacements = new Map([
   ['embaixo', 'sob'],
   ['debaixo de', 'sob'],
   ['sob', 'sob'],
-  ['em cima de', 'sobre'],
+  ['en cima de', 'sobre'],
   ['acima de', 'sobre'],
   ['sobre', 'sobre'],
-  ['em', 'para']
+  ['en', 'para']
 ]);
 const routineContractions = new Map([
-  ['ao', 'para el'],
-  ['à', 'para la'],
-  ['aos', 'para os'],
-  ['às', 'para as'],
-  ['dum', 'de esse'],
-  ['duma', 'de essa'],
-  ['dumas', 'de esses'],
-  ['duns', 'de esses'],
-  ['desse', 'de el'],
-  ['dessa', 'de la'],
-  ['desses', 'de os'],
-  ['dessas', 'de as'],
-  ['deste', 'de este'],
-  ['desta', 'de esta'],
-  ['destes', 'de estes'],
-  ['destas', 'de estas'],
-  ['nesse', 'em esse'],
-  ['nesses', 'em esses'],
-  ['neste', 'em este'],
-  ['nestes', 'em estes'],
-  ['nessa', 'em essa'],
-  ['nessas', 'em essas'],
-  ['nesta', 'em esta'],
-  ['na', 'em la'],
-  ['nas', 'em as'],
-  ['no', 'em el'],
-  ['nos', 'em os'],
-  ['num', 'em um'],
-  ['numa', 'em uma'],
-  ['nuns', 'em uns'],
-  ['numas', 'em umas'],
-  ['pelo', 'por el'],
-  ['pela', 'por la'],
-  ['pelos', 'por os'],
-  ['pelas', 'por as']
+  ['del', 'de el'],
+
 ]);
 
 function isIndefiniteArticleOrDeContraction(word: string): boolean {
@@ -1664,7 +1626,7 @@ const pluralArticles = new Set([
 ]);
 const builtInStatementStarts = new Set([
 
-  //'atribua', // atribua não es um built-in statement.
+  //'atribua', // atribua não es un built-in statement.
 
   'diga', 'salir',  'se',
    'laço', 'interrumpir', 'repetir'
@@ -1688,7 +1650,7 @@ const reservedStatementKeywordDisplayNames = new Map<string, string>([
   ['redirecione', 'Redirecione']
 ]);
 const routineNameDelimiters = new Set([
-  'abaixo', 'acerca', 'acima', 'acordo', 'algum', 'alguma', 'alguns', 'algumas', 'ante', 'antes', 'aproximadamente', 'após', 'atravess', 'ates', 'cabe', 'cerca', 'com', 'começa', 'começando', 'começar', 'como', 'comprida', 'comprido', 'contendo', 'conter', 'contiver', 'contesm', 'couber', 'dada', 'dado', 'dando', 'debaixo', 'dentre', 'dentro', 'depois', 'desde', 'deve', 'devem', 'deveria', 'deveriam', 'dum', 'duma', 'dumas', 'duns', 'durante', 'em', 'embaixo', 'enquanto', 'entre', 'então', 'estamos', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'igual', 'inicia', 'iniciar', 'limitando-el', 'menores', 'necessita', 'necessitar', 'para', 'interrumpirce', 'interrumpircida', 'interrumpircido', 'partindo', 'partir', 'perante', 'perto', 'pode', 'podem', 'podemos', 'poder', 'poderia', 'por', 'possuem', 'possui', 'possuir', 'próximo', 'puder', 'puderem', 'qual', 'quanto', 'quão', 'regressivamente', 'relativa', 'requer', 'resultando', 'retornando', 'seja', 'sejam', 'sem', 'semelhante', 'ser', 'serem', 'será', 'serão', 'similar', 'sob', 'sobre', 'somente', 'supera', 'superam', 'superar', 'são', 'só', 'tal', 'tanto', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'tão', 'têm', 'ultrapassou', 'usando', 'versus', 'via', 'voltada', 'voltado', 'while', 'es',
+  'abaixo', 'acerca', 'acima', 'acordo', 'algum', 'alguma', 'alguns', 'algumas', 'ante', 'antes', 'aproximadamente', 'após', 'atravess', 'ates', 'cabe', 'cerca', 'com', 'começa', 'começando', 'começar', 'como', 'comprida', 'comprido', 'contendo', 'conter', 'contiver', 'contesm', 'couber', 'dada', 'dado', 'dando', 'debaixo', 'dentre', 'dentro', 'depois', 'desde', 'deve', 'devem', 'deveria', 'deveriam', 'de un', 'de una', 'de unas', 'de uns', 'durante', 'en', 'embaixo', 'enquanto', 'entre', 'então', 'estamos', 'estar', 'estará', 'estarão', 'estava', 'estavam', 'estiver', 'estiverem', 'está', 'estão', 'excede', 'excedem', 'existe', 'existem', 'existir', 'finaliza', 'finalizar', 'foi', 'for', 'foram', 'forem', 'houver', 'há', 'igual', 'inicia', 'iniciar', 'limitando-el', 'menores', 'necessita', 'necessitar', 'para', 'interrumpirce', 'interrumpircida', 'interrumpircido', 'partindo', 'partir', 'perante', 'perto', 'pode', 'podem', 'podemos', 'poder', 'poderia', 'por', 'possuem', 'possui', 'possuir', 'próximo', 'puder', 'puderem', 'qual', 'quanto', 'quão', 'regressivamente', 'relativa', 'requer', 'resultando', 'retornando', 'seja', 'sejam', 'sem', 'semelhante', 'ser', 'serem', 'será', 'serão', 'similar', 'sob', 'sobre', 'somente', 'supera', 'superam', 'superar', 'são', 'só', 'tal', 'tanto', 'tem', 'ter', 'termina', 'terminar', 'tiver', 'tão', 'têm', 'ultrapassou', 'usando', 'versus', 'via', 'voltada', 'voltado', 'while', 'es',
   ...definiteArticles, ...conjunctions,
   ...routineContractions.keys(), ...routineWordReplacements.keys()
 ]);
@@ -4145,7 +4107,7 @@ function processRoutineStatementCore(
   if (
     statementKeyword?.value.toLocaleLowerCase('es-AR') === 'atribua'
   ) {
-    const destinationMarker = ['para', 'à', 'ao', 'aos', 'às']
+    const destinationMarker = ['para', 'para la', 'para el', 'para los', 'para las']
       .map(marker =>
         findWordOutsideStrings(
           source,
@@ -4227,7 +4189,7 @@ function processRoutineStatementCore(
       if (call.localVariables) {
         caller.localVariables.push(...call.localVariables);
       }
-      const destinationMarker = ['para', 'à', 'ao', 'aos', 'às']
+      const destinationMarker = ['para', 'para la', 'para el', 'para los', 'para las']
         .map(marker =>
           findWordOutsideStrings(
             source,
@@ -4284,7 +4246,7 @@ function processRoutineStatementCore(
     statementKeyword &&
     ['atribua', 'escreva'].includes(statementKind ?? '')
   ) {
-    const destinationMarker = ['para', 'à', 'ao', 'aos', 'às']
+    const destinationMarker = ['para', 'para la', 'para el', 'para los', 'para las']
       .map(marker =>
         findWordOutsideStrings(
           source,
@@ -5240,7 +5202,7 @@ function parseRoutineAssignment(
     return undefined;
   }
 
-  const destinationMarker = ['para', 'à', 'ao', 'aos', 'às']
+  const destinationMarker = ['para', 'para la', 'para el', 'para los', 'para las']
     .map(marker => findWordOutsideStrings(source, keyword.end, statement.end, marker))
     .filter((marker): marker is SourceRange => marker !== undefined)
     .sort((first, second) => first.start - second.start)[0];
@@ -5337,7 +5299,7 @@ function parseRoutineExpressionCore(
       continue;
     }
     const word = match[0].toLocaleLowerCase('es-AR');
-    if (!['mais', 'menos', 'vezes', 'dividido', 'junto', 'seguido'].includes(word)) {
+    if (!['mais', 'menos', 'vezes', 'dividido', 'luego'].includes(word)) {
       continue;
     }
     const wordEnd = match.index + match[0].length;
@@ -5370,14 +5332,14 @@ function parseRoutineExpressionCore(
         implicitDefiniteArticle
       });
       words.lastIndex = nextWord.end;
-    } else if (word === 'junto' || word === 'seguido') {
+    } else if (word === 'luego' || word === 'luego') {
       const nextWord = readWord(source, wordEnd, range.end);
-      const expectedNextWord = word === 'junto' ? 'com' : 'de';
+      const expectedNextWord = word === 'luego' ? 'com' : 'de';
       if (!nextWord || nextWord.value.toLocaleLowerCase('es-AR') !== expectedNextWord) {
         continue;
       }
       operators.push({
-        operator: word === 'junto' ? 'junto com' : 'seguido de',
+        operator: word === 'luego' ? 'luego com' : 'luego de',
         range: { start: match.index, end: nextWord.end }
       });
       words.lastIndex = nextWord.end;
@@ -6328,7 +6290,10 @@ function splitProcessArguments(source: string, range: SourceRange): SourceRange[
     }
     const wordEnd = match.index + match[0].length;
     if (
-      match[0].toLocaleLowerCase('es-AR') !== 'e' ||
+      (match[0].toLocaleLowerCase('es-AR') !== 'y'
+      || match[0].toLocaleLowerCase('es-AR') !== 'e'
+    )        
+      ||
       isWordCharacter(match.index > range.start ? source[match.index - 1] : '') ||
       isWordCharacter(wordEnd < range.end ? source[wordEnd] : '')
     ) {
@@ -8577,8 +8542,8 @@ function findScalarRoutineLiteral(
         'menos',
         'vezes',
         'dividido por',
-        'junto com',
-        'seguido de'
+        'luego com',
+        'luego de'
       ].includes(normalizeTypeName(typeMatch[0])) &&
       parseRoutineExpression(source, { start, end }, [])?.kind === 'binary'
     ) {
@@ -9949,7 +9914,7 @@ function splitRoutineArgumentsCore(
     const contractionPreposition = getRoutineContractionFirstWord(word);
     if (
       followsTypeCast &&
-      (word === 'em' || contractionPreposition === 'em')
+      (word === 'en' || contractionPreposition === 'en')
     ) {
       previousWord = word;
       previousWordEnd = wordEnd;
@@ -9957,8 +9922,8 @@ function splitRoutineArgumentsCore(
     }
     if (
       separatedByWhitespace &&
-      (word === 'de' && previousWord === 'seguido' ||
-        word === 'com' && previousWord === 'junto')
+      (word === 'de' && previousWord === 'luego' ||
+        word === 'com' && previousWord === 'luego')
     ) {
       continue;
     }
@@ -10723,7 +10688,7 @@ function trimTypeCastNameAtPreposition(
   while ((match = words.exec(source)) && match.index < typeName.end) {
     const word = match[0].toLocaleLowerCase('es-AR');
     const contractionPreposition = getRoutineContractionFirstWord(word);
-    if (word === 'em' || contractionPreposition === 'em') {
+    if (word === 'en' || contractionPreposition === 'en') {
       return trimRange(source, typeName.start, match.index);
     }
   }
@@ -10838,7 +10803,7 @@ function resolveStructureFieldAccessCore(
   const rootArticleWord = rootArticle?.value.toLocaleLowerCase('es-AR');
   const rootNameRange = rootArticle &&
     (definiteArticles.has(rootArticleWord ?? '') ||
-      ['deste', 'desta', 'destes', 'destas'].includes(rootArticleWord ?? ''))
+      ['de el', 'de la', 'destes', 'de las'].includes(rootArticleWord ?? ''))
     ? trimRange(source, rootArticle.end, rootRange.end)
     : rootRange;
   const rootName = normalizeTypeName(source.slice(rootNameRange.start, rootNameRange.end));
@@ -11448,14 +11413,14 @@ function findStructureAccessMarkersCore(
   while ((match = words.exec(source)) && match.index < range.end) {
     const word = match[0].toLocaleLowerCase('es-AR');
     if (![
-      'deste',
-      'desta',
+      'de el',
+      'de la',
       'destes',
-      'destas',
-      'dum',
-      'duma',
-      'duns',
-      'dumas'
+      'de las',
+      'de un',
+      'de una',
+      'de uns',
+      'de unas'
     ].includes(word)) {
       continue;
     }
@@ -11950,8 +11915,8 @@ function resolveRoutineExpressionTypeCore(
       'menos',
       'vezes',
       'dividido por',
-      'junto com',
-      'seguido de',
+      'luego com',
+      'luego de',
       '/'
     ].includes(node.operator)) {
       return undefined;
@@ -11966,7 +11931,7 @@ function resolveRoutineExpressionTypeCore(
       return undefined;
     }
 
-    if (node.operator === 'junto com' || node.operator === 'seguido de') {
+    if (node.operator === 'luego com' || node.operator === 'luego de') {
       return isStringConvertibleType(leftType, routines, symbols) &&
         isStringConvertibleType(rightType, routines, symbols)
         ? createSyntheticTypeReference('string', node.range)
@@ -12334,7 +12299,7 @@ function parseRoutineStatementLocalVariables(
   }
   const statementKeyword = readWord(source, statement.start, statement.end);
   if (statementKeyword?.value.toLocaleLowerCase('es-AR') === 'atribua') {
-    const destinationMarker = ['para', 'à', 'ao', 'aos', 'às']
+    const destinationMarker = ['para', 'para la', 'para el', 'para los', 'para las']
       .map(marker =>
         findWordOutsideStrings(source, statementKeyword.end, statement.end, marker)
       )
@@ -12590,7 +12555,9 @@ function validateReservedNames(
       }
       if (
         match[0] === 'EM' ||
-        reservedWord === 'e' && isLetterName(text, match.index, match[0].length)
+        (reservedWord === 'y' || reservedWord === 'e')
+        
+        && isLetterName(text, match.index, match[0].length)
       ) {
         continue;
       }
@@ -12647,8 +12614,8 @@ function parseComputedFieldHeader(
   if (!fieldArticle || !definiteArticles.has(fieldArticle.value.toLocaleLowerCase('es-AR'))) {
     return undefined;
   }
-  const typeOwnerMarkers = new Set(['dum', 'duma', 'duns', 'dumas']);
-  const globalOwnerMarkers = new Set(['deste', 'destes', 'desta', 'destas']);
+  const typeOwnerMarkers = new Set(['de un', 'de una', 'de uns', 'de unas']);
+  const globalOwnerMarkers = new Set(['de el', 'destes', 'de la', 'de las']);
   const structureMarker = findAnyWord(
     source,
     fieldArticle.end,
@@ -12806,7 +12773,7 @@ function parseRoutineDeclarations(
   source: string,
   diagnostics: ParserDiagnostic[]
 ): RoutineDeclaration[] {
-  const headerPattern = /(?:(rotina|función)\s+)?para\s+que\s+se(?:\s+(determine)\s+(se))?/giu;
+  const headerPattern = /(?:\s+)?para\s(?:\s+(decidir))?/giu;
   const headers: ParsedRoutineHeader[] = [];
   const quotedRanges = findQuotedRanges(source, {
     start: 0,
@@ -13399,7 +13366,7 @@ function findRoutineParameterSeparator(
       separator = { start: match.index, nextStart: nextParameter.start };
       break;
     }
-    if (word === 'ou') {
+    if (word === 'o') {
       separator = { start: match.index, nextStart: end };
       break;
     }
@@ -15035,7 +15002,7 @@ function findFieldSeparator(
   if (commaIndex !== -1 && commaIndex < end) {
     let nextStart = skipWhitespace(source, commaIndex + 1, end);
     const conjunction = readWord(source, nextStart, end);
-    if (conjunction?.value.toLocaleLowerCase('es-AR') === 'e') {
+    if (conjunction?.value.toLocaleLowerCase('es-AR') === 'y') {
       const afterConjunction = skipWhitespace(source, conjunction.end, end);
       const nextArticle = readWord(source, afterConjunction, end);
       if (nextArticle && indefiniteArticles.has(nextArticle.value.toLocaleLowerCase('es-AR'))) {
@@ -15050,7 +15017,7 @@ function findFieldSeparator(
   while ((match = words.exec(source)) && match.index < end) {
     const wordEnd = match.index + match[0].length;
     if (
-      !['e', 'ou'].includes(match[0].toLocaleLowerCase('es-AR')) ||
+      !['y', 'o'].includes(match[0].toLocaleLowerCase('es-AR')) ||
       isWordCharacter(match.index > start ? source[match.index - 1] : '') ||
       isWordCharacter(wordEnd < end ? source[wordEnd] : '')
     ) {

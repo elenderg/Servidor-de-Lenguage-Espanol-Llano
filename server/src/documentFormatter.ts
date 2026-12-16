@@ -42,15 +42,15 @@ const wrappedExpressionOperators = new Set([
 ]);
 const formatterWordCharacter = /[La-Za-z0-9À-ÖØ-öø-ÿ€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ¡¢¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷#@'£\\\-/&]/u;
 const routineSeparators = new Set([
-  'à', 'ao', 'aos', 'às',
+  'para la', 'para el', 'para los', 'para las',
   'com', 'contendo',
   'dada', 'dadas', 'dado', 'dados',
   'desde',
-  'desta', 'destas', 'deste', 'destes',
-  'dum', 'duma', 'dumas', 'duns',
-  'em', 'na', 'nas', 'no', 'nos',
-  'num', 'numa', 'numas', 'nuns',
-  'para', 'pela', 'pelas', 'pelo', 'pelos', 'por',
+  'de la', 'de las', 'de el', 'destes',
+  'de un', 'de una', 'de unas', 'de uns',
+  'em', 'en la', 'nas', 'no', 'en los',
+  'en un', 'en una', 'en unas', 'en uns',
+  'para', 'por la', 'pelas', 'por el', 'por los', 'por',
   'sob', 'sobre',
   'usando', 'retornando'
 ]);
@@ -920,7 +920,7 @@ function findOperator(
     for (let index = 0; index < tokens.length - 1; index++) {
       if (
         tokens[index].text === 'dividido' &&
-        ['por', 'pelo', 'pela', 'pelos', 'pelas'].includes(tokens[index + 1].text)
+        ['por', 'por el', 'por la', 'por los', 'pelas'].includes(tokens[index + 1].text)
       ) {
         return start + tokens[index].start;
       }

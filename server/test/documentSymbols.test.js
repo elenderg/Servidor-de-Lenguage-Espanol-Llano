@@ -7,10 +7,10 @@ const { parseTypeDeclarations } = require('../out/typeParser.js');
 
 test('builds ordered document symbols directly from parsed declarations', () => {
   const source = [
-    'Um caractere es um byte.',
-    'Uma pessoa es uma estrutura com um byte denominado idade.',
+    'Un caractere es un byte.',
+    'Uma pessoa es uma estrutura com un byte denominado idade.',
     'O usuário es uma pessoa.',
-    'para conte usando um caractere denominado letra:',
+    'para conte usando un caractere denominado letra:',
     '  Salir.'
   ].join('\n');
   const uri = 'file:///project/Tipos.llano';

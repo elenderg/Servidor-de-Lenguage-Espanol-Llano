@@ -1480,7 +1480,7 @@ function isPrimitiveTypeName(name: string): boolean {
 
 function normalizeUnresolvedName(name: string): string {
   const normalizedName = normalizeTypeName(name);
-  return normalizedName.replace(/^(?:el|la|os|as|um|uma|uns|umas)\s+/u, '');
+  return normalizedName.replace(/^(?:el|la|os|as|un|uma|uns|umas)\s+/u, '');
 }
 
 function rangeKey(kind: string, range: SourceRange): string {

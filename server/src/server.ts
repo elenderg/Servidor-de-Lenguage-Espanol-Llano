@@ -1678,7 +1678,7 @@ function getReservedInstructionHover(
         '**Exemplos**',
         '',
         '```llano',
-        'Asignar memoria para um puntero.',
+        'Asignar memoria para un puntero.',
         'Asignar memoria para la lista.',
         'Asignar memoria para as listas.',
         '```'
@@ -1755,50 +1755,50 @@ function getReservedInstructionHover(
 }
 
 const definiteArticleHover =
-  'Os artigos e pronomes *el*, *la*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variable global.\n2. Fazer referência la um parâmetro, tipo ou variable global declarado anteriormente.\n\n**Exemplos**\n\n```llano\nO valor es um byte.\nIncremente el valor.\n```';
+  'Os artigos e pronomes *el*, *la*, *os*, *as*, *este*, *esta*, *estes* e *estas* são utilizados para:\n\n1. Declarar uma variable global.\n2. Fazer referência la un parâmetro, tipo ou variable global declarado anteriormente.\n\n**Exemplos**\n\n```llano\nO valor es un byte.\nIncremente el valor.\n```';
 const indefiniteArticleHover =
-  'Os artigos e pronomes *um*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar um novo tipo.\n\n**Exemplos**\n\n```llano\nUm valor es um byte.\nIncremente um valor.\nRotina para faça algo com um byte denominado valor:\n```';
+  'Os artigos e pronomes *un*, *uma*, *uns*, *umas*, *esse*, *essa*, *esses* e *essas* são utilizados para declarar un novo tipo.\n\n**Exemplos**\n\n```llano\nUm valor es un byte.\nIncremente un valor.\nRotina para faça algo com un byte denominado valor:\n```';
 const languageKeywordHovers = new Map<string, string>([
   ...['el', 'la', 'os', 'as', 'este', 'esta', 'estes', 'estas'].map(word =>
     [word, definiteArticleHover] as const
   ),
-  ...['um', 'uma', 'uns', 'umas', 'esse', 'essa', 'esses', 'essas'].map(word =>
+  ...['un', 'uma', 'uns', 'umas', 'esse', 'essa', 'esses', 'essas'].map(word =>
     [word, indefiniteArticleHover] as const
   ),
   ...['denominado', 'denominada', 'denominados', 'denominadas'].map(word => [
     word,
-    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```llano\nUm tipo es uma estrutura com\n  Um campo denominado nome.\n\nRotina para use um parâmetro denominado x:\n  Atribua el x para uma variable local denominada y.\n```'
+    'As palavras-chave *denominado*, *denominada*, *denominados* e *denominadas* nomeiam campos de estruturas, variáveis locais e parâmetros em cabeçalhos de rotinas e funções.\n\n**Exemplos**\n\n```llano\nUm tipo es uma estrutura com\n  Un campo denominado nome.\n\nRotina para use un parâmetro denominado x:\n  Atribua el x para uma variable local denominada y.\n```'
   ] as const),
   [
     'original',
-    'La palabra-chave *original* acessa la cópia de uma variable ou parâmetro protegida anteriormente pela instrução *Privatizar*. Após preservar uma variable, referências la seu nome original podem ser modificadas sem alterar la cópia acessada por *original*.\n\n**Exemplo**\n\n```llano\nPrivatizar la variable.\nAltere la variable original.\n```'
+    'La palabra-chave *original* acessa la cópia de uma variable ou parâmetro protegida anteriormente por la instrução *Privatizar*. Após preservar uma variable, referências la seu nome original podem ser modificadas sem alterar la cópia acessada por *original*.\n\n**Exemplo**\n\n```llano\nPrivatizar la variable.\nAltere la variable original.\n```'
   ],
   [
     'endereçamento',
-    'La keyword *endereçamento* es utilizada para se obter el endereço de um tipo ou variable.\n\n**Exemplos**\n\n```llano\no endereçamento dum byte.\no endereçamento deste número.\n```'
+    'La keyword *endereçamento* es utilizada para se obter el endereço de un tipo ou variable.\n\n**Exemplos**\n\n```llano\no endereçamento de un byte.\no endereçamento de el número.\n```'
   ],
   [
     'magnitude',
-    'La keyword *magnitude* es utilizada para se obter el tamanho (em bytes) de um tipo ou variable.\n\n**Exemplos**\n\n```llano\na magnitude dum byte.\na magnitude deste número.\n```'
+    'La keyword *magnitude* es utilizada para se obter el tamanho (em bytes) de un tipo ou variable.\n\n**Exemplos**\n\n```llano\en la magnitude de un byte.\en la magnitude de el número.\n```'
   ],
   ...['tal', 'como', 'qual'].map(word => [
     word,
-    'Em Español Llano, la conversão de dados geralmente es feita de forma explícita.\n\n**Exemplos**\n\n```llano\nConverta el número para uma string denominada valor.\nConverta la string para um número denominado quantidade.\n```\n\nApesar disso es possível "forçar" el compilador la tratar um tipo de dado como sendo outro tipo.\nPara fazer isto es necessário utilizar la expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```llano\nAtribua el byte à cifra binária tal como [se ele fosse] um byte.\nConverta la string tal qual uma cifra hexadecimal para um texto hexadecimal.\nConverta el puntero para uma string tal qual uma cifra hexadecimal.\nConverta el trecho tal como [se ele fosse] uma cifra hexadecimal para um texto hexadecimal.\nDestrinche la variable global tal como [se ela fosse] uma variable.\nDestrinche el campo tal como [se ele fosse] uma variable.\nDisjuncione logicamente el puntero tal como [se ele fosse] um número com el número.\nInicie la folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione la caixa arredondada tal como [se ela fosse] uma caixa usando la fração.\n```'
+    'Em Español Llano, la conversão de dados geralmente es feita de forma explícita.\n\n**Exemplos**\n\n```llano\nConverta el número para uma string denominada valor.\nConverta la string para un número denominado quantidade.\n```\n\nApesar disso es possível "forçar" el compilador la tratar un tipo de dado como sendo outro tipo.\nPara fazer isto es necessário utilizar la expressão *tal como* ou *tal qual*.\n\n**Exemplos**\n\n```llano\nAtribua el byte para la cifra binária tal como [se ele fosse] un byte.\nConverta la string tal qual uma cifra hexadecimal para un texto hexadecimal.\nConverta el puntero para uma string tal qual uma cifra hexadecimal.\nConverta el trecho tal como [se ele fosse] uma cifra hexadecimal para un texto hexadecimal.\nDestrinche la variable global tal como [se ela fosse] uma variable.\nDestrinche el campo tal como [se ele fosse] uma variable.\nDisjuncione logicamente el puntero tal como [se ele fosse] un número com el número.\nInicie la folha tal como [se ela fosse] uma folha no modo retrato.\nRedimensione la caixa arredondada tal como [se ela fosse] uma caixa usando la fração.\n```'
   ] as const),
-  ...['deste', 'desta', 'destes', 'destas'].map(word => [
+  ...['de el', 'de la', 'destes', 'de las'].map(word => [
     word,
-    'Os operadores *deste*, *desta*, *destes* e *destas* são utilizados para se acessar um campo de lista ou estrutura.\n\n**Exemplos**\n\n```llano\no nome deste cliente.\no caractere inicial desta string.\na primeira aba destas abas.\no próximo item destes itens.\n```'
+    'Os operadores *de el*, *de la*, *destes* e *de las* são utilizados para se acessar un campo de lista ou estrutura.\n\n**Exemplos**\n\n```llano\no nome de el cliente.\no caractere inicial de la string.\en la primeira aba de las abas.\no próximo item destes itens.\n```'
   ] as const),
-  ...['dum', 'duma', 'duns', 'dumas'].map(word => [
+  ...['de un', 'de una', 'de uns', 'de unas'].map(word => [
     word,
-    'Os operadores *dum*, *duma*, *duns* e *dumas* são utilizados para criar um tipo estruturado (lista ou estrutura) e acessar seu campo em seguida.\n\n**Exemplos**\n\n```llano\no nome dum cliente.\no caractere inicial duma string.\na primeira aba dumas abas.\no próximo item duns itens.\n```'
+    'Os operadores *de un*, *de una*, *de uns* e *de unas* são utilizados para criar un tipo estruturado (lista ou estrutura) e acessar seu campo em seguida.\n\n**Exemplos**\n\n```llano\no nome de un cliente.\no caractere inicial de una string.\en la primeira aba de unas abas.\no próximo item de uns itens.\n```'
   ] as const)
 ]);
 const listFieldOperatorWords = new Set([
   'primeiro', 'primeira', 'próximo', 'próxima', 'anterior', 'último', 'última'
 ]);
 const listFieldOperatorHover =
-  'Os operadores *primeiro*, *primeira*, *próximo*, *próxima*, *anterior*, *último* e *última* são utilizados para se acessar campos de listas.\n\n**Exemplos**\n\n```llano\nA primeira aba destas abas.\nO primeiro item destes itens.\nA próxima aba destas abas.\nA última aba destas abas.\nA aba anterior destas abas.\n```';
+  'Os operadores *primeiro*, *primeira*, *próximo*, *próxima*, *anterior*, *último* e *última* são utilizados para se acessar campos de listas.\n\n**Exemplos**\n\n```llano\nA primeira aba de las abas.\nO primeiro item destes itens.\nA próxima aba de las abas.\nA última aba de las abas.\nA aba anterior de las abas.\n```';
 
 function getLanguageKeywordHover(
   parsedDocument: ParsedDocument,
@@ -2033,7 +2033,7 @@ connection.onHover(params => profileRequest('hover', async requestId => {
         '*byte*',
         '',
         'Tipo primitivo',
-        'Representa um valor inteiro sem sinal de 8 bits.',
+        'Representa un valor inteiro sem sinal de 8 bits.',
         '',
         '*Intervalo de valores*',
         '`0` la `255`',
@@ -2046,7 +2046,7 @@ connection.onHover(params => profileRequest('hover', async requestId => {
         '*estrutura*',
         '',
         'Tipo primitivo',
-        'Representa um tipo de dado composto, formado por um conjunto de campos que podem possuir diferentes tipos de dados.',
+        'Representa un tipo de dado composto, formado por un conjunto de campos que podem possuir diferentes tipos de dados.',
         '',
         '*Características*',
         '',
@@ -2167,7 +2167,7 @@ connection.onHover(params => profileRequest('hover', async requestId => {
             ? 'Función para que se'
             : 'Rotina para que se';
         const parameters = routine.parameters.map(parameter =>
-          `um(la) ${parameter.type.name}${parameter.name.name !== parameter.type.name ? ` denominado(la) ${parameter.name.name}` : ''}`
+          `un(la) ${parameter.type.name}${parameter.name.name !== parameter.type.name ? ` denominado(la) ${parameter.name.name}` : ''}`
         );
         contents = `**${routineKind} ${routine.name.name.trim()}**${routine.qualifier ? ` ${routine.qualifier}` : ''}${parameters.length > 0 ? `\n\nParâmetros: ${parameters.join(' e ')}` : ''}`;
       }
@@ -2482,7 +2482,7 @@ function publishDiagnostics(
         start: document.positionAt(duplicate.range.start),
         end: document.positionAt(duplicate.range.end)
       },
-      message: `Identificador "${duplicate.name}" (${duplicate.kind}) já declarado neste diretório.`,
+      message: `Identificador "${duplicate.name}" (${duplicate.kind}) já declarado en el diretório.`,
       source: 'llano'
     });
   }
